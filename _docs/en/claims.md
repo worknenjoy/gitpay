@@ -2,44 +2,43 @@
 layout: doc
 lang: en
 title: Claims
-subtitle: The record of every bounty and payment request you've been paid for
-tags: claims, contributor, service-provider, payouts
+subtitle: A claim is the record of money owed to you, from a bounty you solved or a payment request that was paid.
+description: What claims are on Gitpay, how they're created for bounties and payment requests, claim statuses, and how a claim becomes a payout.
+tags: claims, payouts, contributor, payment-requests
 ---
 
-#### Table of contents
-{:.no_toc}
-* TOC
-{:toc}
+A **claim** is created when money is owed to you:
 
-A **claim** is created when money is owed to you on Gitpay:
+- **for bounties,** when your solution is accepted and the bounty is transferred to you;
+- **for payment requests,** when a customer pays one of your links.
 
-- **for bounties**: when your solution is accepted and the bounty is transferred to you;
-- **for payment requests**: when a customer pays one of your payment links.
+Claims are in **Receive payments → My claims**, in two tabs: **Claims for bounties** and **Claims for payment requests**. Open one to see its value, transfer method, status, and the issue or payment request it came from.
 
-Claims are listed in **Receive Payments → My Claims**, in two tabs: **Claims for bounties** and **Claims for payment requests**. Open a claim to see its value, transfer method, status and the issue or payment request it came from.
+{% include screenshot.html src="/assets/img/docs/claims-summary.webp" alt="A claims summary with totals for bounties and for payment requests." caption="Your claims summary on the dashboard." %}
 
 ## From claim to bank account
 
-1. **Claim**: the money is assigned to you.
-2. **Transfer**: the money moves to your payout account (your Whop balance).
-3. **Payout**: you withdraw it to your bank, card or wallet. See [Payouts](/docs/en/payouts/).
+{% include diagram.html name="money-path" %}
 
-For payment requests created with direct charge, steps 1 and 2 happen at the moment of payment: the money is charged directly on your Whop account.
+1. **Claim:** the money is assigned to you.
+2. **Transfer:** it moves to your payout account, your Whop balance.
+3. **Payout:** you withdraw it to your bank, card or wallet. See [Payouts](/docs/en/payouts/).
 
-## Claim statuses for payment requests
+For payment requests created with direct charge, which is all new ones, steps 1 and 2 happen at the moment of payment: the money is charged directly on your Whop account.
+
+## Statuses for payment request claims
 
 | Status | Meaning |
 |---|---|
-| **Pending** | The customer paid, but the funds are still settling. Gitpay retries the transfer every night until they're available (usually 1–4 days for card payments). This applies to older payment requests. |
+| **Pending** | The customer paid, but the funds are still settling. Gitpay retries the transfer every night until they're available, usually 1–4 days for cards. This applies to older payment requests. |
 | **Created** | The transfer to your Whop account was made. |
 | **Reversed** | The payment was refunded after the transfer. |
 
 ## Why don't I have claims?
 
-- **No payout account**: the Claims page asks you to activate your account. See [Set up payouts](/docs/en/whop-payout-setup/).
-- **Bounty solution not accepted yet**: check the solution's checks on the issue page. See [Submit a solution](/docs/en/pull-requests/).
+- **No active payout account:** the Claims page asks you to activate it. See [Set up payouts](/docs/en/whop-payout-setup/).
+- **The solution wasn't accepted yet:** check the solution's checks on the issue page. See [Submit a solution](/docs/en/pull-requests/).
 
 ## Next steps
 
-- [Payouts](/docs/en/payouts/)
-- [How payments and fees work](/docs/en/payments/)
+{% include related.html pages="payouts,payments,whop-payout-setup" %}

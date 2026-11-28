@@ -2,45 +2,43 @@
 layout: doc
 lang: br
 title: Reembolsos e disputas
-subtitle: Como reembolsar um cliente, o que acontece quando um pagamento é contestado e como funcionam os reembolsos de recompensas
-tags: payments, refunds, disputes, chargebacks, payment-requests, bounties
+subtitle: Como reembolsar um pagamento, o que acontece quando um cliente contesta uma cobrança e como funcionam os reembolsos de recompensas.
+description: Como funcionam reembolsos e disputas no Gitpay em solicitações de pagamento e recompensas, quem paga cada taxa e como evitar chargebacks.
+tags: refunds, disputes, payment-requests, bounties
 ---
 
-#### Índice
-{:.no_toc}
-* TOC
-{:toc}
+Um **reembolso** é dinheiro devolvido a quem pagou. Uma **disputa**, ou chargeback, é quando o pagador pede ao banco para reverter um pagamento com cartão. Disputas custam mais do que reembolsos, então, se um cliente está insatisfeito, reembolsar costuma ser melhor para os dois lados.
 
-Um **reembolso** é o dinheiro que você (ou o Gitpay) devolve a quem pagou. Uma **disputa**, ou estorno (chargeback), é quando quem pagou pede ao banco para reverter um pagamento com cartão. Disputas custam mais que reembolsos, então, se um cliente está insatisfeito, reembolsar costuma ser melhor para os dois lados.
-
-## Reembolse um pagamento de solicitação de pagamento
+## Reembolse um pagamento de solicitação
 
 1. Vá em **Solicitações de pagamento → Pagamentos** e abra o pagamento.
 2. Selecione **Reembolso** e confirme.
 
-O cliente é reembolsado do **valor que pagou, sem as taxas**: a taxa de processamento e a taxa da plataforma Gitpay não são devolvidas, porque o processador de pagamentos também não as devolve. Na prática, o cliente recebe de volta o seu valor líquido desse pagamento.
+O cliente recebe de volta **o valor que pagou, sem as taxas**. A taxa de processamento e a taxa de plataforma do Gitpay não são devolvidas, porque o processador também não as devolve. Na prática, o cliente recebe o seu valor líquido daquele pagamento.
 
-O cliente recebe uma confirmação de reembolso por e-mail. O status do pagamento muda para **Reembolsado**.
+O cliente recebe um e-mail de confirmação, e o status do pagamento muda para **Reembolsado**.
+
+{% include screenshot.html src="/assets/img/docs/pr-payment-refunded.webp" alt="Detalhes do pagamento com o status Reembolsado e o histórico mostrando pagamento concluído e pagamento reembolsado." caption="Um pagamento reembolsado." narrow="true" %}
 
 ### De onde sai o reembolso
 
-- **Pagamentos com cobrança direta** (todas as novas solicitações): o reembolso sai do seu saldo Whop. Nada é registrado no seu saldo de solicitações de pagamento no Gitpay.
-- **Solicitações antigas** (Gitpay como comerciante responsável): se você já recebeu por esse pagamento, o valor reembolsado é recuperado de você. Se ainda não recebeu, só é cobrada de você a taxa de processamento que não pode ser recuperada. Esses valores aparecem em **Solicitações de pagamento → Disputas / reembolsos**.
+- **Pagamentos com cobrança direta,** todos os links novos: do seu saldo Whop. Nada é registrado no saldo das solicitações de pagamento.
+- **Links antigos:** o Gitpay faz o reembolso e registra qualquer custo no seu [saldo das solicitações de pagamento](/docs/br/payment-request-balance/).
 
 ## Disputas em solicitações de pagamento
 
 ### Pagamentos com cobrança direta
 
-Sua conta Whop é a comerciante responsável, então as disputas são abertas contra a sua conta e tratadas na Whop. A Whop pode cobrar taxas de disputa. O Gitpay avisa você quando a Whop informa uma disputa ou um alerta antecipado de disputa.
+Sua conta Whop é a responsável pela venda, então as disputas são abertas contra a sua conta e tratadas na Whop, com as taxas de disputa da Whop. O Gitpay avisa você por e-mail quando a Whop informa uma disputa ou um alerta antecipado de disputa.
 
-Para responder, envie suas evidências à Whop: o combinado por escrito com o cliente (preço e escopo), o trabalho entregue e a conversa com ele.
+Para responder, envie à Whop as suas evidências: o acordo por escrito com o cliente (preço e escopo), o trabalho entregue e a conversa de vocês.
 
-### Solicitações antigas
+### Links antigos
 
-O Gitpay trata a disputa e cobra o custo do seu saldo de solicitações de pagamento:
+O Gitpay trata a disputa e registra o custo no seu saldo das solicitações de pagamento:
 
-```
-valor contestado + taxa da plataforma (8%) + taxa de disputa (US$ 15 na Whop, ou a taxa da Stripe)
+```text
+valor contestado + taxa de plataforma (8%) + taxa de disputa (US$ 15 na Whop, ou a taxa da Stripe)
 ```
 
 Se a disputa for ganha, o valor é creditado de volta. Um saldo negativo é recuperado dos seus próximos pagamentos.
@@ -48,7 +46,7 @@ Se a disputa for ganha, o valor é creditado de volta. Um saldo negativo é recu
 ### Como evitar disputas
 
 - Combine por escrito preço, escopo e política de reembolso antes de enviar o link.
-- Envie os links em privado para quem vai pagar.
+- Envie os links em particular para quem vai pagar.
 - Guarde a prova de entrega.
 - Reembolse rápido quando não puder entregar.
 
@@ -56,13 +54,12 @@ Se a disputa for ganha, o valor é creditado de volta. Um saldo negativo é recu
 
 | Situação | O que acontece |
 |---|---|
-| Uma solução foi mesclada, mas ninguém reivindicou a recompensa | O Gitpay envia um e-mail ao autor do pull request no dia 26 de cada mês. Depois de dois lembretes, a execução seguinte reembolsa os patrocinadores. |
-| Você financiou a issue errada | Em **Pagamentos**, use a opção de transferir a recompensa para mover seu pagamento para outra issue. |
-| Qualquer outro caso (issue abandonada, fechada sem solução) | Escreva para [contact@gitpay.me](mailto:contact@gitpay.me) com o link da issue. |
+| Uma solução foi mesclada mas ninguém reivindicou a recompensa | O Gitpay manda e-mail ao autor do pull request todo dia 26. Depois de dois lembretes, a próxima execução reembolsa os patrocinadores. |
+| Você financiou a issue errada | Em **Pagamentos**, transfira o pagamento para outra issue. |
+| Qualquer outro caso, como uma issue abandonada | Escreva para [contact@gitpay.me](mailto:contact@gitpay.me) com o link da issue. |
 
-Os reembolsos voltam para o meio de pagamento original, ou para sua carteira se você pagou com a carteira. A taxa somada quando você financiou a recompensa não é reembolsada.
+Os reembolsos voltam para a forma de pagamento original, ou para a sua carteira se você pagou com ela. A taxa somada no financiamento não é reembolsada.
 
 ## Próximos passos
 
-- [Como funcionam pagamentos e taxas](/docs/br/payments/)
-- [Financie uma issue](/docs/br/sponsor/)
+{% include related.html pages="payment-request-balance,fees,support" %}

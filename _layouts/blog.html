@@ -1,0 +1,62 @@
+---
+layout: default
+---
+{% include page-vars.html %}
+{%- assign lang_posts = site.posts | where: 'lang', lang -%}
+{%- assign articles = '' | split: '' -%}
+{%- assign hubs = '' | split: '' -%}
+{%- assign topics = '' | split: '' -%}
+{%- for post in lang_posts -%}
+  {%- if post.categories contains 'Programmatic SEO' -%}
+    {%- if post.url contains '/get-paid/' -%}{%- assign hubs = hubs | push: post -%}{%- endif -%}
+  {%- else -%}
+    {%- assign articles = articles | push: post -%}
+    {%- for c in post.categories -%}{%- unless c == 'Payments' -%}{%- assign topics = topics | push: c -%}{%- endunless -%}{%- endfor -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign topics = topics | uniq | sort -%}
+{%- assign hubs = hubs | sort: 'title' -%}
+<section class="blog-hero">
+  <div class="blog-hero-inner">
+    <span class="eyebrow" style="color: var(--green)">Gitpay</span>
+    <h1>{{ t.blog_title }}</h1>
+    <p>{{ t.blog_subtitle }}</p>
+  </div>
+</section>
+<div class="blog-wrap">
+  {%- assign featured = articles | first -%}
+  {%- if featured %}
+  <a class="featured-post" href="{{ featured.url | relative_url }}">
+    {% include post-art.html post=featured %}
+    <div class="featured-body">
+      <div class="post-meta"><span class="badge orange">{{ t.blog_featured }}</span><span>{{ featured.date | date: '%b %-d, %Y' }}</span>{% if featured.reading_time %}<span class="dot"></span><span>{{ featured.reading_time }}</span>{% endif %}</div>
+      <h2>{{ featured.title }}</h2>
+      <p>{{ featured.description | strip_html | truncatewords: 40 }}</p>
+      <span class="card-more" style="color:var(--green);font-weight:600">{{ t.read_guide }} →</span>
+    </div>
+  </a>
+  {%- endif %}
+  <div class="filter-row" role="group" aria-label="Topics">
+    <button class="chip is-active" type="button" data-filter="*" aria-pressed="true">{{ t.blog_all }}</button>
+    {%- for tp in topics %}
+    <button class="chip" type="button" data-filter="{{ tp | slugify }}" aria-pressed="false">{{ tp }}</button>
+    {%- endfor %}
+  </div>
+  <div class="post-grid">
+    {%- for post in articles offset: 1 -%}
+    {% include post-card.html post=post %}
+    {%- endfor -%}
+  </div>
+  {%- if hubs.size > 0 %}
+  <section class="professions" id="professions">
+    <h2>{{ t.blog_professions_title }}</h2>
+    <p>{{ t.blog_professions_subtitle }}</p>
+    <div class="profession-grid">
+      {%- for post in hubs %}
+      {%- if lang == 'br' -%}{%- assign label = post.title | remove: 'Como ' | remove: ' Podem Receber Pagamentos Online' -%}{%- else -%}{%- assign label = post.title | remove: 'How ' | remove: ' Can Get Paid Online' -%}{%- endif %}
+      <a href="{{ post.url | relative_url }}"><span>{{ label }}</span>{% include icon.html name='arrow-right' px=15 %}</a>
+      {%- endfor %}
+    </div>
+  </section>
+  {%- endif %}
+</div>

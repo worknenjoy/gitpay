@@ -1,0 +1,10 @@
+{%- assign pa_cats = include.post.categories | join: ' ' -%}
+{%- assign pa_icon = 'receipt' -%}{%- assign pa_tone = 't1' -%}
+{%- if pa_cats contains 'Open Source' or include.post.title contains 'GitHub' %}{% assign pa_icon = 'code' %}{% assign pa_tone = 't1' %}
+{%- elsif pa_cats contains 'Design' or pa_cats contains 'Video' %}{% assign pa_icon = 'components' %}{% assign pa_tone = 't2' %}
+{%- elsif pa_cats contains 'Creators' or pa_cats contains 'Courses' or pa_cats contains 'Digital' %}{% assign pa_icon = 'link' %}{% assign pa_tone = 't3' %}
+{%- elsif pa_cats contains 'Consulting' or pa_cats contains 'Agencies' or pa_cats contains 'Marketing' %}{% assign pa_icon = 'building' %}{% assign pa_tone = 't5' %}
+{%- elsif pa_cats contains 'Writing' %}{% assign pa_icon = 'news' %}{% assign pa_tone = 't4' %}
+{%- elsif pa_cats contains 'Indie' or pa_cats contains 'Freelancing' %}{% assign pa_icon = 'wallet' %}{% assign pa_tone = 't2' %}
+{%- endif -%}
+<div class="post-art {{ pa_tone }}" aria-hidden="true"><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice"><defs><pattern id="dots-{{ include.post.slug | default: 'x' | slice: 0, 24 }}" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#1b1f24" opacity=".09"/></pattern></defs><rect width="400" height="200" fill="url(#dots-{{ include.post.slug | default: 'x' | slice: 0, 24 }})"/><circle cx="330" cy="40" r="70" fill="#fff" opacity=".45"/><circle cx="60" cy="190" r="56" fill="#fff" opacity=".35"/><rect x="150" y="54" width="100" height="92" rx="20" fill="#fff" stroke="#1b1f24" stroke-opacity=".08"/><rect x="230" y="40" width="34" height="34" rx="10" fill="#2c5c46"/><path d="M240 57l5 5 9-10" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#2c5c46;display:grid">{% include icon.html name=pa_icon px=40 stroke=1.6 %}</span></div>

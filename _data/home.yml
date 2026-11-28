@@ -1,0 +1,93 @@
+# Text for the documentation home pages (/en/ and /br/).
+en:
+  eyebrow: Gitpay documentation
+  title: Pay for work that ships.
+  lead: Gitpay connects money to the work in your repositories. Fund GitHub issues and pay contributors when their pull request is merged, or send a payment link for work you delivered.
+  search: Search the docs
+  primary: Start with the basics
+  secondary: How Gitpay works
+  paths_eyebrow: Choose your path
+  paths_title: What do you want to do?
+  paths_lead: Each path takes you from sign-up to the first payment, step by step.
+  topics_eyebrow: Browse
+  topics_title: Everything in the docs
+  topics_lead: Guides for every part of Gitpay, from the first bounty to the last payout.
+  dev_eyebrow: For developers
+  dev_title: Gitpay is open source
+  dev_lead: Read how the platform is built, run it on your machine, and contribute. Some of Gitpay's own issues have bounties.
+  dev_primary: Read the architecture
+  dev_secondary: Run it locally
+  posts_eyebrow: From the blog
+  posts_title: Guides and stories
+  posts_more: All posts
+  paths:
+    - key: fund
+      icon: building
+      title: Fund work
+      who: For companies, maintainers and sponsors
+      text: Put a bounty on a GitHub issue. You pay only when a pull request that solves it is merged.
+      points: ["Import any GitHub issue", "Pay by card, invoice or wallet", "8% fee, and none from $5,000"]
+      slug: getting-started-sponsor
+      action: Fund your first issue
+    - key: solve
+      icon: code
+      title: Solve issues
+      who: For developers and contributors
+      text: Find funded issues, open a pull request, and get paid when it's merged.
+      points: ["Browse funded issues", "Paid automatically when merged", "Payouts to 100+ countries"]
+      slug: getting-started-contributor
+      action: Find your first bounty
+    - key: paid
+      icon: receipt
+      title: Get paid
+      who: For freelancers and service providers
+      text: Send a payment link for work you delivered. Your customer pays by card, no account needed.
+      points: ["Fixed or customer-chosen amount", "Delivery instructions by email", "5% platform fee"]
+      slug: getting-started-service-provider
+      action: Create your first payment link
+br:
+  eyebrow: Documentação do Gitpay
+  title: Pague pelo trabalho entregue.
+  lead: O Gitpay liga o dinheiro ao trabalho nos seus repositórios. Financie issues do GitHub e pague contribuidores quando o pull request for mesclado, ou envie um link de pagamento pelo trabalho que você entregou.
+  search: Pesquisar na documentação
+  primary: Comece pelo básico
+  secondary: Como o Gitpay funciona
+  paths_eyebrow: Escolha seu caminho
+  paths_title: O que você quer fazer?
+  paths_lead: Cada caminho leva você do cadastro ao primeiro pagamento, passo a passo.
+  topics_eyebrow: Navegue
+  topics_title: Tudo o que está na documentação
+  topics_lead: Guias para cada parte do Gitpay, da primeira recompensa ao último saque.
+  dev_eyebrow: Para desenvolvedores
+  dev_title: O Gitpay é open source
+  dev_lead: Veja como a plataforma é construída, rode na sua máquina e contribua. Algumas issues do próprio Gitpay têm recompensa.
+  dev_primary: Leia a arquitetura
+  dev_secondary: Rode localmente
+  posts_eyebrow: Do blog
+  posts_title: Guias e histórias
+  posts_more: Todos os posts
+  paths:
+    - key: fund
+      icon: building
+      title: Financie trabalho
+      who: Para empresas, mantenedores e patrocinadores
+      text: Coloque uma recompensa em uma issue do GitHub. Você só paga quando um pull request que a resolve é mesclado.
+      points: ["Importe qualquer issue do GitHub", "Pague com cartão, fatura ou carteira", "Taxa de 8%, e zero a partir de US$ 5.000"]
+      slug: getting-started-sponsor
+      action: Financie sua primeira issue
+    - key: solve
+      icon: code
+      title: Resolva issues
+      who: Para desenvolvedores e contribuidores
+      text: Encontre issues financiadas, abra um pull request e receba quando ele for mesclado.
+      points: ["Navegue por issues financiadas", "Pagamento automático ao mesclar", "Saques para mais de 100 países"]
+      slug: getting-started-contributor
+      action: Encontre sua primeira recompensa
+    - key: paid
+      icon: receipt
+      title: Receba pagamentos
+      who: Para freelancers e prestadores de serviço
+      text: Envie um link de pagamento pelo trabalho entregue. Seu cliente paga com cartão, sem precisar de conta.
+      points: ["Valor fixo ou escolhido pelo cliente", "Instruções de entrega por e-mail", "Taxa de plataforma de 5%"]
+      slug: getting-started-service-provider
+      action: Crie seu primeiro link de pagamento

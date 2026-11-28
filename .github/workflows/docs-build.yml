@@ -1,0 +1,49 @@
+# Builds the docs site exactly like GitHub Pages does, so a broken page fails here
+# instead of on the live site. Runs on pull requests to gh-pages.
+name: Docs build
+
+on:
+  pull_request:
+    branches: [gh-pages]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build with the GitHub Pages Jekyll builder
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - name: Check that every docs page exists in English and Portuguese
+        run: |
+          missing=0
+          for f in _docs/en/*.md; do
+            b=$(basename "$f")
+            [ -f "_docs/br/$b" ] || { echo "Missing Portuguese page: _docs/br/$b"; missing=1; }
+          done
+          for f in _docs/br/*.md; do
+            b=$(basename "$f")
+            [ -f "_docs/en/$b" ] || { echo "Missing English page: _docs/en/$b"; missing=1; }
+          done
+          exit $missing
+      - name: Check internal links
+        run: |
+          python3 - <<'PY'
+          import os, re, glob, sys
+          bad = []
+          for f in glob.glob('_site/**/*.html', recursive=True):
+              if '/storybook/' in f:
+                  continue
+              html = open(f, errors='ignore').read()
+              for u in re.findall(r'(?:href|src)="(/[^"#?]*)', html):
+                  p = '_site' + u
+                  if u.endswith('/'):
+                      p += 'index.html'
+                  if not (os.path.exists(p) or os.path.exists(p + '/index.html') or os.path.exists(p + '.html')):
+                      bad.append(f"{f}: {u}")
+          print("\n".join(sorted(set(bad))))
+          sys.exit(1 if bad else 0)
+          PY

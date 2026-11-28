@@ -1,19 +1,11 @@
 ---
 layout: default
 ---
-
-<div class="uk-section">
-    <div class="uk-container uk-container-xsmall">
-
-        <article class="uk-article">
-
-            <h1 class="uk-article-title">{{ page.title | escape }}</h1>
-
-            <div class="article-content">
-                {{ content }}
-            </div>
-
-        </article>
-
-    </div>
+{% include page-vars.html %}
+<div class="page-wrap">
+  <h1>{{ page.title }}</h1>
+  {%- if page.subtitle %}<p class="lead">{{ page.subtitle }}</p>{% endif %}
+  <div class="prose" style="margin-top:24px">
+{{ content }}
+  </div>
 </div>

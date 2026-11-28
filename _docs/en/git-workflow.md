@@ -1,18 +1,13 @@
 ---
 layout: doc
 lang: en
-role: contributor
 title: Git workflow
-subtitle: How to structure your branch and pull request so your solution passes Gitpay's checks
+subtitle: Gitpay doesn't change how you work with Git. This is the workflow that passes Gitpay's checks the first time.
+description: The Git and GitHub workflow for solving a funded issue on Gitpay, from fork and branch to a pull request that references and closes the issue.
 tags: contributor, git, github, pull-requests
 ---
 
-#### Table of contents
-{:.no_toc}
-* TOC
-{:toc}
-
-Gitpay doesn't change how you work with Git. It only reads your pull request on GitHub to decide whether the bounty can be paid. This page is the workflow that passes those checks first time.
+Gitpay only reads your pull request on GitHub to decide whether the bounty can be paid. Follow the project's own contribution guide, and keep these steps in mind.
 
 ## 1. Fork and branch
 
@@ -26,7 +21,7 @@ git fetch upstream
 git checkout -b fix-123-short-description upstream/main
 ```
 
-Use the project's default branch (`main`, `master` or whatever the project uses) and follow its contributing guide.
+Use the project's default branch, `main`, `master` or whatever it uses.
 
 ## 2. Commit and push
 
@@ -42,25 +37,25 @@ Open the pull request from your fork's branch **into the original repository**, 
 
 In the description, reference the issue with a closing keyword:
 
-```
+```text
 Fixes #123
 ```
 
-You can also use `Closes #123`, `Resolves #123`, or paste the full issue URL. A closing keyword does two things Gitpay checks: it references the issue, and GitHub closes the issue automatically when the pull request is merged.
+`Closes #123`, `Resolves #123` or the full issue URL work too. A closing keyword does two things Gitpay checks: it references the issue, and GitHub closes the issue when the pull request is merged.
 
 ## 4. After the merge
 
-Make sure the issue is closed, then submit the pull request URL on Gitpay. See [Submit a solution](/docs/en/pull-requests/).
+Make sure the issue is closed, then send the pull request URL on Gitpay. See [Submit a solution](/docs/en/pull-requests/).
 
 ## Checklist
 
-- [ ] Signed in to Gitpay with the same GitHub account that opened the pull request
-- [ ] Pull request opened against the original repository
-- [ ] Description references the issue (`Fixes #123` or the issue URL)
-- [ ] Pull request merged
-- [ ] Issue closed
-- [ ] Solution submitted on Gitpay
+- Signed in to Gitpay with the same GitHub account that opened the pull request
+- Pull request opened against the original repository
+- Description references the issue, with `Fixes #123` or the issue URL
+- Pull request merged
+- Issue closed
+- Solution sent on Gitpay
 
 ## Next steps
 
-- [Submit a solution](/docs/en/pull-requests/)
+{% include related.html pages="pull-requests,claims,faq-contributor" %}

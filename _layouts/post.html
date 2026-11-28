@@ -1,36 +1,64 @@
 ---
 layout: default
 ---
-
-<div class="uk-section">
-    <div class="uk-container uk-container-xsmall">
-        <article class="uk-article">
-
-            <h1 class="uk-article-title">{{ page.title | escape }}</h1>
-
-            <div class="uk-article-meta uk-margin-top uk-margin-medium-bottom">
-                {% include post-meta.html %}
-            </div>
-
-            <div class="uk-article-content">
-                {{ content }}
-                {% include share.html %}
-            </div>
-
-            <hr class="uk-margin-medium">
-
-            {% include paginate-post.html %}
-
-            {% if site.disqus.shortname %} {% include disqus_comments.html %} {% endif %}
-        </article>
-
-        <script>
-            // Table of contents scroll to
-            UIkit.scroll('#markdown-toc a', {
-                duration: 400,
-                offset: 120
-            });
-        </script>
-
+{% include page-vars.html %}
+{%- assign post_cats = page.categories | join: ' ' -%}
+{%- if post_cats contains 'Open Source' or page.title contains 'GitHub' -%}
+  {%- assign guide_slug = 'getting-started-contributor' -%}
+{%- else -%}
+  {%- assign guide_slug = 'getting-started-service-provider' -%}
+{%- endif -%}
+{%- assign guide_title = '' -%}
+{%- for section in site.data.navigation_docs -%}{%- for item in section.pages -%}{%- if item.slug == guide_slug -%}{%- assign guide_title = item[lang] -%}{%- endif -%}{%- endfor -%}{%- endfor -%}
+<header class="post-header">
+  <div class="post-header-inner">
+    <a class="back" href="{{ '/' | append: lang | append: '/news/' | relative_url }}">{% include icon.html name='arrow-left' px=15 %} {{ t.back_to_blog }}</a>
+    <div class="post-meta">{%- for c in page.categories -%}{%- unless c == 'Programmatic SEO' -%}<span class="badge green">{{ c }}</span>{%- endunless -%}{%- endfor -%}</div>
+    <h1>{{ page.title }}</h1>
+    {%- if page.description %}<p class="lead">{{ page.description }}</p>{% endif %}
+    <div class="post-meta">
+      <span class="post-author"><img src="https://github.com/{{ site.author.github }}.png?size=52" alt="" width="26" height="26">{{ site.author.name }}</span>
+      <span class="dot"></span><time datetime="{{ page.date | date_to_xmlschema }}">{% if lang == 'br' %}{{ page.date | date: '%d/%m/%Y' }}{% else %}{{ page.date | date: '%B %-d, %Y' }}{% endif %}</time>
+      {%- if page.reading_time %}<span class="dot"></span><span>{{ page.reading_time }}</span>{% endif %}
     </div>
+  </div>
+</header>
+<div class="post-shell">
+  <article class="prose">
+{{ content }}
+    <div class="inline-cta">
+      <div><strong>{{ guide_title }}</strong><span>{{ t.try_text }}</span></div>
+      <a class="button button-primary" href="{{ docs_root | append: guide_slug | append: '/' | relative_url }}">{{ t.read_guide }}</a>
+    </div>
+  </article>
+  <aside class="post-aside">
+    <div class="toc-inner" data-toc data-title="{{ t.on_this_page }}"></div>
+    <div class="cta-card">
+      <strong>{{ t.try_title }}</strong>
+      <p>{{ t.try_text }}</p>
+      <a class="button button-accent" href="https://gitpay.me">{{ t.try_button }}</a>
+    </div>
+  </aside>
 </div>
+{%- assign related = '' | split: '' -%}
+{%- assign lang_posts = site.posts | where: 'lang', lang -%}
+{%- for p in lang_posts -%}
+  {%- if p.url != page.url and related.size < 3 -%}
+    {%- unless p.categories contains 'Programmatic SEO' -%}
+      {%- assign shared = false -%}
+      {%- for c in p.categories -%}{%- if c != 'Payments' and page.categories contains c -%}{%- assign shared = true -%}{%- endif -%}{%- endfor -%}
+      {%- if shared -%}{%- assign related = related | push: p -%}{%- endif -%}
+    {%- endunless -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- for p in lang_posts -%}
+  {%- if p.url != page.url and related.size < 3 -%}
+    {%- unless p.categories contains 'Programmatic SEO' or related contains p -%}{%- assign related = related | push: p -%}{%- endunless -%}
+  {%- endif -%}
+{%- endfor -%}
+<section class="related">
+  <h2>{{ t.related_posts }}</h2>
+  <div class="post-grid">
+    {%- for p in related %}{% include post-card.html post=p %}{% endfor %}
+  </div>
+</section>

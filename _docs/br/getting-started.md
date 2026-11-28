@@ -2,79 +2,68 @@
 layout: doc
 lang: br
 title: O que é o Gitpay?
-subtitle: As duas formas de o dinheiro circular no Gitpay, quem usa cada uma e quanto custa
+subtitle: Uma plataforma de pagamentos para trabalho entregue via Git. Financie issues e pague contribuidores quando o trabalho é mesclado, ou envie um link de pagamento pelo trabalho que você entregou.
+description: O Gitpay é uma plataforma open source de pagamentos para trabalho. Conheça as duas formas de o dinheiro circular no Gitpay, recompensas e solicitações de pagamento, quem usa cada uma e quanto custam.
 tags: getting-started, payments, payment-requests, bounties
 redirect_from:
   - /docs/br/collections/
 ---
 
-#### Índice
-{:.no_toc}
-* TOC
-{:toc}
+O Gitpay liga os pagamentos ao trabalho que está sendo feito. São dois produtos, e você pode usar um ou os dois com a mesma conta.
 
-O Gitpay é uma plataforma de pagamentos para trabalho. Ele tem dois produtos:
-
-| | Solicitações de pagamento | Recompensas (bounties) |
-|---|---|---|
-| O que é | Um link de pagamento que você envia a um cliente | Dinheiro vinculado a uma issue do GitHub (ou Bitbucket) |
-| Quem recebe | Quem criou o link | O contribuidor cujo pull request resolve a issue |
-| Quando recebe | Quando o cliente paga | Quando a solução é mesclada (merge) e a issue é fechada |
-| Quem paga a taxa | O vendedor (descontada do pagamento) | O patrocinador (somada ao valor) e o contribuidor (descontada do repasse) |
-| Comece aqui | [Comece como prestador de serviço](/docs/br/getting-started-service-provider/) | [Comece como contribuidor](/docs/br/getting-started-contributor/) ou [como patrocinador](/docs/br/getting-started-sponsor/) |
-
-## Solicitações de pagamento
-
-Uma solicitação de pagamento é um link com título, descrição e valor (fixo ou escolhido pelo cliente). Você envia o link ao cliente por mensagem, e-mail ou DM. O cliente paga com cartão em um checkout seguro, e o dinheiro vai para a sua conta de saque, menos a taxa de processamento e a taxa da plataforma Gitpay.
-
-Você não precisa de site, loja nem repositório no GitHub. Solicitações de pagamento servem para qualquer serviço digital: design, ilustração e comissões, desenvolvimento, consultoria, redação, edição, coaching.
-
-Leia [Solicite pagamento a um cliente](/docs/br/service-provider/).
+<div class="card-grid two">
+<a class="link-card" href="/docs/br/sponsor/"><span class="card-icon">{% include icon.html name='code' %}</span><strong>Recompensas</strong><span>Coloque dinheiro em uma issue do GitHub. Quem tiver o pull request que a resolve recebe quando ele for mesclado.</span><span class="card-more">Financiar uma issue →</span></a>
+<a class="link-card" href="/docs/br/service-provider/"><span class="card-icon">{% include icon.html name='receipt' %}</span><strong>Solicitações de pagamento</strong><span>Um link de pagamento pelo trabalho que você entregou. Seu cliente paga com cartão, sem precisar de conta.</span><span class="card-more">Criar um link de pagamento →</span></a>
+</div>
 
 ## Recompensas
 
-Uma recompensa é o dinheiro que um patrocinador coloca em uma issue. Qualquer pessoa pode ver a issue no Gitpay, trabalhar nela e enviar um pull request. Quando o pull request é mesclado e a issue é fechada, o contribuidor envia a URL do pull request ao Gitpay como solução e recebe a recompensa.
+Uma recompensa é dinheiro atrelado a uma issue. Uma empresa, um mantenedor ou qualquer pessoa que queira ver a issue resolvida (um **patrocinador**) a financia. Os contribuidores veem a recompensa no Gitpay, resolvem a issue e abrem um pull request no GitHub, como fariam normalmente.
 
-Os patrocinadores podem pagar agora (o Gitpay guarda o dinheiro até uma solução ser mesclada) ou se comprometer a pagar depois (nada é cobrado até uma solução ser aceita).
+Quando o pull request é mesclado e a issue é fechada, o contribuidor envia o pull request ao Gitpay como **solução**. O Gitpay confere no GitHub e paga o contribuidor automaticamente. Ninguém precisa aprovar o pagamento à mão: **o merge é a aprovação**.
 
-Leia [Financie uma issue](/docs/br/sponsor/) e [Trabalhe em uma issue financiada](/docs/br/contributor/).
+{% include diagram.html name="bounty-flow" caption="Uma recompensa, do financiamento ao saque." %}
 
-## Papéis
+Os patrocinadores podem pagar agora, e o Gitpay guarda o dinheiro até uma solução ser mesclada, ou se comprometer a pagar depois, e nada é cobrado até uma solução ser aceita. Leia [Financie uma issue](/docs/br/sponsor/) e [Trabalhe em uma issue financiada](/docs/br/contributor/).
 
-Sua conta pode ter um ou mais papéis. Eles mudam o que aparece no seu painel; não limitam o que você pode fazer.
+## Solicitações de pagamento
 
-| Papel | No app | Para |
+Uma solicitação de pagamento é um link com título, descrição e preço, fixo ou escolhido pelo cliente. Você envia pelo canal que já usa com o cliente: e-mail, chat, mensagem direta. Ele paga em um checkout seguro, e o dinheiro vai para a sua conta de saque, descontadas as taxas.
+
+Você não precisa de site, loja nem repositório no GitHub. As solicitações de pagamento funcionam para qualquer serviço digital: desenvolvimento, design, ilustração, consultoria, redação, vídeo, mentoria. Se o trabalho for um pull request mesclado, você pode [importá-lo](/docs/br/delivering-work/) e o Gitpay publica o link de pagamento no pull request para você.
+
+Leia [Crie uma solicitação de pagamento](/docs/br/service-provider/).
+
+## Lado a lado
+
+| | Recompensas | Solicitações de pagamento |
 |---|---|---|
-| Prestador de serviço | Provider | Enviar solicitações de pagamento a clientes |
-| Contribuidor | Contributor | Resolver issues financiadas |
-| Patrocinador | Funding | Financiar issues |
-| Mantenedor | Maintainer | Importar issues dos seus projetos e revisar trabalhos |
+| **O que é** | Dinheiro atrelado a uma issue do GitHub | Um link de pagamento que você envia a um cliente |
+| **Quem recebe** | O autor do pull request mesclado que resolve a issue | Quem criou o link |
+| **Quando** | Quando a solução é mesclada e a issue é fechada | Quando o cliente paga |
+| **Taxa** | 8% somados para o patrocinador (zero a partir de US$ 5.000; 18% em issues privadas), e o contribuidor recebe 92% | 5% de cada pagamento, mais a taxa de processamento |
+| **Comece aqui** | [Como patrocinador](/docs/br/getting-started-sponsor/) ou [como contribuidor](/docs/br/getting-started-contributor/) | [Como prestador de serviço](/docs/br/getting-started-service-provider/) |
 
-Altere seus papéis em **Conta → Perfil** (seção "Que tipo de usuário é você?").
+Todos os detalhes das taxas estão em [Taxas e preços](/docs/br/fees/).
+
+## Para quem é o Gitpay
+
+- **Empresas e mantenedores** que querem issues resolvidas por contribuidores de fora e só pagar pelo trabalho mesclado.
+- **Desenvolvedores** que querem ganhar dinheiro resolvendo issues reais em projetos open source.
+- **Freelancers e prestadores de serviço** que querem um jeito simples de receber pelo trabalho entregue.
+
+Sua conta pode ter vários papéis ao mesmo tempo. Eles mudam o que o seu painel mostra; não limitam o que você pode fazer. Veja [Escolha seu caminho](/docs/br/choose-your-path/).
 
 ## Como o dinheiro circula
 
-O Gitpay usa a [Whop](https://whop.com) para checkout, verificação de identidade e saques. Contas criadas antes da Whop ainda podem usar Stripe Connect ou PayPal; veja [Configure seus saques](/docs/br/whop-payout-setup/).
+O Gitpay usa a [Whop](https://whop.com) para checkout, verificação de identidade e saques. Você conecta uma conta de saque Whop uma vez, e todo pagamento que recebe, de recompensas ou de solicitações de pagamento, cai nesse saldo. De lá você saca para uma conta bancária, um cartão de débito ou uma carteira USDC, em mais de 100 países.
 
-**Solicitação de pagamento:** o cliente paga → o pagamento cai no seu saldo Whop (a taxa do Gitpay é separada na mesma cobrança) → você solicita o saque para sua conta bancária, cartão de débito ou carteira USDC.
+<div class="callout note" markdown="1">
 
-**Recompensa:** o patrocinador paga → o Gitpay guarda o dinheiro → a solução é mesclada e a issue é fechada → o Gitpay transfere a recompensa para a conta de saque do contribuidor → o contribuidor solicita o saque.
+**Open source.** O próprio Gitpay é open source, sob a licença MIT. O código está em [github.com/worknenjoy/gitpay](https://github.com/worknenjoy/gitpay), e a seção [Desenvolvedores](/docs/br/architecture/) explica como ele é construído.
 
-## Taxas em resumo
-
-| | Taxa |
-|---|---|
-| Solicitação de pagamento (criada com cobrança direta na Whop) | 5% do valor cobrado, mais a taxa de processamento da Whop |
-| Solicitação de pagamento (links antigos, Gitpay como comerciante responsável) | 8% do valor após as taxas de processamento |
-| Recompensa, issue de código aberto | 8% somados para o patrocinador; sem taxa para recompensas de US$ 5.000 ou mais |
-| Recompensa, issue privada | 18% somados para o patrocinador |
-| Repasse da recompensa ao contribuidor | O contribuidor recebe 92% da recompensa |
-
-Detalhes completos: [Como funcionam pagamentos e taxas](/docs/br/payments/).
+</div>
 
 ## Próximos passos
 
-- [Comece como prestador de serviço](/docs/br/getting-started-service-provider/)
-- [Comece como contribuidor](/docs/br/getting-started-contributor/)
-- [Comece como patrocinador](/docs/br/getting-started-sponsor/)
-- [Perguntas frequentes](/docs/br/faq/)
+{% include related.html pages="how-it-works,choose-your-path,fees" %}

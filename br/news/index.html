@@ -1,20 +1,7 @@
 ---
-layout: default
-title: Novidades
+layout: blog
+title: Blog
 lang: br
+tab: blog
+description: Guias e histórias sobre receber por trabalho digital, enviar solicitações de pagamento e financiar open source com o Gitpay.
 ---
-
-<div class="uk-section">
-    <div class="uk-container uk-container-xsmall">
-
-        <h1 class="uk-article-title">{{ page.title | escape }}</h1>
-
-        {% assign posts_for_lang = site.posts | where: "lang", page.lang %}
-        {% if posts_for_lang == empty %}
-            {% assign posts_for_lang = site.posts %}
-        {% endif %}
-
-        {% include news-grid.html posts=posts_for_lang lang=page.lang %}
-
-    </div>
-</div>

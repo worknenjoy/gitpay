@@ -1,37 +1,41 @@
-<footer class="uk-section uk-text-center uk-text-muted uk-link-muted">
-    <div class="uk-container uk-container-small">
-
-        <div>
-            <ul class="uk-subnav uk-flex-center">
-                {% for link in site.data.navigation_footer %}
-                    {% if link.url contains 'http' %}
-                        {% assign domain = '' %}
-                    {% else %}
-                        {% assign domain = relative_url %}
-                    {% endif %}
-                    {% if link.url == page.url %}
-                        {% assign current = ' class="uk-active"' %}
-                    {% else %}
-                        {% assign current = null %}
-                    {% endif %}
-                    {% if link.title %}
-                        <li{{ current }}><a href="{{ domain }}{{ link.url }}" {% if link.url contains 'http' %}target="_blank" {% endif %}>{{ link.title }}</a></li>
-                    {% endif %}
-                {% endfor %}
-            </ul>
-        </div>
-        <div class="uk-margin-medium">
-            <div data-uk-grid class="uk-child-width-auto uk-grid-small uk-flex-center uk-grid">
-                {% include social-networks.html %}
-            </div>
-        </div>
-        <div class="uk-margin-medium uk-text-small copyright">{{ site.footer.copyright }}</div>
-        <div class="uk-margin-medium uk-text-small">
-            <em>{{ site.data.translations.languages[page.lang] }}:</em>
-            {% for lang in site.data.languages %}
-            {% assign language = lang[1] %}
-            <a style="display: inline-block; margin-left: 10px; margin-right: 10px;" href="/{{lang[0]}}">{{language.icon}} {{ language.label }}</a>
-            {% endfor %}
-        </div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="{{ '/assets/img/logo-complete.png' | relative_url }}" alt="Gitpay" width="94" height="24">
+      <p>{{ t.footer_tagline }}</p>
     </div>
+    <div class="footer-cols">
+      <div>
+        <h2>{{ t.footer_docs }}</h2>
+        <ul>
+          <li><a href="{{ docs_root | append: 'getting-started/' | relative_url }}">{{ t.tab_guides }}</a></li>
+          <li><a href="{{ docs_root | append: 'architecture/' | relative_url }}">{{ t.tab_developers }}</a></li>
+          <li><a href="{{ docs_root | append: 'faq/' | relative_url }}">FAQ</a></li>
+          <li><a href="{{ '/storybook/' | relative_url }}">{{ t.storybook }}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>{{ t.footer_product }}</h2>
+        <ul>
+          <li><a href="https://gitpay.me">gitpay.me</a></li>
+          <li><a href="{{ docs_root | append: 'fees/' | relative_url }}">{% if lang == 'br' %}Taxas{% else %}Fees{% endif %}</a></li>
+          <li><a href="{{ changelog_url | relative_url }}">{{ t.tab_changelog }}</a></li>
+          <li><a href="{{ '/' | append: lang | append: '/news/' | relative_url }}">{{ t.tab_blog }}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>{{ t.footer_community }}</h2>
+        <ul>
+          <li><a href="https://github.com/worknenjoy/gitpay">GitHub</a></li>
+          <li><a href="{{ docs_root | append: 'contributing/' | relative_url }}">{% if lang == 'br' %}Contribua{% else %}Contribute{% endif %}</a></li>
+          <li><a href="https://www.instagram.com/worknenjoy">Instagram</a></li>
+          <li><a href="mailto:contact@gitpay.me">contact@gitpay.me</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>{{ t.footer_license }}</span>
+    <a href="{{ alt_url | relative_url }}" lang="{% if other == 'br' %}pt-BR{% else %}en{% endif %}">{% include icon.html name='globe' px=14 %} {{ t.other_language }}</a>
+  </div>
 </footer>

@@ -1,15 +1,24 @@
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="google-site-verification" content="KXYFm8JkLWBcYqQIuqFlm1hXlF0Jdn1JrO7G_nUOzRY" />
   {% seo %}
-  <meta property="og:image" content="{% if site.brand.image contains 'http' %}{{ site.brand.image }}{% else %}{{ site.post_assets | absolute_url }}{{ site.brand.image }}{% endif %}"/>
-  <link rel="stylesheet" href="{{ "/assets/css/main.css" | relative_url }}">
-  <link rel="shortcut icon" type="image/png" href="{{ "assets/img/favicon.png" | relative_url }}" >
-  <link rel="alternate" type="application/rss+xml" title="{{ site.title | escape }}" href="{{ "/feed.xml" | relative_url }}">
-  <script src="{{ "/assets/js/main.js" | relative_url }}"></script>
-  {% if jekyll.environment == 'production' and site.google_analytics %}
-    {% include google-analytics.html %}
-  {% endif %}
+  {%- if page.image %}{% else %}
+  <meta property="og:image" content="{{ '/assets/img/og-default.png' | absolute_url }}">
+  {%- endif %}
+  <meta name="theme-color" content="#0f1412">
+  <link rel="alternate" hreflang="{% if lang == 'br' %}pt-BR{% else %}en{% endif %}" href="{{ page.url | absolute_url }}">
+  {%- if alt_url %}
+  <link rel="alternate" hreflang="{% if other == 'br' %}pt-BR{% else %}en{% endif %}" href="{{ alt_url | absolute_url }}">
+  {%- endif %}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="{{ '/assets/css/docs.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <link rel="icon" type="image/png" href="{{ '/assets/img/favicon.png' | relative_url }}">
+  <link rel="alternate" type="application/rss+xml" title="{{ site.title | escape }}" href="{{ '/feed.xml' | relative_url }}">
+  <script defer src="{{ '/assets/js/docs.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+  {%- if jekyll.environment == 'production' and site.google_analytics %}
+  {% include google-analytics.html %}
+  {%- endif %}
 </head>

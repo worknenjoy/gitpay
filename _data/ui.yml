@@ -1,0 +1,103 @@
+# Interface strings used by layouts and includes.
+en:
+  site_name: Gitpay Docs
+  tab_guides: Guides
+  tab_developers: Developers
+  tab_blog: Blog
+  tab_changelog: Changelog
+  open_app: Open Gitpay
+  search_placeholder: Search the docs
+  search_no_results: No results
+  search_hint: Type to search guides and articles
+  on_this_page: On this page
+  edit_page: Edit this page on GitHub
+  previous: Previous
+  next: Next
+  menu: Menu
+  close: Close
+  other_language: Português
+  other_lang_code: br
+  reading_time: min read
+  updated: Updated
+  copy: Copy
+  copied: Copied
+  home: Home
+  docs: Docs
+  footer_tagline: The payment platform for work delivered. Open source, powered by Git.
+  footer_product: Product
+  footer_docs: Documentation
+  footer_community: Community
+  footer_contact: Contact
+  footer_license: Gitpay is open source under the MIT license.
+  storybook: Storybook
+  status_new: New
+  back_to_blog: All posts
+  related_posts: Keep reading
+  try_title: Try Gitpay
+  try_text: Create a payment link in minutes, or fund an issue and pay contributors when their work is merged.
+  try_button: Get started free
+  read_guide: Read the guide
+  blog_title: Blog
+  blog_subtitle: Guides and stories about getting paid for digital work and funding open source.
+  blog_all: All
+  blog_featured: Featured
+  blog_professions_title: Get paid as a…
+  blog_professions_subtitle: A short guide for each kind of work, from design to consulting.
+  changelog_title: Changelog
+  changelog_subtitle: What changed on Gitpay, newest first. Built from the history of the open source repository.
+  changelog_earlier: Earlier years
+  changelog_source: Every change is public on GitHub.
+  view_commits: View the commits
+  not_found_title: We couldn't find that page
+  not_found_text: The page may have moved. Try searching, or start from one of these.
+br:
+  site_name: Documentação do Gitpay
+  tab_guides: Guias
+  tab_developers: Desenvolvedores
+  tab_blog: Blog
+  tab_changelog: Novidades
+  open_app: Abrir o Gitpay
+  search_placeholder: Pesquisar
+  search_no_results: Nenhum resultado
+  search_hint: Digite para pesquisar guias e artigos
+  on_this_page: Nesta página
+  edit_page: Editar esta página no GitHub
+  previous: Anterior
+  next: Próximo
+  menu: Menu
+  close: Fechar
+  other_language: English
+  other_lang_code: en
+  reading_time: min de leitura
+  updated: Atualizado
+  copy: Copiar
+  copied: Copiado
+  home: Início
+  docs: Documentação
+  footer_tagline: A plataforma de pagamentos para trabalho entregue. Open source, movida a Git.
+  footer_product: Produto
+  footer_docs: Documentação
+  footer_community: Comunidade
+  footer_contact: Contato
+  footer_license: O Gitpay é open source sob a licença MIT.
+  storybook: Storybook
+  status_new: Novo
+  back_to_blog: Todos os posts
+  related_posts: Continue lendo
+  try_title: Experimente o Gitpay
+  try_text: Crie um link de pagamento em minutos, ou financie uma issue e pague contribuidores quando o trabalho for mesclado.
+  try_button: Comece grátis
+  read_guide: Leia o guia
+  blog_title: Blog
+  blog_subtitle: Guias e histórias sobre receber por trabalho digital e financiar open source.
+  blog_all: Todos
+  blog_featured: Destaque
+  blog_professions_title: Receba como…
+  blog_professions_subtitle: Um guia curto para cada tipo de trabalho, do design à consultoria.
+  changelog_title: Novidades
+  changelog_subtitle: O que mudou no Gitpay, do mais recente ao mais antigo. Montado a partir do histórico do repositório open source.
+  changelog_earlier: Anos anteriores
+  changelog_source: Toda mudança é pública no GitHub.
+  view_commits: Ver os commits
+  not_found_title: Não encontramos essa página
+  not_found_text: A página pode ter mudado de lugar. Tente pesquisar, ou comece por uma destas.

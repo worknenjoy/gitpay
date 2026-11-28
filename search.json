@@ -1,14 +1,18 @@
 ---
 layout: null
+sitemap: false
 ---
 [
-  {% for doc in site.docs %}
-    {
-      "title"    : "{{ doc.title | escape }}",
-      "category" : "{{ doc.category }}",
-      "tags"     : "{{ doc.tags | join: ', ' }}",
-      "url"      : "{{ site.baseurl }}{{ doc.url }}",
-      "date"     : "{{ doc.date }}"
-    } {% unless forloop.last %},{% endunless %}
-  {% endfor %}
+{%- assign first = true -%}
+{%- for doc in site.docs -%}
+{%- assign doc_lang = doc.lang | default: 'en' -%}
+{%- assign section_name = '' -%}
+{%- for section in site.data.navigation_docs -%}{%- for item in section.pages -%}{%- if item.slug == doc.slug -%}{%- assign section_name = section[doc_lang] -%}{%- endif -%}{%- endfor -%}{%- endfor -%}
+{%- unless first -%},{%- endunless -%}{%- assign first = false %}
+  {"type":"doc","lang":{{ doc_lang | jsonify }},"title":{{ doc.title | jsonify }},"section":{{ section_name | jsonify }},"tags":{{ doc.tags | jsonify }},"excerpt":{{ doc.subtitle | append: ' ' | append: doc.content | strip_html | strip_newlines | truncatewords: 60 | jsonify }},"url":{{ doc.url | relative_url | jsonify }}}
+{%- endfor -%}
+{%- for post in site.posts -%}
+{%- assign post_lang = post.lang | default: 'en' %},
+  {"type":"post","lang":{{ post_lang | jsonify }},"title":{{ post.title | jsonify }},"section":{% if post_lang == 'br' %}"Blog"{% else %}"Blog"{% endif %},"tags":{{ post.categories | join: ' ' | jsonify }},"excerpt":{{ post.description | jsonify }},"url":{{ post.url | relative_url | jsonify }}}
+{%- endfor %}
 ]

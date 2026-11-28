@@ -85,6 +85,9 @@ plugins:
   - jekyll-sitemap
   - jekyll-redirect-from
 exclude:
+  - README.md
+  - deploy-ghpages.sh
+  - _scripts
   - .idea/
   - .vscode/
   - Gemfile

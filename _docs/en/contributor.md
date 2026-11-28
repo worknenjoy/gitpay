@@ -1,61 +1,51 @@
 ---
 layout: doc
 lang: en
-role: contributor
 title: Work on a funded issue
-subtitle: Apply to an issue, agree on a delivery date or a bounty, and get assigned
-tags: contributor, bounties, offers, assignment
+subtitle: You don't need permission to solve an issue, but telling the owner avoids wasted work.
+description: How to work on a funded issue on Gitpay, apply, message the owner, make an offer and invite others, before you submit your pull request.
+tags: contributor, bounties, applications
 ---
 
-#### Table of contents
-{:.no_toc}
-* TOC
-{:toc}
-
-You don't need permission to solve an issue on Gitpay. The bounty goes to whoever authored the merged pull request that solves it. Still, telling the owner you're working on it avoids two people solving the same issue, and lets you agree on a date or a bounty first.
-
-## Read the issue page
-
-The issue page on Gitpay shows:
-
-- **Bounty**: the total, with a breakdown per sponsor. Amounts are marked **Paid in advance** (held by Gitpay), **Invoice pending** or **To pay later** (pledged; the sponsor pays when a solution is accepted).
-- **State**: Created (no bounty), Funded, Claimed, Completed or Closed.
-- **Deadline**: the date the owner needs a solution by, if set.
-- **Solutions sent**: pull requests other contributors already submitted.
-- **Visibility**: public issues appear in Explore; *not listed* issues can only be opened with the link.
-
-Check **Solutions sent** before you start, so you don't duplicate someone else's work.
+The bounty goes to whoever authored the merged pull request that solves the issue. Still, telling the owner you're working on it avoids two people solving the same issue, and lets you agree on a date first.
 
 ## Apply to work on it
 
-On the issue, apply to solve it. You can:
+On the issue, select **Make an offer**. The same drawer is how you apply:
 
-- describe your plan in a short message;
-- suggest a delivery date.
+- confirm you're available and committed to finish;
+- review the delivery date, or suggest another one;
+- suggest a bounty value for the work (see [Make an offer](/docs/en/offers/));
+- add a comment about your plan.
 
-The owner reviews applications and can assign the issue to you. You'll see it under **Issues → My issues → Issues I'm working on**.
+The owner can assign the issue to you, suggest another date, or message you. Issues assigned to you are in **My issues → Issues I'm working on**.
 
-## Make an offer
+## Follow an issue
 
-Use **Make an offer** to propose a bounty, for example when the issue has no bounty yet or when you think the scope is bigger than the current bounty. Your offer includes a value and a suggested deadline. If the owner accepts it, Gitpay creates an order for that amount (with the 8% open source fee) for the owner to pay. You're paid when your solution is merged.
+Select **Follow** at the top of the issue to be notified when a bounty is added, a solution is sent, or the issue is paid.
 
-## Talk to the owner
+## Message the owner
 
-Use **Message** on the issue page to contact the person who imported the issue. Keep technical discussion on the GitHub issue, where the maintainers will see it.
+Select **Message** next to the importer's name. Pick a topic, such as a question about the issue or asking to add a bounty, and write your message. It's sent by email, and your address stays hidden until they reply.
+
+Keep technical discussion on the GitHub issue, where the maintainers will see it.
 
 ## Invite others
 
-Use **Share with others** to:
+Use **Share** on the issue to:
 
-- **Invite contributor**: ask a developer to work on the issue;
-- **Invite sponsor**: ask someone to add to the bounty;
-- **Post on GitHub**: comment on the GitHub issue with a link to the Gitpay page.
+- **Invite contributor:** ask a developer to work on it;
+- **Invite sponsor:** ask someone to add to the bounty;
+- **Post on GitHub:** comment on the GitHub issue with a link to the Gitpay page.
 
-## When you're done
+## Before you open the pull request
 
-Open a pull request and submit it as your solution: [Submit a solution](/docs/en/pull-requests/).
+- Check **Solutions**, so you don't duplicate someone else's work.
+- Read the project's contribution guide.
+- Make sure you're signed in to Gitpay with the GitHub account you'll open the pull request with.
+
+When you're done, open the pull request and send it as your solution: [Submit a solution](/docs/en/pull-requests/).
 
 ## Next steps
 
-- [Submit a solution](/docs/en/pull-requests/)
-- [Git workflow](/docs/en/git-workflow/)
+{% include related.html pages="offers,pull-requests,git-workflow" %}

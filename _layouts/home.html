@@ -1,69 +1,99 @@
 ---
 layout: default
 ---
-
-<div class="uk-section uk-section-small">
-  <div class="uk-container">
-    <p class="uk-text-uppercase uk-text-bold uk-text-muted">{% if page.lang == 'br' %}Documentação do Gitpay{% else %}Gitpay documentation{% endif %}</p>
-    <h1 class="uk-heading-medium uk-margin-small-top">{{ page.hero.title }}</h1>
-    <p class="uk-text-lead uk-width-2-3@m">{{ page.hero.subtitle }}</p>
-    <div class="uk-margin-medium-top uk-width-2-3@m">
-      <form class="uk-search uk-search-default uk-width-1-1" role="search" onsubmit="return false;">
-        <span data-uk-search-icon></span>
-        <input id="hero-search" class="uk-search-input" type="search" aria-label="{% if page.lang == 'br' %}Pesquisar na documentação{% else %}Search documentation{% endif %}" placeholder="{% if page.lang == 'br' %}Pesquisar na documentação...{% else %}Search documentation...{% endif %}">
-      </form>
-      <ul id="hero-search-results" class="uk-position-absolute uk-list uk-background-default"></ul>
-    </div>
-  </div>
-</div>
-
-<div class="uk-section uk-section-small uk-section-muted">
-  <div class="uk-container">
-    <h2 class="heading-hero-2">{{ page.paths.title }}</h2>
-    <p class="uk-text-lead">{{ page.paths.subtitle }}</p>
-    <div class="uk-child-width-1-3@m uk-grid-match uk-margin-medium-top" data-uk-grid>
-      {% for item in site.data.navigation_home %}
-      {% assign destination = '/docs/' | append: page.lang | append: '/' | append: item.doc | append: '/' %}
-      <div>
-        <div class="uk-card uk-card-default uk-card-body uk-border-rounded">
-          <span data-uk-icon="icon: {{ item.icon }}; ratio: 1.5" aria-hidden="true"></span>
-          <h3 class="uk-card-title uk-margin-small-top"><a href="{{ destination | relative_url }}">{{ item[page.lang].title }}</a></h3>
-          <p>{{ item[page.lang].desc }}</p>
-          <a href="{{ destination | relative_url }}">{{ item[page.lang].action }} <span aria-hidden="true">→</span></a>
-        </div>
+{% include page-vars.html %}
+{%- assign h = site.data.home[lang] -%}
+<section class="home-hero">
+  <div class="home-hero-inner">
+    <div>
+      <span class="eyebrow">{{ h.eyebrow }}</span>
+      <h1>{{ h.title }}</h1>
+      <p class="lead">{{ h.lead }}</p>
+      <button class="hero-search" type="button" data-search-open>{% include icon.html name='search' px=18 %}<span>{{ h.search }}</span><kbd>/</kbd></button>
+      <div class="hero-actions">
+        <a class="button button-primary button-lg" href="{{ docs_root | append: 'getting-started/' | relative_url }}">{{ h.primary }} {% include icon.html name='arrow-right' px=16 %}</a>
+        <a class="button button-secondary button-lg" href="{{ docs_root | append: 'how-it-works/' | relative_url }}">{{ h.secondary }}</a>
       </div>
-      {% endfor %}
     </div>
+    <div class="hero-art" aria-hidden="false">{% include diagrams/{{ lang }}/hero.svg %}</div>
   </div>
-</div>
+</section>
 
-<div class="uk-section uk-section-small">
-  <div class="uk-container">
-    <h2 class="heading-hero-2">{{ page.topics.title }}</h2>
-    <p class="uk-text-lead">{{ page.topics.subtitle }}</p>
-    <div class="uk-child-width-1-2@s uk-child-width-1-3@m uk-grid-small" data-uk-grid>
-      {% for section in site.data.navigation_docs %}
-      <div>
-        <h3 class="uk-h4">{{ section[page.lang] }}</h3>
-        <ul class="uk-list">
-          {% for item in section.pages limit: 4 %}
-          {% assign destination = '/docs/' | append: page.lang | append: '/' | append: item.slug | append: '/' %}
-          <li><a href="{{ destination | relative_url }}">{{ item[page.lang] }}</a></li>
-          {% endfor %}
+<section class="home-section">
+  <div class="section-head">
+    <span class="eyebrow" style="color: var(--green)">{{ h.paths_eyebrow }}</span>
+    <h2>{{ h.paths_title }}</h2>
+    <p>{{ h.paths_lead }}</p>
+  </div>
+  <div class="path-grid">
+    {%- for p in h.paths %}
+    <a class="path-card {{ p.key }}" href="{{ docs_root | append: p.slug | append: '/' | relative_url }}">
+      <span class="path-icon">{% include icon.html name=p.icon px=22 %}</span>
+      <h3>{{ p.title }}</h3>
+      <div class="who">{{ p.who }}</div>
+      <p>{{ p.text }}</p>
+      <ul>{% for pt in p.points %}<li>{% include icon.html name='check' px=15 stroke=2.4 %}<span>{{ pt }}</span></li>{% endfor %}</ul>
+      <span class="card-more">{{ p.action }} {% include icon.html name='arrow-right' px=16 %}</span>
+    </a>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="band">
+  <div class="home-section">
+    <div class="section-head">
+      <span class="eyebrow" style="color: var(--green)">{{ h.topics_eyebrow }}</span>
+      <h2>{{ h.topics_title }}</h2>
+      <p>{{ h.topics_lead }}</p>
+    </div>
+    <div class="topic-grid">
+      {%- for section in site.data.navigation_docs %}
+      <div class="topic">
+        <h3>{% include icon.html name=section.icon px=18 %}{{ section[lang] }}</h3>
+        <ul>
+          {%- for item in section.pages %}
+          <li><a href="{{ docs_root | append: item.slug | append: '/' | relative_url }}">{{ item[lang] }}</a></li>
+          {%- endfor %}
         </ul>
       </div>
-      {% endfor %}
+      {%- endfor %}
     </div>
-    <p class="uk-margin-large-top">{% if page.lang == 'br' %}Procurando novidades e histórias?{% else %}Looking for product news and stories?{% endif %} <a href="/{{ page.lang }}/news/">{% if page.lang == 'br' %}Leia o blog{% else %}Read the blog{% endif %} →</a></p>
   </div>
-</div>
+</section>
 
-<script>
-  SimpleJekyllSearch({
-    searchInput: document.getElementById('hero-search'),
-    resultsContainer: document.getElementById('hero-search-results'),
-    noResultsText: '<li>{% if page.lang == "br" %}Nenhum resultado{% else %}No results found{% endif %}</li>',
-    searchResultTemplate: '<li><a href="{url}">{title}</a></li>',
-    json: '/search.json'
-  });
-</script>
+<section class="home-section">
+  <div class="dev-band">
+    <div>
+      <span class="eyebrow">{{ h.dev_eyebrow }}</span>
+      <h2>{{ h.dev_title }}</h2>
+      <p>{{ h.dev_lead }}</p>
+      <div class="dev-links">
+        <a class="button button-primary" href="{{ docs_root | append: 'architecture/' | relative_url }}">{{ h.dev_primary }}</a>
+        <a class="button button-secondary" href="{{ docs_root | append: 'configuration/' | relative_url }}">{{ h.dev_secondary }}</a>
+      </div>
+    </div>
+<pre><span class="c"># {% if lang == 'br' %}rode o Gitpay na sua máquina{% else %}run Gitpay on your machine{% endif %}</span>
+git clone https://github.com/worknenjoy/gitpay.git
+cd gitpay && npm install
+cp .env.example .env
+npm run migrate:dev && npm run seed:dev
+npm run start:dev        <span class="c"># API  :3000</span>
+cd frontend && npm run dev  <span class="c"># app  :8082</span></pre>
+  </div>
+</section>
+
+{%- assign home_posts = site.posts | where: 'lang', lang -%}
+<section class="home-section tight">
+  <div class="section-head" style="display:flex;justify-content:space-between;align-items:end;max-width:none;gap:20px;flex-wrap:wrap">
+    <div><span class="eyebrow" style="color: var(--green)">{{ h.posts_eyebrow }}</span><h2>{{ h.posts_title }}</h2></div>
+    <a href="{{ '/' | append: lang | append: '/news/' | relative_url }}" style="font-weight:600">{{ h.posts_more }} →</a>
+  </div>
+  <div class="post-grid">
+    {%- assign shown = 0 -%}
+    {%- for post in home_posts -%}
+      {%- unless post.categories contains 'Programmatic SEO' -%}
+        {%- if shown < 3 -%}{% include post-card.html post=post %}{%- assign shown = shown | plus: 1 -%}{%- endif -%}
+      {%- endunless -%}
+    {%- endfor %}
+  </div>
+</section>
