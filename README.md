@@ -42,6 +42,7 @@ storybook/            Storybook build, published by the main repository's CI
 - Add new pages to `_data/navigation_docs.yml`, with the title in both languages.
 - Keep `redirect_from` entries when you rename or move a page.
 - Document only what's live in the product today.
+- Every page shows **Edit this page** (top and bottom) and **Report a problem** links. When a page's text lives in a data file, set `edit_path` in its front matter so the edit link opens that file (the home pages use `_data/home.yml`, the changelog `_data/changelog.yml`).
 - Callouts:
 
   ```html

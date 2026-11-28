@@ -11,6 +11,9 @@ en:
   search_hint: Type to search guides and articles
   on_this_page: On this page
   edit_page: Edit this page on GitHub
+  edit_short: Edit this page
+  report_issue: Report a problem
+  edit_hint: Anyone can suggest a change. GitHub opens an editor and creates a pull request for you to submit.
   previous: Previous
   next: Next
   menu: Menu
@@ -62,6 +65,9 @@ br:
   search_hint: Digite para pesquisar guias e artigos
   on_this_page: Nesta página
   edit_page: Editar esta página no GitHub
+  edit_short: Editar esta página
+  report_issue: Relatar um problema
+  edit_hint: Qualquer pessoa pode sugerir uma mudança. O GitHub abre um editor e cria um pull request para você enviar.
   previous: Anterior
   next: Próximo
   menu: Menu

@@ -1,0 +1,21 @@
+{%- comment -%}Edit and report links for the current page. Pass compact=true for the short top link.{%- endcomment -%}
+{%- assign e_path = page.edit_path | default: page.path -%}
+{%- capture e_title -%}{% if lang == 'br' %}Docs: problema em{% else %}Docs: problem on{% endif %} {{ page.url }}{%- endcapture -%}
+{%- capture e_body -%}{% if lang == 'br' %}Página: {{ page.url | absolute_url }}
+
+O que está errado ou faltando:
+{% else %}Page: {{ page.url | absolute_url }}
+
+What's wrong or missing:
+{% endif %}{%- endcapture -%}
+{%- assign e_url = 'https://github.com/worknenjoy/gitpay/edit/gh-pages/' | append: e_path -%}
+{%- if include.compact -%}
+<a class="edit-top" href="{{ e_url }}" title="{{ t.edit_hint }}">{% include icon.html name='github' px=14 %} {{ t.edit_short }}</a>
+{%- else -%}
+<div class="edit-links">
+  <a href="{{ e_url }}" title="{{ t.edit_hint }}">{% include icon.html name='github' px=15 %} {{ t.edit_page }}</a>
+  <a href="https://github.com/worknenjoy/gitpay/issues/new?labels=documentation&amp;title={{ e_title | url_encode }}&amp;body={{ e_body | url_encode }}">{% include icon.html name='alert' px=15 %} {{ t.report_issue }}</a>
+  <a href="{{ alt_url | relative_url }}" lang="{% if other == 'br' %}pt-BR{% else %}en{% endif %}">{% include icon.html name='globe' px=15 %} {{ t.other_language }}</a>
+</div>
+<p class="edit-hint">{{ t.edit_hint }}</p>
+{%- endif -%}

@@ -1,5 +1,6 @@
 ---
 layout: changelog
+edit_path: _data/changelog.yml
 lang: br
 tab: changelog
 title: Novidades

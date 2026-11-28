@@ -26,6 +26,7 @@ layout: default
 <div class="post-shell">
   <article class="prose">
 {{ content }}
+    <div class="article-meta post-edit">{% include edit-links.html %}</div>
     <div class="inline-cta">
       <div><strong>{{ guide_title }}</strong><span>{{ t.try_text }}</span></div>
       <a class="button button-primary" href="{{ docs_root | append: guide_slug | append: '/' | relative_url }}">{{ t.read_guide }}</a>

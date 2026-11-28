@@ -1,5 +1,6 @@
 ---
 layout: changelog
+edit_path: _data/changelog.yml
 lang: en
 tab: changelog
 title: Changelog

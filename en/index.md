@@ -1,5 +1,6 @@
 ---
 layout: home
+edit_path: _data/home.yml
 lang: en
 title: Gitpay Documentation
 description: Guides to fund GitHub issues, solve funded issues, request payment for delivered work, and run Gitpay yourself.
