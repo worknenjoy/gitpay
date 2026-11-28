@@ -31,6 +31,14 @@ Gitpay is built in the open at [github.com/worknenjoy/gitpay](https://github.com
 - **New scheduled jobs go in Inngest**, not `cron.ts`. See [Scheduled jobs](/docs/en/background-jobs/).
 - **UI components go in the design library**, with a Storybook story. See [Design system](/docs/en/design-system/).
 
+## AI agents and automation
+
+- `AGENTS.md` and `CLAUDE.md` in the repository root describe the project, commands and conventions for AI coding agents. Keep them current when you change how things are built or tested.
+- Three experimental GitHub Actions workflows draft a pull request from an issue when it gets a label: **`AIPR`** (`.github/workflows/AIPR.yml`), **`AutoPR`** (`autopr.yml`) and **`Code Generation`** (`chatgpt-code-generation.yml`). A comment on a pull request can trigger them too.
+- Those drafts are opened by a bot, so they can't claim a bounty. Treat them as a starting point: review, test and finish the work, and open the pull request from your own account.
+
+See [Working with AI](/docs/en/working-with-ai/).
+
 ## Translations
 
 The app is in English and Portuguese.

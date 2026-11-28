@@ -31,7 +31,7 @@ Vá em **Explorar**. Cada issue mostra a recompensa, o estado e o prazo, se o do
 
 ## 4. Trabalhe nela
 
-Leia a issue e confira as **Soluções** para ver se alguém já enviou um pull request. Avise o dono que você está trabalhando nela, e combine uma data se isso importar para ele. Veja [Trabalhe em uma issue financiada](/docs/br/contributor/).
+Leia a issue e confira as **Soluções** para ver se alguém já enviou um pull request. Mande uma mensagem ao dono avisando que você está trabalhando nela, e combine uma data se isso importar para ele. Veja [Trabalhe em uma issue financiada](/docs/br/contributor/).
 
 ## 5. Envie sua solução e receba
 
@@ -41,7 +41,7 @@ Abra um pull request no repositório da issue e cite a issue, por exemplo `Fixes
 
 <div class="callout tip" markdown="1">
 
-**A issue que você quer não tem recompensa?** Você ainda pode resolver e pedir pagamento ao mantenedor, fazer uma oferta antes de começar ou [importar seu pull request mesclado](/docs/br/delivering-work/) como solicitação de pagamento.
+**A issue que você quer não tem recompensa?** Você ainda pode resolver e pedir pagamento ao mantenedor, ou [importar seu pull request mesclado](/docs/br/delivering-work/) como solicitação de pagamento.
 
 </div>
 

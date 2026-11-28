@@ -14,9 +14,26 @@ Você não instala nada no repositório. Você importa as issues em que quer aju
 1. **Importe** as issues em que quer ajuda. → [Importe issues e projetos](/docs/br/getting-started-maintainer/)
 2. **Financie** as issues, ou convide patrocinadores. → [Financie uma issue](/docs/br/sponsor/)
 3. **Divulgue.** **Postar no GitHub** adiciona um comentário na issue do GitHub com o link para a página do Gitpay, para quem navega pelo repositório ver a recompensa.
-4. **Coordene** os contribuidores por candidaturas e ofertas. → [Avalie candidaturas e ofertas](/docs/br/validating-work/)
+4. **Coordene** com os contribuidores por mensagens, e acompanhe as soluções enviadas. → [Revise e mescle o trabalho](/docs/br/validating-work/)
 5. **Revise e mescle** o pull request no GitHub.
 6. O contribuidor **envia a solução** e recebe automaticamente. → [Como as recompensas são pagas](/docs/br/releasing-bounties/)
+
+## Por que os desenvolvedores ainda importam
+
+Ferramentas de código com IA rascunham um patch em minutos. Elas não conseguem assumir o resultado. Para uma issue que importa para você, ainda é preciso alguém que:
+
+- entenda o seu código e os seus usuários, e escolha a correção certa, não só uma correção;
+- teste contra o uso real, além do que os testes cobrem;
+- responda aos comentários da revisão e ajuste até ficar pronto;
+- responda pela mudança depois do merge.
+
+É isso que uma recompensa paga. Os desenvolvedores no Gitpay usam as ferramentas que os deixam mais rápidos, IA inclusive, e só recebem quando o trabalho é mesclado. Você paga por resultado, não por horas nem por tentativas.
+
+Todo contribuidor no Gitpay tem um perfil público com as issues que resolveu e o trabalho mesclado, as habilidades e se está aberto a novos trabalhos, para você ver o histórico de um desenvolvedor antes do merge.
+
+{% include screenshot.html src="/assets/img/docs/profile-contributor.webp" alt="O perfil público de um contribuidor com país, data de entrada, issues resolvidas, o selo de aberto a oportunidades e as abas de serviços e recompensas." caption="O perfil público de um contribuidor mostra o histórico dele no Gitpay." url="gitpay.me/#/users/alexandremagno" %}
+
+Leia [Trabalhando com IA](/docs/br/working-with-ai/) para saber como revisar pull requests escritos por IA.
 
 ## Escreva issues que são resolvidas
 

@@ -25,7 +25,7 @@ Anyone can pay a payment request or fund a bounty, wherever they are. They pay b
 | | Currency |
 |---|---|
 | Payment requests | Priced in USD |
-| Bounties and offers | Priced in USD |
+| Bounties | Priced in USD |
 | Wallets | USD |
 | Your payouts | The currency of the country you chose |
 

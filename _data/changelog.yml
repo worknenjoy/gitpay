@@ -18,9 +18,6 @@ releases:
         en: "The dashboard shows your automatic withdrawal schedule and the next run date."
         br: "O painel mostra sua programação de saques automáticos e a data da próxima execução."
       - type: fixed
-        en: "Contributors can make offers on issues they don't own."
-        br: "Contribuidores podem fazer ofertas em issues que não são deles."
-      - type: fixed
         en: "Security hardening across orders, payments, wallets and issue imports."
         br: "Reforço de segurança em pedidos, pagamentos, carteiras e importação de issues."
       - type: dev

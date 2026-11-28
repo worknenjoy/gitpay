@@ -33,7 +33,7 @@ Antes de começar, a página da issue diz o que você precisa saber.
 
 | Estado | O que significa para você |
 |---|---|
-| **Criado** | Sem recompensa. Você ainda pode resolver e pedir pagamento, ou fazer uma oferta. |
+| **Criado** | Sem recompensa. Você ainda pode resolver e pedir pagamento ao mantenedor. |
 | **Financiado** | O dinheiro está guardado para quem resolver. |
 | **Reivindicado** | Uma solução foi aceita. |
 | **Concluído** | A recompensa foi paga. |
@@ -45,4 +45,4 @@ O Gitpay envia um e-mail semanal com novas recompensas, para você não precisar
 
 ## Próximos passos
 
-{% include related.html pages="contributor,offers,pull-requests" %}
+{% include related.html pages="contributor,pull-requests,working-with-ai" %}

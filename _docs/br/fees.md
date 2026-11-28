@@ -53,8 +53,6 @@ Quando a recompensa é paga, o contribuidor recebe **92%** dela.
 
 {% include diagram.html name="bounty-fees" %}
 
-As ofertas seguem os mesmos planos: quando uma oferta é aceita, a taxa do plano é somada ao que o dono paga.
-
 ## Carteiras
 
 Adicionar fundos a uma carteira não tem taxa. A taxa do plano da recompensa vale quando você financia uma issue com a carteira.

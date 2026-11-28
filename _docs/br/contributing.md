@@ -31,6 +31,14 @@ O Gitpay é construído de forma aberta em [github.com/worknenjoy/gitpay](https:
 - **Novas tarefas agendadas vão para o Inngest**, não para o `cron.ts`. Veja [Tarefas agendadas](/docs/br/background-jobs/).
 - **Componentes de interface vão para a design library**, com uma story no Storybook. Veja [Design system](/docs/br/design-system/).
 
+## Agentes de IA e automação
+
+- O `AGENTS.md` e o `CLAUDE.md` na raiz do repositório descrevem o projeto, os comandos e as convenções para agentes de código com IA. Mantenha esses arquivos atualizados quando mudar a forma de compilar ou testar.
+- Três workflows experimentais do GitHub Actions criam um rascunho de pull request a partir de uma issue quando ela recebe uma label: **`AIPR`** (`.github/workflows/AIPR.yml`), **`AutoPR`** (`autopr.yml`) e **`Code Generation`** (`chatgpt-code-generation.yml`). Um comentário em um pull request também pode disparar esses workflows.
+- Esses rascunhos são abertos por um bot, então não podem reivindicar recompensa. Trate como ponto de partida: revise, teste e termine o trabalho, e abra o pull request com a sua própria conta.
+
+Veja [Trabalhando com IA](/docs/br/working-with-ai/).
+
 ## Traduções
 
 O app está em inglês e português.

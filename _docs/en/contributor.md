@@ -3,22 +3,11 @@ layout: doc
 lang: en
 title: Work on a funded issue
 subtitle: You don't need permission to solve an issue, but telling the owner avoids wasted work.
-description: How to work on a funded issue on Gitpay, apply, message the owner, make an offer and invite others, before you submit your pull request.
-tags: contributor, bounties, applications
+description: How to work on a funded issue on Gitpay, follow it, message the owner and invite others, before you submit your pull request.
+tags: contributor, bounties
 ---
 
 The bounty goes to whoever authored the merged pull request that solves the issue. Still, telling the owner you're working on it avoids two people solving the same issue, and lets you agree on a date first.
-
-## Apply to work on it
-
-On the issue, select **Make an offer**. The same drawer is how you apply:
-
-- confirm you're available and committed to finish;
-- review the delivery date, or suggest another one;
-- suggest a bounty value for the work (see [Make an offer](/docs/en/offers/));
-- add a comment about your plan.
-
-The owner can assign the issue to you, suggest another date, or message you. Issues assigned to you are in **My issues → Issues I'm working on**.
 
 ## Follow an issue
 
@@ -48,4 +37,4 @@ When you're done, open the pull request and send it as your solution: [Submit a 
 
 ## Next steps
 
-{% include related.html pages="offers,pull-requests,git-workflow" %}
+{% include related.html pages="pull-requests,working-with-ai,git-workflow" %}

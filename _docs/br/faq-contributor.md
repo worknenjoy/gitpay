@@ -9,7 +9,7 @@ tags: faq, contributor, bounties
 
 ### Preciso ser atribuído para receber?
 
-Não. A recompensa é paga ao autor do pull request mesclado que resolve a issue. Candidatar-se e ser atribuído ajuda a evitar trabalho duplicado, mas não é obrigatório. Veja [Trabalhe em uma issue financiada](/docs/br/contributor/).
+Não. A recompensa é paga ao autor do pull request mesclado que resolve a issue. Mandar mensagem ao dono antes de começar ajuda a evitar trabalho duplicado, mas não é obrigatório. Veja [Trabalhe em uma issue financiada](/docs/br/contributor/).
 
 ### Duas pessoas resolveram a mesma issue. Quem recebe?
 
@@ -38,8 +38,7 @@ Quando a recompensa estiver no seu saldo Whop e disponível. Aí é só ir em **
 
 Sim:
 
-- envie sua solução e **peça pagamento ao mantenedor**;
-- [faça uma oferta](/docs/br/offers/) antes de começar; ou
+- envie sua solução e **peça pagamento ao mantenedor**; ou
 - [importe seu pull request mesclado](/docs/br/delivering-work/) como solicitação de pagamento.
 
 ### O que significa "A pagar mais tarde"?
@@ -49,6 +48,10 @@ O patrocinador se comprometeu com esse valor mas ainda não pagou. Ele recebe o 
 ### Esqueci de enviar minha solução.
 
 Envie agora. O Gitpay lembra os autores de pull requests todo dia 26, e depois de dois lembretes a recompensa é reembolsada aos patrocinadores.
+
+### Posso usar IA para resolver uma issue?
+
+Sim, desde que você revise o código, teste e abra o pull request com a sua própria conta do GitHub. Pull requests abertos por uma conta de bot não podem reivindicar recompensa. Siga as regras do projeto se ele restringir contribuições com IA. Veja [Trabalhando com IA](/docs/br/working-with-ai/).
 
 ### Preciso de conta de saque antes de começar?
 
