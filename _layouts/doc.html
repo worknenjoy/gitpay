@@ -6,10 +6,13 @@ layout: default
   {% include sidebar.html %}
   <div class="sidebar-overlay" data-nav-close></div>
   <article class="docs-article" data-article>
+    <div class="article-topbar">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
       <a href="{{ '/' | append: lang | append: '/' | relative_url }}">{{ t.docs }}</a>
       {%- if current_section %}<span aria-hidden="true">/</span><span>{{ current_section[lang] }}</span>{% endif %}
     </nav>
+    {% include edit-links.html compact=true %}
+    </div>
     <header class="article-header">
       <h1>{{ page.title }}</h1>
       {%- if page.subtitle %}<p class="lead">{{ page.subtitle }}</p>{% endif %}
@@ -27,8 +30,7 @@ layout: default
         {%- endif %}
       </nav>
       <div class="article-meta">
-        <a href="https://github.com/worknenjoy/gitpay/edit/gh-pages/{{ page.path }}">{% include icon.html name='github' px=15 %} {{ t.edit_page }}</a>
-        <a href="{{ alt_url | relative_url }}" lang="{% if other == 'br' %}pt-BR{% else %}en{% endif %}">{% include icon.html name='globe' px=15 %} {{ t.other_language }}</a>
+        {% include edit-links.html %}
       </div>
     </footer>
   </article>

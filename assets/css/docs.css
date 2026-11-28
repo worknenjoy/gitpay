@@ -565,3 +565,17 @@ pre:hover .copy-button, .copy-button:focus { opacity: 1; }
 .role-row b { color: var(--green); font-size: 14.5px; }
 .role-row a span { font-size: 13px; line-height: 1.45; color: var(--muted); }
 @media (max-width: 520px) { .role-row { grid-template-columns: 1fr; } }
+
+/* Edit links */
+.article-topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+.article-topbar .breadcrumbs { margin-bottom: 0; }
+.edit-top { display: inline-flex; align-items: center; gap: 6px; flex: none; font-size: 13px; font-weight: 500; color: var(--muted); padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; }
+.edit-top:hover { color: var(--green); border-color: var(--green); text-decoration: none; }
+.edit-links { display: flex; flex-wrap: wrap; gap: 8px 20px; width: 100%; }
+.edit-links a:last-child { margin-left: auto; }
+.edit-hint { width: 100%; margin: 8px 0 0; font-size: 13px; color: var(--faint); }
+.article-meta { flex-direction: column; align-items: stretch; }
+.page-edit-band { max-width: 1200px; margin: 0 auto; padding: 0 24px 40px; }
+.post-edit { margin-top: 2em; }
+.post-edit a { text-decoration: none !important; }
+@media (max-width: 520px) { .edit-top span, .edit-top { font-size: 12px; } .edit-links a:last-child { margin-left: 0; } }
