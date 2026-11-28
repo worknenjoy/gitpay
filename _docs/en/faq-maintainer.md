@@ -39,6 +39,10 @@ Yes. Fund the issue, or ask them to send you a payment request for the work.
 
 Yes, when an issue is imported and when a bounty is added, with a link to the Gitpay page. See [GitHub integration](/docs/en/github-integration/).
 
+### Do AI coding tools make bounties unnecessary?
+
+No. AI makes a first draft cheap, but someone still has to pick the right fix, test it, iterate on review and own it after the merge. A bounty pays a developer for that outcome, whatever tools they use. See [The maintainer workflow](/docs/en/maintainer/#why-developers-still-matter).
+
 ### How do I attract contributors?
 
 Write a clear issue, fund it in advance rather than only pledging, set a deadline, and use **Post on GitHub** so people browsing your repository see the bounty.

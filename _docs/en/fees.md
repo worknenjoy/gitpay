@@ -53,8 +53,6 @@ When the bounty is paid out, the contributor receives **92%** of it.
 
 {% include diagram.html name="bounty-fees" %}
 
-Offers follow the same plans: when an offer is accepted, the plan's fee is added to what the owner pays.
-
 ## Wallets
 
 Adding funds to a wallet has no fee. The bounty plan's fee applies when you fund an issue from the wallet.

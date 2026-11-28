@@ -12,8 +12,8 @@ redirect_from:
 O Gitpay liga os pagamentos ao trabalho que está sendo feito. São dois produtos, e você pode usar um ou os dois com a mesma conta.
 
 <div class="card-grid two">
-<a class="link-card" href="/docs/br/sponsor/"><span class="card-icon">{% include icon.html name='code' %}</span><strong>Recompensas</strong><span>Coloque dinheiro em uma issue do GitHub. Quem tiver o pull request que a resolve recebe quando ele for mesclado.</span><span class="card-more">Financiar uma issue →</span></a>
-<a class="link-card" href="/docs/br/service-provider/"><span class="card-icon">{% include icon.html name='receipt' %}</span><strong>Solicitações de pagamento</strong><span>Um link de pagamento pelo trabalho que você entregou. Seu cliente paga com cartão, sem precisar de conta.</span><span class="card-more">Criar um link de pagamento →</span></a>
+<div class="link-card product-card"><span class="card-icon">{% include icon.html name='code' %}</span><strong>Recompensas</strong><span>Dinheiro em uma issue do GitHub, pago a quem tiver o pull request que a resolve, quando ele for mesclado. Dois lados:</span><div class="role-row"><a href="/docs/br/getting-started-sponsor/"><b>Patrocinadores financiam</b><span>Empresas, mantenedores, quem quer a issue resolvida</span></a><a href="/docs/br/getting-started-contributor/"><b>Contribuidores recebem</b><span>Desenvolvedores que resolvem a issue com um pull request mesclado</span></a></div></div>
+<div class="link-card product-card"><span class="card-icon">{% include icon.html name='receipt' %}</span><strong>Solicitações de pagamento</strong><span>Um link de pagamento pelo trabalho que você já entregou. Dois lados:</span><div class="role-row"><a href="/docs/br/getting-started-service-provider/"><b>Prestadores enviam o link</b><span>Freelancers e quem vende um serviço digital</span></a><a href="/docs/br/checkout/"><b>Clientes pagam</b><span>Com cartão, sem precisar de conta no Gitpay</span></a></div></div>
 </div>
 
 ## Recompensas
@@ -24,7 +24,16 @@ Quando o pull request é mesclado e a issue é fechada, o contribuidor envia o p
 
 {% include diagram.html name="bounty-flow" caption="Uma recompensa, do financiamento ao saque." %}
 
-Os patrocinadores podem pagar agora, e o Gitpay guarda o dinheiro até uma solução ser mesclada, ou se comprometer a pagar depois, e nada é cobrado até uma solução ser aceita. Leia [Financie uma issue](/docs/br/sponsor/) e [Trabalhe em uma issue financiada](/docs/br/contributor/).
+Toda recompensa tem dois lados:
+
+| | Patrocinadores | Contribuidores |
+|---|---|---|
+| **Quem** | Empresas, mantenedores, quem quer uma issue resolvida | Desenvolvedores que resolvem issues |
+| **O que fazem** | Importam uma issue e a financiam, agora ou com um compromisso de pagar depois | Encontram uma issue financiada, abrem um pull request e enviam como solução |
+| **Dinheiro** | Pagam a recompensa mais a taxa do plano | Recebem 92% da recompensa quando o pull request é mesclado |
+| **Comece aqui** | [Comece como patrocinador](/docs/br/getting-started-sponsor/) | [Comece como contribuidor](/docs/br/getting-started-contributor/) |
+
+Os patrocinadores podem pagar agora, e o Gitpay guarda o dinheiro até uma solução ser mesclada, ou se comprometer a pagar depois, e nada é cobrado até uma solução ser aceita.
 
 ## Solicitações de pagamento
 

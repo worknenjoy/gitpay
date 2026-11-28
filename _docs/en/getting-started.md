@@ -12,8 +12,8 @@ redirect_from:
 Gitpay connects payments to the work being done. It has two products, and you can use either or both from the same account.
 
 <div class="card-grid two">
-<a class="link-card" href="/docs/en/sponsor/"><span class="card-icon">{% include icon.html name='code' %}</span><strong>Bounties</strong><span>Put money on a GitHub issue. Whoever's pull request solves it gets paid when it's merged.</span><span class="card-more">Fund an issue →</span></a>
-<a class="link-card" href="/docs/en/service-provider/"><span class="card-icon">{% include icon.html name='receipt' %}</span><strong>Payment requests</strong><span>A payment link for work you delivered. Your customer pays by card, no account needed.</span><span class="card-more">Create a payment link →</span></a>
+<div class="link-card product-card"><span class="card-icon">{% include icon.html name='code' %}</span><strong>Bounties</strong><span>Money on a GitHub issue, paid to whoever's pull request solves it when it's merged. Two sides:</span><div class="role-row"><a href="/docs/en/getting-started-sponsor/"><b>Sponsors fund</b><span>Companies, maintainers, anyone who wants the issue solved</span></a><a href="/docs/en/getting-started-contributor/"><b>Contributors get paid</b><span>Developers who solve the issue with a merged pull request</span></a></div></div>
+<div class="link-card product-card"><span class="card-icon">{% include icon.html name='receipt' %}</span><strong>Payment requests</strong><span>A payment link for work you already delivered. Two sides:</span><div class="role-row"><a href="/docs/en/getting-started-service-provider/"><b>Providers send a link</b><span>Freelancers and anyone selling a digital service</span></a><a href="/docs/en/checkout/"><b>Customers pay</b><span>By card, with no Gitpay account needed</span></a></div></div>
 </div>
 
 ## Bounties
@@ -24,7 +24,16 @@ When the pull request is merged and the issue closes, the contributor sends the 
 
 {% include diagram.html name="bounty-flow" caption="A bounty from funding to payout." %}
 
-Sponsors can pay now, so Gitpay holds the money until a solution is merged, or pledge to pay later, so nothing is charged until a solution is accepted. Read [Fund an issue](/docs/en/sponsor/) and [Work on a funded issue](/docs/en/contributor/).
+Every bounty has two sides:
+
+| | Sponsors | Contributors |
+|---|---|---|
+| **Who** | Companies, maintainers, anyone who wants an issue solved | Developers who solve issues |
+| **What they do** | Import an issue and fund it, now or as a pledge to pay later | Find a funded issue, open a pull request, send it as a solution |
+| **Money** | Pay the bounty plus the plan's fee | Receive 92% of the bounty when the pull request is merged |
+| **Start here** | [Get started as a sponsor](/docs/en/getting-started-sponsor/) | [Get started as a contributor](/docs/en/getting-started-contributor/) |
+
+Sponsors can pay now, so Gitpay holds the money until a solution is merged, or pledge to pay later, so nothing is charged until a solution is accepted.
 
 ## Payment requests
 

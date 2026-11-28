@@ -25,7 +25,7 @@ Qualquer pessoa pode pagar uma solicitação de pagamento ou financiar uma recom
 | | Moeda |
 |---|---|
 | Solicitações de pagamento | Cobradas em USD |
-| Recompensas e ofertas | Cobradas em USD |
+| Recompensas | Cobradas em USD |
 | Carteiras | USD |
 | Seus saques | A moeda do país que você escolheu |
 

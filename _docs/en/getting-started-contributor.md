@@ -31,7 +31,7 @@ Go to **Explore issues**. Each issue shows its bounty, its state and its deadlin
 
 ## 4. Work on it
 
-Read the issue and check **Solutions** to see if someone already sent a pull request. Tell the owner you're working on it, and agree on a date if it matters to them. See [Work on a funded issue](/docs/en/contributor/).
+Read the issue and check **Solutions** to see if someone already sent a pull request. Message the owner to say you're working on it, and agree on a date if it matters to them. See [Work on a funded issue](/docs/en/contributor/).
 
 ## 5. Send your solution and get paid
 
@@ -41,7 +41,7 @@ Open a pull request on the issue's repository and reference the issue, for examp
 
 <div class="callout tip" markdown="1">
 
-**No bounty on the issue you want?** You can still solve it and ask the maintainer for payment, make an offer before you start, or [import your merged pull request](/docs/en/delivering-work/) as a payment request.
+**No bounty on the issue you want?** You can still solve it and ask the maintainer for payment, or [import your merged pull request](/docs/en/delivering-work/) as a payment request.
 
 </div>
 

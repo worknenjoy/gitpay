@@ -19,6 +19,9 @@
     - slug: glossary
       en: Glossary
       br: Glossário
+    - slug: working-with-ai
+      en: Working with AI
+      br: Trabalhando com IA
 
 - tab: guides
   icon: building
@@ -47,8 +50,8 @@
       en: Organizations and projects
       br: Organizações e projetos
     - slug: validating-work
-      en: Review applications and offers
-      br: Avalie candidaturas e ofertas
+      en: Review and merge work
+      br: Revise e mescle o trabalho
     - slug: releasing-bounties
       en: How bounties are paid out
       br: Como as recompensas são pagas
@@ -67,9 +70,6 @@
     - slug: contributor
       en: Work on a funded issue
       br: Trabalhe em uma issue financiada
-    - slug: offers
-      en: Make an offer
-      br: Faça uma oferta
     - slug: pull-requests
       en: Submit a solution
       br: Envie uma solução

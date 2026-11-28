@@ -556,3 +556,12 @@ pre:hover .copy-button, .copy-button:focus { opacity: 1; }
 .prose dl { margin: 0 0 1.4em; border-top: 1px solid var(--line-soft); }
 .prose dt { font-weight: 600; color: var(--ink); padding-top: 14px; }
 .prose dd { margin: 4px 0 0; padding-bottom: 14px; border-bottom: 1px solid var(--line-soft); color: var(--ink-2); }
+
+/* Product cards with two roles (What is Gitpay) */
+.link-card.product-card:hover { border-color: var(--line); box-shadow: none; }
+.role-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.role-row a { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; text-decoration: none !important; background: var(--bg-soft); }
+.role-row a:hover { border-color: var(--green); background: var(--green-50); }
+.role-row b { color: var(--green); font-size: 14.5px; }
+.role-row a span { font-size: 13px; line-height: 1.45; color: var(--muted); }
+@media (max-width: 520px) { .role-row { grid-template-columns: 1fr; } }

@@ -14,9 +14,26 @@ You don't install anything on your repository. You import the issues you want he
 1. **Import** the issues you want help with. → [Import issues and projects](/docs/en/getting-started-maintainer/)
 2. **Fund** them, or invite sponsors to. → [Fund an issue](/docs/en/sponsor/)
 3. **Share** them. **Post on GitHub** adds a comment to the GitHub issue that links to the Gitpay page, so people browsing your repository see the bounty.
-4. **Coordinate** contributors through applications and offers. → [Review applications and offers](/docs/en/validating-work/)
+4. **Coordinate** with contributors through messages, and follow the solutions sent. → [Review and merge work](/docs/en/validating-work/)
 5. **Review and merge** the pull request on GitHub.
 6. The contributor **sends the solution** and is paid automatically. → [How bounties are paid out](/docs/en/releasing-bounties/)
+
+## Why developers still matter
+
+AI coding tools can draft a patch in minutes. They can't own the result. For an issue you care about, you still need someone who:
+
+- understands your codebase and your users, and picks the right fix, not just a fix;
+- tests it against real use, beyond what the tests cover;
+- answers your review comments and iterates until it's ready;
+- is accountable for the change after it's merged.
+
+That's what a bounty pays for. Developers on Gitpay use whatever tools make them faster, AI included, and are paid only when their work is merged. You pay for outcomes, not hours or attempts.
+
+Every contributor on Gitpay has a public profile with the issues they've solved and their merged work, their skills, and whether they're open to new work, so you can see a developer's track record before you merge.
+
+{% include screenshot.html src="/assets/img/docs/profile-contributor.webp" alt="A contributor's public profile with their country, member since date, issues solved, open for job opportunities badge, and their services and bounties tabs." caption="A contributor's public profile shows their track record on Gitpay." url="gitpay.me/#/users/alexandremagno" %}
+
+Read [Working with AI](/docs/en/working-with-ai/) for how to review AI-written pull requests.
 
 ## Write issues that get solved
 

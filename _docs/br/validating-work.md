@@ -1,49 +1,44 @@
 ---
 layout: doc
 lang: br
-title: Avalie candidaturas e ofertas
-subtitle: Coordene quem trabalha em quê. Você não precisa atribuir ninguém, mas isso evita trabalho duplicado.
-description: Como os mantenedores lidam com candidaturas, atribuições e ofertas no Gitpay, e por que o merge do pull request é a aprovação para o pagamento.
-tags: maintainer, applications, offers, review
+title: Revise e mescle o trabalho
+subtitle: A revisão de código acontece no GitHub. O Gitpay paga quando você faz o merge, então veja o que conferir antes.
+description: Como os mantenedores revisam pull requests em issues financiadas no Gitpay, acompanham as soluções enviadas, falam com contribuidores, e por que o merge do pull request é a aprovação para o pagamento.
+tags: maintainer, review, pull-requests, solutions
 ---
 
-Uma recompensa é paga ao autor do pull request mesclado que resolve a issue, seja quem for. Candidaturas e atribuições servem para coordenar, e evitar que duas pessoas passem uma semana na mesma correção.
+Uma recompensa é paga ao autor do pull request mesclado que resolve a issue, seja quem for. Você não aprova pagamentos no Gitpay. Você revisa e mescla no GitHub, como já faz.
 
-## Candidaturas
+## Veja quem está trabalhando nela
 
-Quando um contribuidor se candidata para trabalhar em uma issue, ele aparece na lista de interessados da issue, com a mensagem e a data de entrega sugerida. Você pode:
+A página da issue mostra todas as soluções enviadas para ela, com o estado de cada pull request e o status de pagamento. Contribuidores que querem combinar antes podem mandar mensagem para você pela página da issue.
 
-- **atribuir** a issue a ele;
-- **sugerir outra data**, se a dele não funcionar;
-- **mandar uma mensagem** para tirar dúvidas antes.
-
-O contribuidor atribuído vê a issue em **Minhas tarefas**, nas issues em que está trabalhando. Para desfazer uma atribuição, remova o responsável da issue.
-
-## Ofertas
-
-Uma oferta é um contribuidor propondo um valor de recompensa e um prazo, muitas vezes em uma issue ainda sem recompensa, ou quando ele acha que o trabalho é maior do que a recompensa atual. As ofertas ficam em **Ofertas**, na issue.
-
-{% include screenshot.html src="/assets/img/docs/offers-list.webp" alt="Uma oferta na lista, com o contribuidor, o valor, o status e os botões Rejeitar e Aceitar." caption="Uma oferta, com Rejeitar e Aceitar." %}
-
-Se você **aceitar** uma oferta, o Gitpay cria um pedido com esse valor, mais a taxa do plano, para você pagar. O contribuidor recebe quando a solução dele for mesclada, como em qualquer recompensa. Se você **rejeitar**, o contribuidor é avisado.
+{% include screenshot.html src="/assets/img/docs/solutions-sent.webp" alt="A gaveta de soluções enviadas com dois pull requests: um mesclado e pronto para pagar, outro aberto e aguardando merge." caption="Soluções enviadas para uma issue, com o status de cada uma." narrow="true" %}
 
 ## Mensagens
 
-Os contribuidores podem mandar mensagem para quem importou a issue pela página dela. As mensagens são enviadas por e-mail, e o endereço de quem envia fica oculto.
+Os contribuidores podem mandar mensagem para quem importou a issue. As mensagens chegam por e-mail, e o endereço de quem envia fica oculto até você responder.
 
 {% include screenshot.html src="/assets/img/docs/message-importer.webp" alt="A janela de mensagem com assuntos: dúvida sobre a issue, pedir para adicionar recompensa, estou trabalhando nela, pagamento ou saque, outro." caption="Os contribuidores falam com o importador sem ver o e-mail dele." narrow="true" %}
 
 Mantenha a discussão técnica na issue do GitHub, onde os outros mantenedores podem ver.
 
-## Revisando o trabalho
-
-A revisão de código acontece no GitHub. O Gitpay não pede que você aprove o pagamento: quando você mescla o pull request e a issue é fechada, o contribuidor envia a solução e recebe automaticamente.
+## Antes do merge
 
 <div class="callout warning" markdown="1">
 
-**O merge é a aprovação.** Antes de mesclar um pull request em uma issue financiada, confirme que ele resolve mesmo a issue. Depois do merge, com a issue fechada, o autor pode reivindicar a recompensa.
+**O merge é a aprovação.** Depois que um pull request em uma issue financiada é mesclado e a issue é fechada, o autor pode reivindicar a recompensa. Não existe uma segunda etapa no Gitpay.
 
 </div>
+
+Confira que:
+
+- o pull request resolve mesmo a issue, de acordo com os critérios de aceite que você escreveu;
+- os testes passam, e a mudança funciona quando você roda;
+- ele foi aberto pela conta do GitHub do próprio contribuidor, não por um bot (pull requests de bots não podem reivindicar recompensa);
+- a descrição cita a issue, por exemplo `Fixes #123`, para a issue fechar no merge.
+
+Pull requests escritos por IA passam pela mesma revisão que qualquer outro. Veja [Trabalhando com IA](/docs/br/working-with-ai/).
 
 ## Soluções sem recompensa
 
@@ -51,4 +46,4 @@ Se uma issue não tem recompensa, um contribuidor ainda pode enviar uma soluçã
 
 ## Próximos passos
 
-{% include related.html pages="releasing-bounties,offers,sponsor" %}
+{% include related.html pages="releasing-bounties,working-with-ai,sponsor" %}
