@@ -39,6 +39,10 @@ Sim. Financie a issue, ou peça que ele envie uma solicitação de pagamento pel
 
 Sim, quando uma issue é importada e quando uma recompensa é adicionada, com um link para a página do Gitpay. Veja [Integração com o GitHub](/docs/br/github-integration/).
 
+### Ferramentas de código com IA tornam as recompensas desnecessárias?
+
+Não. A IA deixa o primeiro rascunho barato, mas alguém ainda precisa escolher a correção certa, testar, ajustar na revisão e responder pela mudança depois do merge. Uma recompensa paga um desenvolvedor por esse resultado, com as ferramentas que ele usar. Veja [O fluxo do mantenedor](/docs/br/maintainer/#por-que-os-desenvolvedores-ainda-importam).
+
 ### Como atraio contribuidores?
 
 Escreva uma issue clara, financie com antecedência em vez de só prometer, defina um prazo e use **Postar no GitHub** para quem navega pelo repositório ver a recompensa.

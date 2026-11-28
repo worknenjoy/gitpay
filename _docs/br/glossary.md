@@ -44,15 +44,6 @@ tags: glossary, reference, terms
 **Solução**
 : Um pull request mesclado que o contribuidor envia ao Gitpay para receber a recompensa.
 
-**Candidatura**
-: Um contribuidor avisando o dono que quer trabalhar em uma issue, com uma mensagem e uma data de entrega sugerida.
-
-**Oferta**
-: Um contribuidor propondo um valor de recompensa e um prazo para uma issue. Se aceita, vira uma recompensa para o dono pagar.
-
-**Responsável**
-: O contribuidor a quem a issue foi atribuída. A atribuição serve para coordenar; a recompensa vai para quem for o autor do pull request mesclado.
-
 **Estados da issue**
 : **Criada** (sem recompensa), **Financiada** (dinheiro guardado), **Reivindicada** (solução aceita, transferência iniciada), **Concluída** (contribuidor pago), **Fechada** (fechada no Gitpay, por exemplo depois de um reembolso).
 

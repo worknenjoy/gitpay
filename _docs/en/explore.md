@@ -33,7 +33,7 @@ Before you start, the issue page tells you what you need to know.
 
 | State | Meaning for you |
 |---|---|
-| **Created** | No bounty. You can still solve it and request payment, or make an offer. |
+| **Created** | No bounty. You can still solve it and request payment from the maintainer. |
 | **Funded** | Money is held for whoever solves it. |
 | **Claimed** | A solution was accepted. |
 | **Completed** | The bounty was paid. |
@@ -45,4 +45,4 @@ Gitpay sends a weekly email with new bounties, so you don't have to check every 
 
 ## Next steps
 
-{% include related.html pages="contributor,offers,pull-requests" %}
+{% include related.html pages="contributor,pull-requests,working-with-ai" %}

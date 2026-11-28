@@ -182,8 +182,8 @@ module.exports = [
     width: 960, height: 520,
     title: { en: 'Main data model', br: 'Modelo de dados principal' },
     desc: {
-      en: 'Users import Tasks (issues), which belong to Projects and Organizations. Orders fund Tasks under a Plan. Contributors apply (Assign), make Offers and send TaskSolutions; accepted work creates Transfers, and Payouts move money out. Payment requests have payments and transfers. Wallets are topped up with WalletOrders.',
-      br: 'Usuários importam Tasks (issues), que pertencem a Projects e Organizations. Orders financiam Tasks sob um Plan. Contribuidores se candidatam (Assign), fazem Offers e enviam TaskSolutions; trabalho aceito gera Transfers, e Payouts tiram o dinheiro. Solicitações de pagamento têm pagamentos e transferências. Carteiras recebem WalletOrders.'
+      en: 'Users import Tasks (issues), which belong to Projects and Organizations. Orders fund Tasks under a Plan. Contributors are assigned (Assign) and send TaskSolutions; accepted work creates Transfers, and Payouts move money out. Payment requests have payments and transfers. Wallets are topped up with WalletOrders.',
+      br: 'Usuários importam Tasks (issues), que pertencem a Projects e Organizations. Orders financiam Tasks sob um Plan. Contribuidores são atribuídos (Assign) e enviam TaskSolutions; trabalho aceito gera Transfers, e Payouts tiram o dinheiro. Solicitações de pagamento têm pagamentos e transferências. Carteiras recebem WalletOrders.'
     },
     groups: [
       { x: 245, y: 14, w: 700, h: 232, label: { en: 'Bounties', br: 'Recompensas' } },
@@ -196,7 +196,7 @@ module.exports = [
       { id: 'task', x: 265, y: 46, w: 200, h: 64, kind: 'gitpay', title: 'Task', sub: { en: 'an imported issue', br: 'uma issue importada' } },
       { id: 'order', x: 500, y: 46, w: 200, h: 64, kind: 'money', title: 'Order', sub: { en: 'a bounty payment + Plan', br: 'um pagamento + Plan' } },
       { id: 'transfer', x: 735, y: 46, w: 190, h: 64, kind: 'money', title: 'Transfer', sub: { en: 'bounty to contributor', br: 'recompensa ao contribuidor' } },
-      { id: 'assign', x: 265, y: 150, w: 200, h: 64, kind: 'ext', title: 'Assign · Offer', sub: { en: 'applications and offers', br: 'candidaturas e ofertas' } },
+      { id: 'assign', x: 265, y: 150, w: 200, h: 64, kind: 'ext', title: 'Assign', sub: { en: 'who is assigned', br: 'quem está atribuído' } },
       { id: 'sol', x: 500, y: 150, w: 200, h: 64, kind: 'github', title: 'TaskSolution', sub: { en: 'a submitted pull request', br: 'um pull request enviado' } },
       { id: 'payout', x: 735, y: 150, w: 190, h: 64, kind: 'ext', title: 'Payout', sub: { en: 'balance to bank', br: 'saldo para o banco' } },
       { id: 'pr', x: 265, y: 296, w: 200, h: 66, kind: 'gitpay', title: 'PaymentRequest', sub: { en: 'a payment link', br: 'um link de pagamento' } },

@@ -29,8 +29,8 @@ Os models ficam em `src/models/`, um arquivo por model. As migrações estão em
 | `Task` | Uma issue importada. No app, se chama issue. Guarda a URL, o provedor, o estado, o valor, o prazo e a visibilidade. |
 | `Order` | Um pagamento para a recompensa de uma task: cartão, fatura, carteira ou pagar depois. Ligado a um `Plan`. |
 | `Plan`, `PlanSchema` | O plano de taxa aplicado a um order: open source (8%), open source a partir de US$ 5.000 (0%), privado (18%), além dos planos de reembolso. |
-| `Assign` | Um contribuidor se candidatando a uma task, com mensagem e data. |
-| `Offer` | Um contribuidor propondo um valor de recompensa e um prazo. |
+| `Assign` | Um contribuidor atribuído a uma task. |
+| `Offer` | Legado: ofertas de recompensa de contribuidores. As ofertas não fazem mais parte do app. |
 | `TaskSolution` | Um pull request enviado como solução, com o resultado de cada verificação. |
 | `Transfer` | Uma recompensa transferida para a conta de saque do contribuidor. |
 | `Payout` | Dinheiro saindo do saldo de saque de um usuário para o banco. |

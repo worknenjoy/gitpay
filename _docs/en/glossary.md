@@ -44,15 +44,6 @@ tags: glossary, reference, terms
 **Solution**
 : A merged pull request that a contributor sends to Gitpay to get the bounty.
 
-**Application**
-: A contributor telling the owner they want to work on an issue, with a message and a suggested delivery date.
-
-**Offer**
-: A contributor proposing a bounty value and a deadline for an issue. If accepted, it becomes a bounty for the owner to pay.
-
-**Assignee**
-: The contributor an issue is assigned to. Assigning is for coordination; the bounty goes to whoever authored the merged pull request.
-
 **Issue states**
 : **Created** (no bounty), **Funded** (money held), **Claimed** (solution accepted, transfer started), **Completed** (contributor paid), **Closed** (closed on Gitpay, for example after a refund).
 
