@@ -1,0 +1,3 @@
+{%- assign r_lang = page.lang | default: 'en' -%}
+{%- assign r_slugs = include.pages | split: ',' -%}
+<div class="card-grid">{% for s in r_slugs %}{% assign s = s | strip %}{% for section in site.data.navigation_docs %}{% for item in section.pages %}{% if item.slug == s %}<a class="link-card" href="{{ '/docs/' | append: r_lang | append: '/' | append: s | append: '/' | relative_url }}"><span>{{ section[r_lang] }}</span><strong>{{ item[r_lang] }}</strong><span class="card-more">{% if r_lang == 'br' %}Ler{% else %}Read{% endif %} →</span></a>{% endif %}{% endfor %}{% endfor %}{% endfor %}</div>

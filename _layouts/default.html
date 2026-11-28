@@ -1,25 +1,12 @@
 <!DOCTYPE html>
-<html lang="{{ page.lang | default: site.lang | default: 'en' }}">
-
-    {% include head.html %}
-
-    <body>
-
-    {% include header.html %}
-
-    {% if page.hero and page.layout != 'home' %}
-        {% include hero.html %}
-    {% endif %}
-
-    {{ content }}
-
-    {% include offcanvas.html %}
-
-    {% if page.layout != 'doc' %}
-        {% include footer.html %}
-    {% endif %}
-
-    </body>
-
-
+{% include page-vars.html %}
+<html lang="{% if lang == 'br' %}pt-BR{% else %}en{% endif %}">
+{% include head.html %}
+<body class="layout-{{ page.layout | default: 'page' }}{% if page.body_class %} {{ page.body_class }}{% endif %}">
+{% include header.html %}
+<main id="main">
+{{ content }}
+</main>
+{% include footer.html %}
+</body>
 </html>

@@ -1,75 +1,38 @@
 ---
 layout: default
 ---
-
-<div class="uk-section">
-    <div class="uk-container">
-        <div class="uk-grid-large" data-uk-grid>
-            <div class="sidebar-fixed-width uk-visible@m">
-                <div class="sidebar-docs uk-position-fixed">
-                    {% assign nav_lang = page.lang | default: 'en' %}
-                    <nav aria-label="Documentation">
-                      {% for section in site.data.navigation_docs %}
-                      <h5>{{ section[nav_lang] }}</h5>
-                      <ul class="uk-nav uk-nav-default doc-nav">
-                        {% for item in section.pages %}
-                        {% assign doc_url = '/docs/' | append: nav_lang | append: '/' | append: item.slug | append: '/' %}
-                        <li class="{% if doc_url == page.url %}uk-active{% endif %}"><a href="{{ doc_url | relative_url }}" {% if doc_url == page.url %}aria-current="page"{% endif %}>{{ item[nav_lang] }}</a></li>
-                        {% endfor %}
-                      </ul>
-                      {% endfor %}
-                    </nav>
-                </div>
-            </div>
-
-            <div class="uk-width-1-1 uk-width-expand@m">
-                <details class="uk-hidden@m uk-margin-bottom">
-                  <summary>{% if page.lang == 'br' %}Navegar pela documentação{% else %}Browse documentation{% endif %}</summary>
-                  <nav aria-label="Documentation" class="uk-margin-small-top">
-                    {% for section in site.data.navigation_docs %}
-                    <h5>{{ section[nav_lang] }}</h5>
-                    <ul class="uk-nav uk-nav-default doc-nav">
-                      {% for item in section.pages %}
-                      {% assign doc_url = '/docs/' | append: nav_lang | append: '/' | append: item.slug | append: '/' %}
-                      <li class="{% if doc_url == page.url %}uk-active{% endif %}"><a href="{{ doc_url | relative_url }}" {% if doc_url == page.url %}aria-current="page"{% endif %}>{{ item[nav_lang] }}</a></li>
-                      {% endfor %}
-                    </ul>
-                    {% endfor %}
-                  </nav>
-                </details>
-
-                <article class="uk-article">
-
-                    <h1 class="uk-article-title">{{ page.title | escape }}</h1>
-
-                    {% if page.subtitle %}<p class="subtitle uk-text-lead uk-text-muted">{{ page.subtitle }}</p>{% endif %}
-
-                    <div class="uk-article-meta uk-margin-top uk-margin-medium-bottom">
-                        {% include post-meta.html %}
-                    </div>
-
-                    <div class="article-content">
-                        {{ content }}
-                        {% include share.html %}
-                    </div>
-
-                    <hr class="uk-margin-medium">
-
-
-                    {% include related-docs.html %}
-
-                    {% if site.disqus.shortname %} {% include disqus_comments.html %} {% endif %}
-                </article>
-
-                <script>
-                    // Table of contents scroll to
-                    UIkit.scroll('#markdown-toc a', {
-                        duration: 400,
-                        offset: 120
-                    });
-                </script>
-
-            </div>
-
+{% include page-vars.html %}
+<div class="docs-shell">
+  {% include sidebar.html %}
+  <div class="sidebar-overlay" data-nav-close></div>
+  <article class="docs-article" data-article>
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="{{ '/' | append: lang | append: '/' | relative_url }}">{{ t.docs }}</a>
+      {%- if current_section %}<span aria-hidden="true">/</span><span>{{ current_section[lang] }}</span>{% endif %}
+    </nav>
+    <header class="article-header">
+      <h1>{{ page.title }}</h1>
+      {%- if page.subtitle %}<p class="lead">{{ page.subtitle }}</p>{% endif %}
+    </header>
+    <div class="prose">
+{{ content }}
     </div>
+    <footer class="article-footer">
+      <nav class="pager" aria-label="{% if lang == 'br' %}Paginação{% else %}Pagination{% endif %}">
+        {%- if prev_item %}
+        <a class="pager-link prev" href="{{ docs_root | append: prev_item.slug | append: '/' | relative_url }}"><span>{{ t.previous }}</span><strong>{{ prev_item[lang] }}</strong></a>
+        {%- else %}<span></span>{% endif %}
+        {%- if next_item %}
+        <a class="pager-link next" href="{{ docs_root | append: next_item.slug | append: '/' | relative_url }}"><span>{{ t.next }}</span><strong>{{ next_item[lang] }}</strong></a>
+        {%- endif %}
+      </nav>
+      <div class="article-meta">
+        <a href="https://github.com/worknenjoy/gitpay/edit/gh-pages/{{ page.path }}">{% include icon.html name='github' px=15 %} {{ t.edit_page }}</a>
+        <a href="{{ alt_url | relative_url }}" lang="{% if other == 'br' %}pt-BR{% else %}en{% endif %}">{% include icon.html name='globe' px=15 %} {{ t.other_language }}</a>
+      </div>
+    </footer>
+  </article>
+  <aside class="docs-toc" aria-label="{{ t.on_this_page }}">
+    <div class="toc-inner" data-toc data-title="{{ t.on_this_page }}"></div>
+  </aside>
 </div>

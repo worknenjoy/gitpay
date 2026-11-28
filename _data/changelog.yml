@@ -1,40 +1,254 @@
-# Changelog page source
-- title: Version v2.0
-  label: IN PROGRESS
-  date: 01 Jan, 2024
-  list:
-   - Fully Redesign
-   - User journey based on user type
-   - Responsive design
-   - The platform is working for bounties from Gitpay
-   - Improving transfers
-- title: Version v1.7
-  label: IN PRODUCTION
-  date: 17 November, 2023
-  list:
-   - Bank account activation
-   - User login redesign
-   - GDPR
-   - Stable
-   - Many bug fixes and refactoring
-   - Partial redesign
-- title: Version v1.6
-  label: IN PROGRESS
-  date: 17 November, 2018
-  list:
-  - Interest in solve issue page redesign
-  - Critical bugs
-- title: Version v1.5
-  label: IN PRODUCTION
-  date: 06 November, 2018
-  list:
-  - Bugs with translation fixed
-  - First test with reviewers and translators using the platform
-- title: Version 1.4.0
-  label: IN PRODUCTION
-  date: 20 September, 2018
-  list:
-  - Filter tasks by status
-  - Invite user to a task
-  - Notifications about deadlines
-  - 'Documentation for <a href="https://gitpay.me">Gitpay</a> - <a href="https://docs.gitpay.me">docs.gitpay.me</a>'
+# Changelog, newest first. Built from the commit history of github.com/worknenjoy/gitpay.
+# type: new | improved | fixed | dev
+releases:
+  - date: 2026-11
+    en: { title: "A new issue page and a lower fee for payment requests", month: "November 2026" }
+    br: { title: "Nova página de issue e taxa menor para solicitações de pagamento", month: "Novembro de 2026" }
+    items:
+      - type: new
+        en: "Redesigned issue page: state, visibility and deadline at a glance, a bounty card with a per-sponsor breakdown, and the steps to solve the issue."
+        br: "Página de issue redesenhada: estado, visibilidade e prazo de relance, um cartão de recompensa com o detalhe por patrocinador e os passos para resolver a issue."
+      - type: improved
+        en: "New payment requests are charged directly on the seller's Whop account with a 5% platform fee. Older links keep their 8% rate."
+        br: "Novas solicitações de pagamento são cobradas direto na conta Whop do vendedor, com taxa de plataforma de 5%. Links antigos mantêm a taxa de 8%."
+      - type: improved
+        en: "Bounties of $5,000 or more paid by invoice no longer carry a fee, the same as card payments."
+        br: "Recompensas de US$ 5.000 ou mais pagas por fatura não têm mais taxa, igual aos pagamentos com cartão."
+      - type: improved
+        en: "The dashboard shows your automatic withdrawal schedule and the next run date."
+        br: "O painel mostra sua programação de saques automáticos e a data da próxima execução."
+      - type: fixed
+        en: "Contributors can make offers on issues they don't own."
+        br: "Contribuidores podem fazer ofertas em issues que não são deles."
+      - type: fixed
+        en: "Security hardening across orders, payments, wallets and issue imports."
+        br: "Reforço de segurança em pedidos, pagamentos, carteiras e importação de issues."
+      - type: dev
+        en: "Scheduled jobs start moving to Inngest, behind the INNGEST_ENABLED flag."
+        br: "As tarefas agendadas começam a migrar para o Inngest, controladas pela variável INNGEST_ENABLED."
+  - date: 2026-10
+    en: { title: "Faster starts from Explore", month: "October 2026" }
+    br: { title: "Começos mais rápidos pelo Explorar", month: "Outubro de 2026" }
+    items:
+      - type: improved
+        en: "When there are no issues to show, Explore offers to import an issue or create a payment request instead of an empty page."
+        br: "Quando não há issues para mostrar, o Explorar oferece importar uma issue ou criar uma solicitação de pagamento, em vez de uma página vazia."
+  - date: 2026-09
+    en: { title: "Import a pull request, dashboards for every role", month: "September 2026" }
+    br: { title: "Importe um pull request, painéis para cada papel", month: "Setembro de 2026" }
+    items:
+      - type: new
+        en: "Import a merged pull request as a payment request, and post the payment link as a comment on the pull request."
+        br: "Importe um pull request mesclado como solicitação de pagamento e publique o link de pagamento como comentário no pull request."
+      - type: new
+        en: "Dashboards for contributors, sponsors, maintainers and service providers, with a get-started checklist for each."
+        br: "Painéis para contribuidores, patrocinadores, mantenedores e prestadores de serviço, com uma lista de primeiros passos para cada um."
+      - type: new
+        en: "Public profiles can list your payment links and the solutions you sent."
+        br: "Perfis públicos podem listar seus links de pagamento e as soluções que você enviou."
+      - type: new
+        en: "Refunds for payment requests, with a confirmation email to the customer."
+        br: "Reembolsos para solicitações de pagamento, com e-mail de confirmação para o cliente."
+      - type: improved
+        en: "Request payouts to your Whop payout method from Gitpay, newest payouts first."
+        br: "Solicite saques para o seu método de saque na Whop pelo Gitpay, com os mais recentes primeiro."
+      - type: improved
+        en: "The design system is published with the docs, at /storybook."
+        br: "O design system é publicado junto com a documentação, em /storybook."
+      - type: fixed
+        en: "Checkout amounts are no longer rounded, so $21.60 is charged as $21.60."
+        br: "Os valores do checkout não são mais arredondados: US$ 21,60 é cobrado como US$ 21,60."
+  - date: 2026-08
+    en: { title: "Whop for checkout and payouts", month: "August 2026" }
+    br: { title: "Whop para checkout e saques", month: "Agosto de 2026" }
+    items:
+      - type: new
+        en: "Whop joins as a payment provider: identity verification, checkout and payouts to more than 100 countries."
+        br: "A Whop entra como provedor de pagamento: verificação de identidade, checkout e saques para mais de 100 países."
+      - type: new
+        en: "Custom-amount payment requests open a Gitpay page where the customer types the amount and pays without leaving it."
+        br: "Solicitações com valor livre abrem uma página do Gitpay onde o cliente digita o valor e paga sem sair dela."
+      - type: improved
+        en: "Payout details, payout notifications and a clearer dispute flow."
+        br: "Detalhes de saque, notificações de saque e um fluxo de disputa mais claro."
+      - type: improved
+        en: "Empty states for payouts, claims and disputes link to the matching guide."
+        br: "As telas vazias de saques, reivindicações e disputas levam ao guia correspondente."
+  - date: 2026-06
+    en: { title: "Unclaimed bounties get reminders and refunds", month: "June and July 2026" }
+    br: { title: "Recompensas não reivindicadas ganham lembretes e reembolsos", month: "Junho e julho de 2026" }
+    items:
+      - type: new
+        en: "Authors of merged pull requests on funded issues are reminded on the 26th of each month. After two reminders, the bounty is refunded to the sponsors."
+        br: "Autores de pull requests mesclados em issues financiadas recebem um lembrete todo dia 26. Depois de dois lembretes, a recompensa é reembolsada aos patrocinadores."
+      - type: improved
+        en: "Bounties paid from a wallet are refunded to the wallet."
+        br: "Recompensas pagas com carteira são reembolsadas na carteira."
+  - date: 2026-05
+    en: { title: "Platform stats and more payout countries", month: "May 2026" }
+    br: { title: "Estatísticas da plataforma e mais países de saque", month: "Maio de 2026" }
+    items:
+      - type: new
+        en: "Public pages show platform totals for bounties and payment requests."
+        br: "As páginas públicas mostram os totais da plataforma em recompensas e solicitações de pagamento."
+      - type: improved
+        en: "Payouts to Vietnam and Chile."
+        br: "Saques para o Vietnã e o Chile."
+      - type: improved
+        en: "Email alerts when your payout account is missing required information."
+        br: "Alertas por e-mail quando falta alguma informação obrigatória na sua conta de saque."
+      - type: fixed
+        en: "Not listed issues no longer appear in public listings."
+        br: "Issues não listadas não aparecem mais nas listagens públicas."
+  - date: 2026-04
+    en: { title: "Faster issue lists", month: "April 2026" }
+    br: { title: "Listas de issues mais rápidas", month: "Abril de 2026" }
+    items:
+      - type: improved
+        en: "Every issue list is paginated and filtered on the server, with a new table design."
+        br: "Toda lista de issues é paginada e filtrada no servidor, com um novo design de tabela."
+      - type: improved
+        en: "New cards for projects and organizations."
+        br: "Novos cartões para projetos e organizações."
+  - date: 2026-03
+    en: { title: "The service provider role", month: "March 2026" }
+    br: { title: "O papel de prestador de serviço", month: "Março de 2026" }
+    items:
+      - type: new
+        en: "A Provider role for people who sell services, with sign-up by account type."
+        br: "Um papel de Prestador para quem vende serviços, com cadastro por tipo de conta."
+      - type: new
+        en: "Post on GitHub: share a Gitpay issue as a comment on the GitHub issue."
+        br: "Publicar no GitHub: compartilhe uma issue do Gitpay como comentário na issue do GitHub."
+      - type: improved
+        en: "Redesigned project and organization lists."
+        br: "Listas de projetos e organizações redesenhadas."
+  - date: 2026-02
+    en: { title: "Instructions after payment", month: "February 2026" }
+    br: { title: "Instruções após o pagamento", month: "Fevereiro de 2026" }
+    items:
+      - type: new
+        en: "Payment requests can email your customer instructions after they pay."
+        br: "Solicitações de pagamento podem enviar instruções por e-mail ao cliente depois que ele paga."
+      - type: improved
+        en: "Payouts to Morocco and Ethiopia."
+        br: "Saques para o Marrocos e a Etiópia."
+      - type: dev
+        en: "The backend moves to TypeScript and async/await."
+        br: "O backend passa para TypeScript e async/await."
+  - date: 2026-01
+    en: { title: "Notifications for new bounties", month: "January 2026" }
+    br: { title: "Notificações de novas recompensas", month: "Janeiro de 2026" }
+    items:
+      - type: new
+        en: "New issues and bounties are announced in the Gitpay Slack community."
+        br: "Novas issues e recompensas são anunciadas na comunidade do Gitpay no Slack."
+  - date: 2025-12
+    en: { title: "Invoices and disputes", month: "December 2025" }
+    br: { title: "Faturas e disputas", month: "Dezembro de 2025" }
+    items:
+      - type: new
+        en: "Invoice settings: the company details printed on your invoices."
+        br: "Configurações de fatura: os dados da empresa impressos nas suas faturas."
+      - type: new
+        en: "Pay bounty invoices from Gitpay, and see payout details."
+        br: "Pague faturas de recompensas pelo Gitpay e veja os detalhes dos saques."
+      - type: improved
+        en: "Disputes and refunds on payment requests are handled automatically from provider webhooks."
+        br: "Disputas e reembolsos em solicitações de pagamento são tratados automaticamente pelos webhooks dos provedores."
+      - type: improved
+        en: "A redesigned dashboard."
+        br: "Um painel redesenhado."
+  - date: 2025-11
+    en: { title: "Wallets, payments and mobile", month: "November 2025" }
+    br: { title: "Carteiras, pagamentos e celular", month: "Novembro de 2025" }
+    items:
+      - type: improved
+        en: "Redesigned Wallets and Payments sections."
+        br: "Seções de Carteiras e Pagamentos redesenhadas."
+      - type: improved
+        en: "Edit the title and description of a payment request."
+        br: "Edite o título e a descrição de uma solicitação de pagamento."
+      - type: improved
+        en: "A collapsible menu and a better layout on phones."
+        br: "Um menu recolhível e um layout melhor no celular."
+  - date: 2025-10
+    en: { title: "A new issue page", month: "October 2025" }
+    br: { title: "Uma nova página de issue", month: "Outubro de 2025" }
+    items:
+      - type: improved
+        en: "Redesigned issue page."
+        br: "Página de issue redesenhada."
+      - type: improved
+        en: "Payment request payments record the customer's name and email."
+        br: "Os pagamentos de solicitações registram o nome e o e-mail do cliente."
+      - type: improved
+        en: "Payouts to Bangladesh."
+        br: "Saques para Bangladesh."
+  - date: 2025-07
+    en: { title: "Claims and custom amounts", month: "July to September 2025" }
+    br: { title: "Reivindicações e valores livres", month: "Julho a setembro de 2025" }
+    items:
+      - type: new
+        en: "Claims: one place to see money owed to you from bounties and payment requests."
+        br: "Reivindicações: um só lugar para ver o dinheiro devido a você por recompensas e solicitações de pagamento."
+      - type: new
+        en: "Payment requests with a custom amount, and settings such as deactivate after payment."
+        br: "Solicitações de pagamento com valor livre e configurações como desativar após o pagamento."
+      - type: new
+        en: "Payout schedule and manual payouts, with amounts shown in your currency."
+        br: "Programação de saques e saques manuais, com valores na sua moeda."
+      - type: improved
+        en: "Filters on the public Explore page."
+        br: "Filtros na página pública Explorar."
+      - type: new
+        en: "Close your account from your settings."
+        br: "Encerre sua conta pelas configurações."
+  - date: 2025-06
+    en: { title: "Payment requests", month: "June 2025" }
+    br: { title: "Solicitações de pagamento", month: "Junho de 2025" }
+    items:
+      - type: new
+        en: "Payment requests: create a payment link for work you delivered and send it to your customer."
+        br: "Solicitações de pagamento: crie um link de pagamento pelo trabalho entregue e envie ao seu cliente."
+  - date: 2025-01
+    en: { title: "New fee plans and deadlines", month: "January to May 2025" }
+    br: { title: "Novos planos de taxa e prazos", month: "Janeiro a maio de 2025" }
+    items:
+      - type: improved
+        en: "Fee plans: 8% for open source bounties, no fee from $5,000, and 18% for private issues."
+        br: "Planos de taxa: 8% para recompensas open source, sem taxa a partir de US$ 5.000 e 18% para issues privadas."
+      - type: new
+        en: "Set a deadline on an issue from a new drawer."
+        br: "Defina um prazo para uma issue em uma nova gaveta."
+      - type: new
+        en: "Filter projects by programming language."
+        br: "Filtre projetos por linguagem de programação."
+      - type: improved
+        en: "Account settings show the status of your account holder and bank account."
+        br: "As configurações da conta mostram o status do titular e da conta bancária."
+years:
+  - year: 2024
+    en: "Redesigned offers and invites, payout currency per account, payouts to Colombia and the Philippines, and a new solution flow."
+    br: "Ofertas e convites redesenhados, moeda de saque por conta, saques para a Colômbia e as Filipinas e um novo fluxo de soluções."
+  - year: 2023
+    en: "New profile and issue pages with solving instructions, filters by label, GitHub comments when an issue is added, and direct payments to contributors."
+    br: "Novas páginas de perfil e de issue com instruções para resolver, filtros por label, comentários no GitHub quando uma issue é adicionada e pagamentos diretos a contribuidores."
+  - year: 2022
+    en: "Redesigned account details, and issues updated automatically when an invoice is paid."
+    br: "Dados da conta redesenhados e issues atualizadas automaticamente quando uma fatura é paga."
+  - year: 2021
+    en: "Invoices for bounties and offers, public profile pages, and platform stats on the home page."
+    br: "Faturas para recompensas e ofertas, páginas de perfil públicas e estatísticas da plataforma na página inicial."
+  - year: 2020
+    en: "Projects and organizations created when you import an issue, the team page, and translated notifications."
+    br: "Projetos e organizações criados ao importar uma issue, a página da equipe e notificações traduzidas."
+  - year: 2019
+    en: "Private GitHub repositories, offers, issue history, weekly bounty emails, and PayPal payments."
+    br: "Repositórios privados do GitHub, ofertas, histórico da issue, e-mails semanais de recompensas e pagamentos com PayPal."
+  - year: 2018
+    en: "Import GitHub issues and fund them by card, sign-in with email, deadline notifications, and a reviewed Portuguese translation."
+    br: "Importe issues do GitHub e financie com cartão, login com e-mail, notificações de prazo e a tradução para português revisada."
+  - year: 2017
+    en: "Gitpay starts as an open source project, with sign-in through GitHub, Google or Facebook."
+    br: "O Gitpay começa como projeto open source, com login pelo GitHub, Google ou Facebook."

@@ -1,64 +1,117 @@
-# One task-based map shared by every documentation page.
-- en: Start here
+# Documentation map. Drives the sidebar, the header tabs, breadcrumbs and previous/next links.
+# Every page listed here must exist in both _docs/en/ and _docs/br/ with the same slug.
+# tab: guides | developers
+
+- tab: guides
+  icon: rocket
+  en: Get started
   br: Comece aqui
   pages:
     - slug: getting-started
       en: What is Gitpay?
       br: O que é o Gitpay?
-- en: Get paid for work
-  br: Receba pelo seu trabalho
-  pages:
-    - slug: getting-started-service-provider
-      en: Get started as a service provider
-      br: Comece como prestador de serviço
-    - slug: service-provider
-      en: Request payment from a customer
-      br: Solicite pagamento a um cliente
-    - slug: delivering-work
-      en: Payment requests for pull requests
-      br: Solicitações de pagamento para pull requests
-- en: Contribute to projects
-  br: Contribua com projetos
-  pages:
-    - slug: getting-started-contributor
-      en: Get started as a contributor
-      br: Comece como contribuidor
-    - slug: contributor
-      en: Work on a funded issue
-      br: Trabalhe em uma issue financiada
-    - slug: pull-requests
-      en: Submit a solution
-      br: Envie uma solução
-    - slug: claims
-      en: Claims
-      br: Reivindicações
-- en: Fund and manage work
-  br: Financie e gerencie trabalho
+    - slug: how-it-works
+      en: How Gitpay works
+      br: Como o Gitpay funciona
+    - slug: choose-your-path
+      en: Choose your path
+      br: Escolha seu caminho
+    - slug: glossary
+      en: Glossary
+      br: Glossário
+
+- tab: guides
+  icon: building
+  en: Fund work
+  br: Financie trabalho
   pages:
     - slug: getting-started-sponsor
       en: Get started as a sponsor
       br: Comece como patrocinador
+    - slug: maintainer
+      en: The maintainer workflow
+      br: O fluxo do mantenedor
+    - slug: getting-started-maintainer
+      en: Import issues and projects
+      br: Importe issues e projetos
     - slug: sponsor
       en: Fund an issue
       br: Financie uma issue
     - slug: funding-issues
-      en: Payment options for sponsors
-      br: Formas de pagamento para patrocinadores
-    - slug: getting-started-maintainer
-      en: Import issues and projects
-      br: Importe issues e projetos
+      en: Payment methods
+      br: Formas de pagamento
+    - slug: wallets
+      en: Wallets
+      br: Carteiras
+    - slug: organizations-and-projects
+      en: Organizations and projects
+      br: Organizações e projetos
     - slug: validating-work
       en: Review applications and offers
       br: Avalie candidaturas e ofertas
     - slug: releasing-bounties
       en: How bounties are paid out
       br: Como as recompensas são pagas
-- en: Payments and payouts
+
+- tab: guides
+  icon: code
+  en: Solve issues
+  br: Resolva issues
+  pages:
+    - slug: getting-started-contributor
+      en: Get started as a contributor
+      br: Comece como contribuidor
+    - slug: explore
+      en: Find bounties
+      br: Encontre recompensas
+    - slug: contributor
+      en: Work on a funded issue
+      br: Trabalhe em uma issue financiada
+    - slug: offers
+      en: Make an offer
+      br: Faça uma oferta
+    - slug: pull-requests
+      en: Submit a solution
+      br: Envie uma solução
+    - slug: claims
+      en: Claims
+      br: Reivindicações
+    - slug: delivering-work
+      en: Import a merged pull request
+      br: Importe um pull request mesclado
+    - slug: git-workflow
+      en: Git workflow
+      br: Fluxo de trabalho com Git
+
+- tab: guides
+  icon: receipt
+  en: Get paid
+  br: Receba pagamentos
+  pages:
+    - slug: getting-started-service-provider
+      en: Get started as a service provider
+      br: Comece como prestador de serviço
+    - slug: service-provider
+      en: Create a payment request
+      br: Crie uma solicitação de pagamento
+    - slug: checkout
+      en: What your customer sees
+      br: O que seu cliente vê
+    - slug: payment-request-balance
+      en: Payment request balance
+      br: Saldo das solicitações de pagamento
+
+- tab: guides
+  icon: coins
+  en: Payments and payouts
   br: Pagamentos e saques
   pages:
     - slug: payments
-      en: How payments and fees work
-      br: Como funcionam pagamentos e taxas
+      en: How payments work
+      br: Como os pagamentos funcionam
+    - slug: fees
+      en: Fees and pricing
+      br: Taxas e preços
     - slug: whop-payout-setup
       en: Set up payouts
       br: Configure seus saques
@@ -68,8 +121,14 @@
     - slug: disputes-and-refunds
       en: Refunds and disputes
       br: Reembolsos e disputas
-- en: Help and reference
-  br: Ajuda e referência
+    - slug: countries
+      en: Countries and currencies
+      br: Países e moedas
+
+- tab: guides
+  icon: help
+  en: Help
+  br: Ajuda
   pages:
     - slug: faq
       en: Frequently asked questions
@@ -77,15 +136,54 @@
     - slug: faq-contributor
       en: Contributor questions
       br: Dúvidas de contribuidores
-    - slug: maintainer
-      en: Maintainer overview
-      br: Visão geral para mantenedores
     - slug: faq-maintainer
       en: Maintainer questions
       br: Dúvidas de mantenedores
-    - slug: git-workflow
-      en: Git workflow
-      br: Fluxo de trabalho com Git
+    - slug: support
+      en: Get help
+      br: Obtenha ajuda
+
+- tab: developers
+  icon: topology
+  en: Architecture
+  br: Arquitetura
+  pages:
+    - slug: architecture
+      en: System overview
+      br: Visão geral do sistema
+    - slug: data-model
+      en: Data model
+      br: Modelo de dados
+    - slug: payment-providers
+      en: Payment providers
+      br: Provedores de pagamento
+    - slug: webhooks
+      en: Webhooks
+      br: Webhooks
+    - slug: github-integration
+      en: GitHub integration
+      br: Integração com o GitHub
+    - slug: background-jobs
+      en: Scheduled jobs
+      br: Tarefas agendadas
+
+- tab: developers
+  icon: terminal
+  en: Run and contribute
+  br: Execute e contribua
+  pages:
     - slug: configuration
-      en: Contribute to Gitpay itself
-      br: Contribua com o Gitpay
+      en: Run Gitpay locally
+      br: Execute o Gitpay localmente
+    - slug: environment
+      en: Environment variables
+      br: Variáveis de ambiente
+    - slug: testing
+      en: Testing
+      br: Testes
+    - slug: contributing
+      en: Contributing
+      br: Como contribuir
+    - slug: design-system
+      en: Design system
+      br: Design system

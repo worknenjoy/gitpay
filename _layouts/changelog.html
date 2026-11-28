@@ -1,37 +1,40 @@
 ---
 layout: default
 ---
-
-<div class="uk-section">
-    <div class="uk-container uk-container-xsmall">
-
-        <article class="uk-article">
-
-            <h1 class="uk-article-title">{{ page.title | escape }}</h1>
-
-            <div class="article-content">
-                {{ content }}
-            </div>
-
-            <div class="tm-timeline uk-margin-large-top">
-                {% for version in site.data.changelog %}
-                <div class="tm-timeline-entry">
-                    <div class="tm-timeline-time">
-                        <h5>{{ version.date }}</h5>
-                    </div>
-                    <div class="tm-timeline-body">
-                        <h3>{{ version.title }} <span class="uk-label">{{ version.label }}</span></h3>
-                        <ul class="uk-list">
-                            {% for item in version.list %}
-                            <li>{{ item }}</li>
-                            {% endfor %}
-                        </ul>
-                    </div>
-                </div>
-                {% endfor %}
-            </div>
-
-        </article>
-
+{% include page-vars.html %}
+<section class="blog-hero">
+  <div class="blog-hero-inner">
+    <span class="eyebrow" style="color: var(--green)">Gitpay</span>
+    <h1>{{ t.changelog_title }}</h1>
+    <p>{{ t.changelog_subtitle }}</p>
+  </div>
+</section>
+<div class="changelog-wrap">
+  {%- for r in site.data.changelog.releases %}
+  {%- assign rl = r[lang] -%}
+  <section class="release" id="{{ r.date }}">
+    <div class="release-date"><b>{{ rl.month }}</b><span><a href="https://github.com/worknenjoy/gitpay/commits/master/?since={{ r.date }}-01" rel="nofollow">{{ t.view_commits }}</a></span></div>
+    <div>
+      <h2>{{ rl.title }}</h2>
+      <ul>
+        {%- for it in r.items %}
+        {%- case it.type -%}
+          {%- when 'new' -%}{%- assign bc = 'green' -%}{%- if lang == 'br' -%}{%- assign bl = 'Novo' -%}{%- else -%}{%- assign bl = 'New' -%}{%- endif -%}
+          {%- when 'improved' -%}{%- assign bc = 'blue' -%}{%- if lang == 'br' -%}{%- assign bl = 'Melhoria' -%}{%- else -%}{%- assign bl = 'Improved' -%}{%- endif -%}
+          {%- when 'fixed' -%}{%- assign bc = 'orange' -%}{%- if lang == 'br' -%}{%- assign bl = 'Correção' -%}{%- else -%}{%- assign bl = 'Fixed' -%}{%- endif -%}
+          {%- else -%}{%- assign bc = 'gray' -%}{%- if lang == 'br' -%}{%- assign bl = 'Dev' -%}{%- else -%}{%- assign bl = 'Developers' -%}{%- endif -%}
+        {%- endcase %}
+        <li><span class="badge {{ bc }}">{{ bl }}</span><span>{{ it[lang] }}</span></li>
+        {%- endfor %}
+      </ul>
     </div>
+  </section>
+  {%- endfor %}
+  <section class="earlier">
+    <h2>{{ t.changelog_earlier }}</h2>
+    {%- for y in site.data.changelog.years %}
+    <div class="year-row"><b>{{ y.year }}</b><p>{{ y[lang] }}</p></div>
+    {%- endfor %}
+    <p style="margin-top:20px;color:var(--muted);font-size:15px">{{ t.changelog_source }} <a href="https://github.com/worknenjoy/gitpay/commits/master">github.com/worknenjoy/gitpay</a></p>
+  </section>
 </div>

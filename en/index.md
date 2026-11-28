@@ -2,7 +2,7 @@
 layout: home
 lang: en
 title: Gitpay Documentation
-description: Guides to request payment for work, contribute to funded issues, and fund GitHub projects with Gitpay.
+description: Guides to fund GitHub issues, solve funded issues, request payment for delivered work, and run Gitpay yourself.
 redirect_from:
   - /post/
   - /post0/
@@ -17,13 +17,4 @@ redirect_from:
   - /post61/
   - /post62/
   - /post63/
-hero:
-  title: Work together. Get paid.
-  subtitle: Learn how to request payment for delivered work, contribute to funded GitHub issues, or fund work on your project.
-paths:
-  title: What would you like to do?
-  subtitle: Choose a path to see the steps from start to payment.
-topics:
-  title: Browse the documentation
-  subtitle: Find answers about workflows, payments, and your account.
 ---

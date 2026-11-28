@@ -1,61 +1,51 @@
 ---
 layout: doc
 lang: br
-role: contributor
 title: Trabalhe em uma issue financiada
-subtitle: Candidate-se a uma issue, combine prazo ou recompensa e seja atribuído
-tags: contributor, bounties, offers, assignment
+subtitle: Você não precisa de permissão para resolver uma issue, mas avisar o dono evita trabalho perdido.
+description: Como trabalhar em uma issue financiada no Gitpay, se candidatar, mandar mensagem para o dono, seguir a issue e convidar outras pessoas antes de enviar o pull request.
+tags: contributor, bounties, applications
 ---
 
-#### Índice
-{:.no_toc}
-* TOC
-{:toc}
+A recompensa vai para quem for o autor do pull request mesclado que resolve a issue. Mesmo assim, avisar o dono que você está trabalhando nela evita que duas pessoas resolvam a mesma issue, e deixa vocês combinarem uma data antes.
 
-Você não precisa de permissão para resolver uma issue no Gitpay. A recompensa vai para quem abriu o pull request mesclado que resolve a issue. Ainda assim, avisar o dono que você está trabalhando nela evita que duas pessoas resolvam a mesma coisa e permite combinar um prazo ou uma recompensa antes.
+## Candidate-se para trabalhar nela
 
-## Leia a página da issue
+Na issue, selecione **Fazer uma oferta**. É a mesma gaveta que você usa para se candidatar:
 
-A página da issue no Gitpay mostra:
+- confirme que você está disponível e comprometido em terminar;
+- revise a data de entrega, ou sugira outra;
+- sugira um valor de recompensa para o trabalho (veja [Faça uma oferta](/docs/br/offers/));
+- escreva um comentário sobre o seu plano.
 
-- **Recompensa**: o total, com o detalhamento por patrocinador. Os valores aparecem como **Pago com antecedência** (guardado pelo Gitpay), **Fatura pendente** ou **A pagar mais tarde** (prometido; o patrocinador paga quando uma solução é aceita).
-- **Estado**: Created, Funded, Claimed, Completed ou Closed.
-- **Prazo**: a data em que o dono precisa da solução, se definida.
-- **Soluções enviadas**: pull requests que outros contribuidores já enviaram.
-- **Visibilidade**: issues públicas aparecem em Explorar; issues *não listadas* só abrem com o link.
+O dono pode atribuir a issue a você, sugerir outra data ou mandar uma mensagem. As issues atribuídas a você ficam em **Minhas tarefas**, nas issues em que você está trabalhando.
 
-Confira **Soluções enviadas** antes de começar, para não repetir o trabalho de outra pessoa.
+## Siga uma issue
 
-## Candidate-se
+Selecione **Seguir** no topo da issue para ser avisado quando uma recompensa for adicionada, uma solução for enviada ou a issue for paga.
 
-Na issue, candidate-se para resolvê-la. Você pode:
+## Mande mensagem para o dono
 
-- descrever seu plano em uma mensagem curta;
-- sugerir uma data de entrega.
+Selecione **Mensagem** ao lado do nome de quem importou a issue. Escolha um assunto, como uma dúvida sobre a issue ou um pedido para adicionar recompensa, e escreva. A mensagem vai por e-mail, e o seu endereço fica oculto até a pessoa responder.
 
-O dono analisa as candidaturas e pode atribuir a issue a você. Ela aparece em **Tarefas → Meus incidentes**, na aba das issues em que você está trabalhando.
-
-## Faça uma oferta
-
-Use **Fazer uma oferta** para propor uma recompensa, por exemplo quando a issue ainda não tem recompensa ou quando você acha que o escopo é maior que a recompensa atual. A oferta tem um valor e um prazo sugerido. Se o dono aceitar, o Gitpay cria um pedido nesse valor (com a taxa de 8% de código aberto) para o dono pagar. Você recebe quando sua solução for mesclada.
-
-## Fale com o dono
-
-Use **mensagem** na página da issue para falar com quem importou a issue. Mantenha a discussão técnica na issue do GitHub, onde os mantenedores vão ver.
+Mantenha a discussão técnica na issue do GitHub, onde os mantenedores vão ver.
 
 ## Convide outras pessoas
 
-Use **Compartilhar com outros** para:
+Use o compartilhamento da issue para:
 
-- **Convidar contribuidor**: chamar um desenvolvedor para trabalhar na issue;
-- **Convidar patrocinador**: pedir a alguém que aumente a recompensa;
-- **Postar no GitHub**: comentar na issue do GitHub com um link para a página do Gitpay.
+- **Convidar contribuidor:** chamar um desenvolvedor para trabalhar nela;
+- **Convidar patrocinador:** pedir que alguém some à recompensa;
+- **Postar no GitHub:** comentar na issue do GitHub com um link para a página do Gitpay.
 
-## Quando terminar
+## Antes de abrir o pull request
 
-Abra um pull request e envie como sua solução: [Envie uma solução](/docs/br/pull-requests/).
+- Confira as **Soluções**, para não duplicar o trabalho de outra pessoa.
+- Leia o guia de contribuição do projeto.
+- Confirme que você está conectado ao Gitpay com a conta do GitHub com que vai abrir o pull request.
+
+Quando terminar, abra o pull request e envie como solução: [Envie uma solução](/docs/br/pull-requests/).
 
 ## Próximos passos
 
-- [Envie uma solução](/docs/br/pull-requests/)
-- [Fluxo de trabalho com Git](/docs/br/git-workflow/)
+{% include related.html pages="offers,pull-requests,git-workflow" %}

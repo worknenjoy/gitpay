@@ -1,65 +1,68 @@
 ---
 layout: doc
 lang: br
-role: sponsor
 title: Financie uma issue
-subtitle: Adicione uma recompensa, escolha o plano e a forma de pagamento, e veja o que os contribuidores enxergam
-tags: sponsor, bounties, funding
+subtitle: Adicione uma recompensa a uma issue, escolha quando e como pagar e veja o que os contribuidores veem.
+description: Como adicionar uma recompensa a uma issue no Gitpay, pagar agora ou se comprometer a pagar depois, escolher um plano, definir um prazo e convidar contribuidores e patrocinadores.
+tags: sponsor, bounties, funding, fees
 ---
-
-#### Índice
-{:.no_toc}
-* TOC
-{:toc}
 
 ## Adicione uma recompensa
 
-1. Abra a issue no Gitpay e selecione **Adicionar recompensa** (ou **Adicionar à recompensa**, se ela já tiver uma).
-2. Informe o valor em dólares (USD).
+1. Abra a issue no Gitpay e selecione **Adicionar recompensa**, ou **Adicionar à recompensa** se ela já tiver uma.
+2. Escolha um valor ou digite um, em dólares.
 3. Escolha quando pagar:
-   - **Pagar agora**: cobrado agora. O Gitpay guarda o dinheiro e libera quando uma solução é mesclada.
-   - **Pagar mais tarde**: nada é cobrado agora. Você paga quando uma solução é aceita.
-4. Se for pagar agora, escolha como: **Cartão**, **Fatura** ou **Carteira**. Veja [Formas de pagamento para patrocinadores](/docs/br/funding-issues/).
-5. Confira o total com taxa e confirme.
+   - **Pago com antecedência:** cobrado agora. O Gitpay guarda o dinheiro e libera quando uma solução é mesclada.
+   - **Pagar mais tarde:** nada é cobrado agora. Você paga quando uma solução for aceita.
+4. Se for pagar agora, escolha **Cartão de crédito**, **Fatura** ou **Carteira**. Veja [Formas de pagamento](/docs/br/funding-issues/).
+5. Confira o total com a taxa e confirme.
+
+{% include screenshot.html src="/assets/img/docs/add-bounty-pay-later.webp" alt="A gaveta Adicionar recompensa com Pagar mais tarde selecionado: nada é cobrado agora, e o patrocinador paga quando uma solução for aceita." caption="Comprometendo-se a pagar depois." url="gitpay.me/#/task/1234" narrow="true" %}
 
 ## Planos e taxas
 
 | Plano | Para | Taxa somada |
 |---|---|---|
-| **Código aberto** | Projetos públicos | 8% |
-| **Código aberto**, recompensa de US$ 5.000 ou mais | Projetos públicos | Sem taxa |
+| **Open source** | Projetos públicos | 8% |
+| **Open source**, US$ 5.000 ou mais | Projetos públicos | Nenhuma |
 | **Privado** | Repositórios privados | 18% |
 
-O contribuidor que resolve a issue recebe 92% da recompensa. Veja [Como funcionam pagamentos e taxas](/docs/br/payments/).
+Uma recompensa open source de US$ 100 custa US$ 108 para você. O contribuidor que resolve a issue recebe 92% da recompensa. Veja [Taxas e preços](/docs/br/fees/).
 
 ## O que os contribuidores veem
 
-O detalhamento da recompensa na issue lista a contribuição de cada patrocinador e o status:
+A página da issue mostra o total da recompensa, com o detalhe por patrocinador:
 
-| Status | Significado |
+| Status | O que significa |
 |---|---|
 | **Pago com antecedência** | Cobrado e guardado pelo Gitpay. |
-| **Fatura pendente** | Fatura enviada, ainda não paga. Passa a pago quando o pagamento chega. |
-| **A pagar mais tarde** | Prometido. O patrocinador recebe um pedido de pagamento quando uma solução é aceita. |
+| **Fatura pendente** | Fatura enviada, ainda não paga. Muda para pago quando o pagamento chega. |
+| **A pagar mais tarde** | Compromisso. O patrocinador paga quando uma solução for aceita. |
 
-Patrocinadores podem aparecer como **Anônimo**.
+{% include screenshot.html src="/assets/img/docs/bounty-breakdown.webp" alt="O detalhamento da recompensa: pago com antecedência, a pagar mais tarde, número de patrocinadores e o pagamento e status de cada um." caption="O detalhamento da recompensa, aberto em Ver detalhamento." narrow="true" %}
 
-Dinheiro já pago mostra aos contribuidores que o trabalho será pago com certeza. Compromissos aparecem como estimados.
+Você pode financiar de forma anônima; aí você aparece como **Anônimo**. Dinheiro pago com antecedência mostra aos contribuidores que o trabalho vai ser pago com certeza, então atrai mais gente do que um compromisso.
+
+## Vários patrocinadores em uma issue
+
+Qualquer pessoa pode somar a uma recompensa existente. Os valores se acumulam, e o contribuidor recebe 92% do total que foi pago.
 
 ## Defina um prazo
 
-O dono da issue pode definir um prazo (em uma semana, 15 dias, 20 dias, um mês, ou uma data específica). Ele aparece na issue como a data em que a solução é necessária.
+O dono da issue pode definir até quando precisa de uma solução. Veja [O fluxo do mantenedor](/docs/br/maintainer/#defina-um-prazo).
 
 ## Convide pessoas
 
-Na issue, use **Convidar patrocinador** para pedir a alguém que aumente a recompensa, **Convidar contribuidor** para chamar um desenvolvedor, ou **Postar no GitHub** para comentar na issue do GitHub com um link para a página do Gitpay.
+Na issue, use:
 
-## Pague por trabalhos fora de issues do GitHub
+- **Convidar patrocinador** para pedir que alguém some à recompensa;
+- **Convidar contribuidor** para chamar um desenvolvedor para trabalhar nela;
+- **Postar no GitHub** para comentar na issue do GitHub com um link para a página do Gitpay.
 
-Se você quer pagar uma pessoa específica por um trabalho entregue, ela pode enviar uma solicitação de pagamento. Veja [Solicite pagamento a um cliente](/docs/br/service-provider/).
+## Pague por trabalho fora de uma issue
+
+Para pagar uma pessoa específica por um trabalho que ela já entregou, ela pode enviar uma solicitação de pagamento. Veja [Crie uma solicitação de pagamento](/docs/br/service-provider/).
 
 ## Próximos passos
 
-- [Formas de pagamento para patrocinadores](/docs/br/funding-issues/)
-- [Como as recompensas são pagas](/docs/br/releasing-bounties/)
-- [Reembolsos e disputas](/docs/br/disputes-and-refunds/)
+{% include related.html pages="funding-issues,wallets,releasing-bounties" %}

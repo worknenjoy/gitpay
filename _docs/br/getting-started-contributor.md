@@ -1,53 +1,50 @@
 ---
 layout: doc
 lang: br
-role: contributor
 title: Comece como contribuidor
-subtitle: Encontre issues financiadas, resolva e receba quando seu pull request for mesclado
-tags: contributor, bounties, getting-started
+subtitle: Resolva issues financiadas e receba quando o seu pull request for mesclado.
+description: Cadastre-se com o GitHub, configure seus saques, encontre uma issue financiada, abra um pull request e receba. Um guia rápido para desenvolvedores que querem ganhar no Gitpay.
+tags: getting-started, contributor, bounties
 ---
 
-#### Índice
-{:.no_toc}
-* TOC
-{:toc}
+Como contribuidor, você resolve issues que têm recompensa. Você trabalha no GitHub exatamente como já trabalha. Quando o seu pull request é mesclado e a issue fecha, você envia o pull request ao Gitpay e a recompensa é paga a você.
 
-Como contribuidor, você resolve issues que têm recompensa. Você recebe quando seu pull request é mesclado e a issue é fechada.
+<div class="stat-row">
+<div class="stat"><b>92%</b><span>da recompensa é seu</span></div>
+<div class="stat"><b>No merge</b><span>sem etapa de aprovação no Gitpay</span></div>
+<div class="stat"><b>100+</b><span>países para saque</span></div>
+</div>
 
 ## 1. Cadastre-se com o GitHub
 
-Cadastre-se ou entre em [gitpay.me](https://gitpay.me) **com o GitHub**. O Gitpay usa sua conta do GitHub para confirmar que você é o autor do pull request enviado, então uma recompensa só pode ser paga a uma conta que entrou com o GitHub.
+Cadastre-se ou entre em [gitpay.me](https://gitpay.me) **com o GitHub**. O Gitpay usa a sua conta do GitHub para confirmar que você é o autor do pull request enviado, então as recompensas só são pagas a contas conectadas ao GitHub.
 
-Depois, adicione o papel **Contributor** em **Conta → Perfil** (seção "Que tipo de usuário é você?"). Você também pode adicionar suas habilidades em **Conta → Habilidades**.
+Depois, selecione o papel **Colaborador**. Você também pode adicionar suas habilidades, para os mantenedores encontrarem você.
 
 ## 2. Configure seus saques
 
-Configure sua conta de saque Whop antes de terminar sua primeira solução, para a recompensa poder ser transferida assim que for aceita. Veja [Configure seus saques](/docs/br/whop-payout-setup/).
+Conecte sua conta de saque Whop antes de terminar a primeira solução, para a recompensa ser transferida assim que for aceita. Leva uns dez minutos, a maior parte na verificação de identidade. Veja [Configure seus saques](/docs/br/whop-payout-setup/).
 
 ## 3. Encontre uma issue
 
-Vá em **Tarefas → Explorar incidentes**. Cada issue mostra a recompensa, o estado e o prazo, se o dono definiu um.
-
-| Estado | Significado |
-|---|---|
-| **Created** (criada) | Ainda sem recompensa. Você pode resolver mesmo assim e pedir pagamento ao mantenedor. |
-| **Funded** (financiada) | Há dinheiro guardado para quem resolver. |
-| **Claimed** (reivindicada) | A solução de um contribuidor foi aceita e a transferência da recompensa começou. |
-| **Completed** (concluída) | A recompensa foi transferida ao contribuidor. |
-| **Closed** (fechada) | Fechada no Gitpay, por exemplo depois de a recompensa ser reembolsada. |
-
-Uma recompensa marcada como **A pagar mais tarde** é um compromisso: o patrocinador paga quando uma solução é aceita, não antes.
+Vá em **Explorar**. Cada issue mostra a recompensa, o estado e o prazo, se o dono definiu um. Procure issues **Financiadas**: o dinheiro já está guardado pelo Gitpay. Veja [Encontre recompensas](/docs/br/explore/).
 
 ## 4. Trabalhe nela
 
-Leia a issue no GitHub e avise o dono que você está trabalhando nela. Veja [Trabalhe em uma issue financiada](/docs/br/contributor/).
+Leia a issue e confira as **Soluções** para ver se alguém já enviou um pull request. Avise o dono que você está trabalhando nela, e combine uma data se isso importar para ele. Veja [Trabalhe em uma issue financiada](/docs/br/contributor/).
 
 ## 5. Envie sua solução e receba
 
-Abra um pull request no mesmo repositório, citando a issue. Quando ele for mesclado e a issue fechada, envie a URL do pull request ao Gitpay. Se tudo estiver certo, a recompensa é transferida para a sua conta de saque. Veja [Envie uma solução](/docs/br/pull-requests/).
+Abra um pull request no repositório da issue e cite a issue, por exemplo `Fixes #123`. Quando ele for mesclado e a issue fechar, selecione **Enviar solução** na página da issue. Se as verificações passarem, a recompensa é transferida para você. Veja [Envie uma solução](/docs/br/pull-requests/).
+
+{% include screenshot.html src="/assets/img/docs/dash-contributor.webp" alt="O painel do contribuidor com total ganho, issues mescladas, links de pagamento e valor aguardando saque, além dos itens de trabalho e da lista de primeiros passos." caption="Seu painel de contribuidor acompanha ganhos, trabalho em andamento e o que está aguardando saque." url="gitpay.me/#/profile" %}
+
+<div class="callout tip" markdown="1">
+
+**A issue que você quer não tem recompensa?** Você ainda pode resolver e pedir pagamento ao mantenedor, fazer uma oferta antes de começar ou [importar seu pull request mesclado](/docs/br/delivering-work/) como solicitação de pagamento.
+
+</div>
 
 ## Próximos passos
 
-- [Trabalhe em uma issue financiada](/docs/br/contributor/)
-- [Envie uma solução](/docs/br/pull-requests/)
-- [Reivindicações](/docs/br/claims/)
+{% include related.html pages="explore,contributor,pull-requests" %}

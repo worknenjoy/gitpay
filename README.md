@@ -1,30 +1,73 @@
 # Gitpay Documentation
 
-This repository holds the source for [docs.gitpay.me](https://docs.gitpay.me), the documentation
-site for [Gitpay](https://gitpay.me) — the platform that connects sponsors, maintainers, and
-contributors to fund GitHub issues, request payment for delivered work, and get paid.
+This branch holds the source for [docs.gitpay.me](https://docs.gitpay.me), the documentation site
+for [Gitpay](https://gitpay.me): guides for sponsors, maintainers, contributors and service
+providers, the developer reference, the blog, the changelog and the Storybook build.
 
-The site is a static [Jekyll](https://jekyllrb.com/) site, published from this `gh-pages` branch
-via GitHub Pages.
+It's a static [Jekyll](https://jekyllrb.com/) site, built and served by GitHub Pages from this
+`gh-pages` branch. Only plugins that GitHub Pages supports are used, and the theme is plain CSS and
+JavaScript with no build step.
 
 ## Structure
 
 ```
-_docs/          Task-oriented documentation (getting started, payments, payouts, disputes, ...)
-  en/             English docs
-  br/             Portuguese (Brazil) docs
-_posts/         Blog posts and SEO articles (English and Portuguese)
-_data/          Navigation, changelog, and translation strings
-_layouts/       Page templates (home, doc, post, page, changelog, contact)
-_includes/      Shared partials (header, footer, hero, navbar, ...)
-_sass/          Theme styles (based on UIkit)
-en/             English site pages (homepage, contact, changelog, 404)
-br/             Portuguese site pages (homepage, contact, changelog, 404)
+_docs/
+  en/                 English docs, one file per page
+  br/                 Portuguese (Brazil) docs, same file names as en/
+_posts/               Blog posts (English and Portuguese, set with lang:)
+_data/
+  navigation_docs.yml Sidebar, header tabs, breadcrumbs and previous/next links
+  ui.yml              Interface strings in both languages
+  home.yml            Text for the docs home pages
+  changelog.yml       Changelog entries in both languages
+_layouts/             default, doc, home, blog, post, changelog, page
+_includes/
+  diagrams/en|br/     Generated SVG diagrams (do not edit by hand)
+  diagram.html        {% include diagram.html name="bounty-flow" caption="…" %}
+  screenshot.html     {% include screenshot.html src="/assets/img/docs/x.webp" alt="…" %}
+  related.html        {% include related.html pages="fees,payouts" %}
+  icon.html           Inline SVG icons
+_scripts/diagrams/    Diagram generator: specs.js (content) and build.js (renderer)
+assets/css/docs.css   The theme
+assets/js/docs.js     Search, table of contents, mobile menu, copy buttons, blog filters
+assets/img/docs/      App screenshots (WebP)
+en/, br/              Home, blog index, changelog, contact and 404 pages per language
+storybook/            Storybook build, published by the main repository's CI
 ```
 
-Content lives in two parallel language trees (`en/` and `br/` under `_docs/` and at the site root).
-When you add or change an English doc, add the matching Portuguese page (or open a follow-up issue
-if you can't translate it yourself) so the two languages don't drift out of sync.
+## Writing docs
+
+- Every page exists in **both** `_docs/en/` and `_docs/br/`, with the same file name, so URLs stay
+  `/docs/en/<slug>/` and `/docs/br/<slug>/`. The build check fails if one side is missing.
+- Add new pages to `_data/navigation_docs.yml`, with the title in both languages.
+- Keep `redirect_from` entries when you rename or move a page.
+- Document only what's live in the product today.
+- Callouts:
+
+  ```html
+  <div class="callout tip" markdown="1">
+
+  **Tip.** Text with **markdown**.
+
+  </div>
+  ```
+
+  Types: `note`, `tip`, `warning`, `danger`. Ordered lists render as numbered steps.
+
+## Diagrams
+
+Diagrams share one visual language with the app. To change one, edit
+`_scripts/diagrams/specs.js` (text is given in `en` and `br`) and run:
+
+```bash
+node _scripts/diagrams/build.js
+```
+
+## Screenshots
+
+Screenshots come from the page stories in Storybook, which use mock data, so they never show a real
+account. Capture at 1280×800 with a device scale factor of 2, crop to the relevant panel, and save
+as WebP at most 1600px wide in `assets/img/docs/`.
 
 ## Running locally
 
@@ -35,25 +78,14 @@ bundle install
 bundle exec jekyll serve
 ```
 
-The site is served at `http://localhost:4000` by default. Rebuild after changing `_config.yml`
-(Jekyll doesn't reload it automatically).
+The site is served at `http://localhost:4000`. Restart after changing `_config.yml`.
 
-## Adding content
+## Checks
 
-- **Docs** live in `_docs/en/` and `_docs/br/`, and are linked from the sidebar via
-  `_data/navigation_docs.yml`. A doc that isn't listed there is still built and published, but
-  won't show up in navigation — check that file when adding a new doc.
-- **Posts** live in `_posts/`, named `YYYY-MM-DD-title.md`. Avoid creating near-duplicate posts
-  that only swap a keyword or audience name — prefer expanding one comprehensive article over
-  publishing several thin variations targeting the same search intent.
-- **Homepage categories** are configured in `_data/navigation_home.yml`.
-
-## Deploying
-
-`deploy-ghpages.sh` builds the site and pushes the result to the `gh-pages` branch, which GitHub
-Pages serves directly. In most setups this runs from CI; see `.circleci/config.yml`.
+`.github/workflows/docs-build.yml` builds the site with the official GitHub Pages builder on every
+pull request to `gh-pages`, checks that every doc has both languages, and checks internal links.
 
 ## Credits
 
-Built on top of the [Docs Jekyll theme](https://jekyll.plus/) by Ivan Chromjak, since customized
-for Gitpay's documentation and content.
+Originally based on the [Docs Jekyll theme](https://jekyll.plus/) by Ivan Chromjak, since
+redesigned for Gitpay.

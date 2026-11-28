@@ -1,0 +1,38 @@
+{%- assign lang = page.lang | default: 'en' -%}
+{%- if lang == 'br' -%}{%- assign other = 'en' -%}{%- else -%}{%- assign lang = 'en' -%}{%- assign other = 'br' -%}{%- endif -%}
+{%- assign t = site.data.ui[lang] -%}
+{%- assign alt_url = nil -%}
+{%- if page.alt_url -%}
+  {%- assign alt_url = page.alt_url -%}
+{%- elsif page.url contains '/docs/en/' -%}
+  {%- assign alt_url = page.url | replace: '/docs/en/', '/docs/br/' -%}
+{%- elsif page.url contains '/docs/br/' -%}
+  {%- assign alt_url = page.url | replace: '/docs/br/', '/docs/en/' -%}
+{%- elsif page.layout == 'post' -%}
+  {%- assign alt_url = '/' | append: other | append: '/news/' -%}
+{%- else -%}
+  {%- assign alt_url = '/' | append: other | append: '/' -%}
+{%- endif -%}
+{%- assign current_tab = page.tab | default: '' -%}
+{%- assign current_section = nil -%}
+{%- assign prev_item = nil -%}
+{%- assign next_item = nil -%}
+{%- if page.collection == 'docs' -%}
+  {%- assign flat = '' | split: '' -%}
+  {%- for section in site.data.navigation_docs -%}
+    {%- for item in section.pages -%}
+      {%- assign flat = flat | push: item -%}
+      {%- if item.slug == page.slug -%}{%- assign current_section = section -%}{%- assign current_tab = section.tab -%}{%- endif -%}
+    {%- endfor -%}
+  {%- endfor -%}
+  {%- for item in flat -%}
+    {%- if item.slug == page.slug -%}
+      {%- assign i_prev = forloop.index0 | minus: 1 -%}
+      {%- assign i_next = forloop.index0 | plus: 1 -%}
+      {%- if i_prev >= 0 -%}{%- assign prev_item = flat[i_prev] -%}{%- endif -%}
+      {%- assign next_item = flat[i_next] -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+{%- assign docs_root = '/docs/' | append: lang | append: '/' -%}
+{%- if lang == 'br' -%}{%- assign changelog_url = '/br/changelog/' -%}{%- else -%}{%- assign changelog_url = '/changelog/' -%}{%- endif -%}

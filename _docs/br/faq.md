@@ -2,34 +2,34 @@
 layout: doc
 lang: br
 title: Perguntas frequentes
-subtitle: Contas, taxas, pagamentos e saques
-tags: faq, help
+subtitle: Respostas rápidas sobre contas, taxas, pagamentos e saques.
+description: Respostas para dúvidas comuns sobre contas no Gitpay, taxas, solicitações de pagamento, recompensas, saques e países atendidos.
+tags: faq, help, fees, payouts, accounts
 redirect_from:
   - /docs/br/drafts/
 ---
 
-#### Índice
-{:.no_toc}
-* TOC
-{:toc}
-
 ## Contas
 
-### Como me cadastro?
+### Como eu me cadastro?
 
-Com e-mail e senha, ou com GitHub ou Bitbucket, em [gitpay.me](https://gitpay.me). Se você vai trabalhar com recompensas, cadastre-se com o GitHub: recompensas só podem ser pagas a contas que entraram com o GitHub.
+Com e-mail e senha, ou com GitHub ou Bitbucket, em [gitpay.me](https://gitpay.me). Se você vai trabalhar com recompensas, cadastre-se com o GitHub: as recompensas só são pagas a contas conectadas ao GitHub.
 
-### O que são papéis?
+### O que são os papéis?
 
-Provider (prestador de serviço), Contributor (contribuidor), Funding (patrocinador) e Maintainer (mantenedor). Eles mudam o que seu painel mostra; não limitam o que você pode fazer. Altere em **Conta → Perfil** (seção "Que tipo de usuário é você?"). Veja [O que é o Gitpay?](/docs/br/getting-started/).
+Prestador, Contribuidor, Financiamento (patrocinador) e Mantenedor. Eles mudam o que o seu painel mostra; não restringem o que você pode fazer. Veja [Escolha seu caminho](/docs/br/choose-your-path/).
 
-### Posso usar o Gitpay em português?
+### O Gitpay está disponível em português?
 
-Sim. O Gitpay e a documentação estão disponíveis em inglês e português. Escolha o idioma nas suas preferências.
+Sim. O app e esta documentação estão em inglês e português. Troque o idioma pelo menu.
 
 ### Como paro de receber notificações por e-mail?
 
-Nas suas preferências, desmarque **Quero receber notificações relevantes do Gitpay** e selecione **Salvar Configurações**.
+Em **Preferências**, desmarque a opção de receber notificações relevantes do Gitpay e salve.
+
+### Posso encerrar minha conta?
+
+Sim, pelas configurações da conta.
 
 ## Taxas
 
@@ -37,50 +37,59 @@ Nas suas preferências, desmarque **Quero receber notificações relevantes do G
 
 | | Taxa |
 |---|---|
-| Solicitações de pagamento (novas) | 5% do valor cobrado, mais a taxa de processamento |
-| Solicitações de pagamento (links antigos) | 8% do valor após a taxa de processamento |
-| Recompensas | 8% somados para o patrocinador (sem taxa a partir de US$ 5.000; 18% para issues privadas), e o contribuidor recebe 92% |
+| Solicitações de pagamento | 5% do valor cobrado, mais a taxa de processamento (links antigos: 8% depois da taxa de processamento) |
+| Recompensas open source | 8% somados para o patrocinador; zero a partir de US$ 5.000. O contribuidor recebe 92%. |
+| Recompensas de issues privadas | 18% somados para o patrocinador |
 | Saques | Sem taxa do Gitpay. A Whop pode cobrar uma taxa de saque. |
 
-Detalhes: [Como funcionam pagamentos e taxas](/docs/br/payments/).
+Detalhes: [Taxas e preços](/docs/br/fees/).
 
 ### Por que a taxa de processamento mudou entre dois pagamentos?
 
-A taxa de processamento da Whop depende de como o cliente pagou e de onde ele está, por exemplo cartão ou transferência bancária, cartão nacional ou internacional. O detalhamento de cada pagamento mostra a taxa exata.
+A taxa do processador depende de como o cliente pagou e de onde ele está, por exemplo um cartão nacional ou internacional. O detalhamento de cada pagamento mostra a taxa exata.
 
-## Pagamentos
+## Solicitações de pagamento
 
 ### Meu cliente precisa de conta no Gitpay?
 
-Não. Ele abre o link e paga no checkout.
+Não. Ele abre o link e paga. Veja [O que seu cliente vê](/docs/br/checkout/).
 
-### Em que moeda posso cobrar?
+### Em qual moeda posso cobrar?
 
-Solicitações de pagamento têm preço em dólares (USD). Você recebe na moeda do país que escolheu ao configurar os saques.
+As solicitações de pagamento são cobradas em dólares. Você recebe o saque na moeda do país que escolheu ao configurar os saques.
 
 ### Posso mudar o valor de uma solicitação de pagamento?
 
-Não. Crie uma nova e desative a antiga. Você pode editar o título, a descrição e as opções. Veja [Solicite pagamento a um cliente](/docs/br/service-provider/).
-
-## Saques
+Não. Crie uma nova e desative a antiga. Você pode editar o título, a descrição e as configurações.
 
 ### Por que não consigo criar uma solicitação de pagamento?
 
-Sua conta de saque ainda não está ativa. Conclua a verificação e adicione um método de saque na Whop. Veja [Configure seus saques](/docs/br/whop-payout-setup/).
+Sua conta de saque ainda não está ativa. Termine a verificação e adicione um método de saque na Whop. Veja [Configure seus saques](/docs/br/whop-payout-setup/).
 
-### Por que meu saldo está pendente?
+## Recompensas
 
-Pagamentos com cartão levam de 1 a 4 dias para serem liquidados antes de poderem ser sacados. Só o saldo **disponível** pode ser sacado.
+### Eu pago se ninguém resolver a issue?
+
+Não. Uma recompensa paga com antecedência pode ser reembolsada ou transferida para outra issue, e um compromisso de pagar depois nunca é cobrado.
+
+### Quem decide que o trabalho está pronto?
+
+O mantenedor, ao fazer o merge do pull request. Depois, o Gitpay confere o merge no GitHub e paga o contribuidor. Veja [Como as recompensas são pagas](/docs/br/releasing-bounties/).
+
+## Saques
+
+### Por que o meu saldo está pendente?
+
+Pagamentos com cartão levam de 1 a 4 dias para serem liquidados. Só o saldo **disponível** pode ser sacado.
 
 ### Quais países são atendidos?
 
-A Whop faz saques para mais de 100 países. Veja a página de [países atendidos](https://gitpay.me/#/countries).
+Mais de 100. Veja [Países e moedas](/docs/br/countries/).
 
-## Ainda com dúvidas?
+## Ainda com dúvida?
 
-Escreva para [contact@gitpay.me](mailto:contact@gitpay.me).
+Veja [Obtenha ajuda](/docs/br/support/), ou escreva para [contact@gitpay.me](mailto:contact@gitpay.me).
 
 ## Mais perguntas
 
-- [Dúvidas de contribuidores](/docs/br/faq-contributor/)
-- [Dúvidas de mantenedores](/docs/br/faq-maintainer/)
+{% include related.html pages="faq-contributor,faq-maintainer,support" %}

@@ -1,0 +1,31 @@
+<aside class="docs-sidebar" id="docs-sidebar" data-sidebar>
+  <div class="sidebar-switch" role="tablist">
+    <a href="{{ docs_root | append: 'getting-started/' | relative_url }}" class="{% if current_tab != 'developers' %}is-active{% endif %}">{% include icon.html name='book' px=16 %} {{ t.tab_guides }}</a>
+    <a href="{{ docs_root | append: 'architecture/' | relative_url }}" class="{% if current_tab == 'developers' %}is-active{% endif %}">{% include icon.html name='terminal' px=16 %} {{ t.tab_developers }}</a>
+  </div>
+  <nav aria-label="{{ t.docs }}">
+    {%- assign sidebar_tab = current_tab | default: 'guides' -%}
+    {%- for section in site.data.navigation_docs -%}
+    {%- if section.tab == sidebar_tab -%}
+    <div class="nav-group">
+      <h2 class="nav-group-title">{% include icon.html name=section.icon px=15 %}{{ section[lang] }}</h2>
+      <ul>
+        {%- for item in section.pages -%}
+        {%- assign item_url = docs_root | append: item.slug | append: '/' -%}
+        <li><a href="{{ item_url | relative_url }}"{% if item.slug == page.slug %} class="is-active" aria-current="page"{% endif %}>{{ item[lang] }}</a></li>
+        {%- endfor -%}
+      </ul>
+    </div>
+    {%- endif -%}
+    {%- endfor -%}
+    {%- if sidebar_tab == 'developers' -%}
+    <div class="nav-group">
+      <h2 class="nav-group-title">{% include icon.html name='external' px=15 %}{% if lang == 'br' %}Links{% else %}Links{% endif %}</h2>
+      <ul>
+        <li><a href="{{ '/storybook/' | relative_url }}">Storybook</a></li>
+        <li><a href="https://github.com/worknenjoy/gitpay">GitHub</a></li>
+      </ul>
+    </div>
+    {%- endif -%}
+  </nav>
+</aside>

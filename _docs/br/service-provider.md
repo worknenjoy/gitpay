@@ -1,91 +1,88 @@
 ---
 layout: doc
 lang: br
-role: service-provider
-title: Solicite pagamento a um cliente
-subtitle: Todos os campos e opções de uma solicitação de pagamento, o que o cliente vê e como gerenciar seus links
-tags: service-provider, payment-requests
+title: Crie uma solicitação de pagamento
+subtitle: Um link de pagamento reutilizável, com título, descrição e preço. Todos os campos e configurações explicados.
+description: Como criar, enviar e gerenciar solicitações de pagamento no Gitpay, incluindo valores livres, instruções de entrega, listagem no perfil e edição de links.
+tags: service-provider, payment-requests, payment-links
 ---
 
-#### Índice
-{:.no_toc}
-* TOC
-{:toc}
+Uma solicitação de pagamento é um link de pagamento reutilizável. Você cria no Gitpay, envia ao cliente, e ele paga com cartão. Sua conta de saque precisa estar ativa antes; veja [Comece como prestador de serviço](/docs/br/getting-started-service-provider/).
 
-Uma solicitação de pagamento é um link de pagamento reutilizável. Você cria no Gitpay, envia ao cliente e ele paga com cartão. Antes, sua conta de saque precisa estar ativa; veja [Comece como prestador de serviço](/docs/br/getting-started-service-provider/).
+{% include diagram.html name="payment-request-flow" %}
 
 ## Crie uma solicitação de pagamento
 
 Vá em **Solicitações de pagamento → Links de pagamento → Criar solicitação de pagamento**.
 
-### Informação básica
+### Informações básicas
 
 | Campo | O que faz |
 |---|---|
-| **Título** | Aparece para o cliente no checkout. Dê o nome do serviço, por exemplo "Ilustração de personagem – corpo inteiro". |
+| **Título** | Aparece para o cliente no checkout. Dê o nome do serviço, por exemplo "Design de logo, 3 propostas". |
 | **Descrição** | Aparece para o cliente. Descreva o que ele está pagando. |
-| **Quantidade** | O preço em dólares (USD). Não é usado quando **Quantidade personalizada** está ativada. |
+| **Valor** | O preço em dólares. Não é usado quando o **Montante personalizado** está ativo. |
+| **Montante personalizado** | O cliente digita o valor. Use quando o preço varia por cliente, para gorjetas ou para sinal. |
 
 ### Configurações
 
-| Opção | Padrão | O que faz |
+{% include screenshot.html src="/assets/img/docs/pr-settings.webp" alt="A aba de configurações com as opções desativar após pagamento, enviar e-mail com instruções e listar no perfil." caption="Configurações da solicitação de pagamento." narrow="true" %}
+
+| Configuração | Padrão | O que faz |
 |---|---|---|
-| **Quantidade personalizada** | Desligada | O cliente digita o valor que vai pagar. Use quando o preço muda por cliente, para gorjetas ou sinais (adiantamentos). |
-| **Desativar após pagamento** | Desligada | O link deixa de aceitar pagamentos após o primeiro. Use para trabalhos avulsos. |
-| **Enviar notificação por e-mail com as instruções de pagamento** | Desligada | Depois de pagar, o cliente recebe um e-mail com as instruções que você escrever (próximos passos, detalhes da entrega, como falar com você). |
-| **Listar no perfil** | Desligada | Mostra o link no seu perfil público do Gitpay, para que qualquer visitante possa pagar. |
-| **Cobrança direta para a sua conta conectada** | Ligada (fixa) | O pagamento é cobrado na sua própria conta Whop e a taxa do Gitpay é separada na mesma cobrança. Veja [Como funcionam pagamentos e taxas](/docs/br/payments/). |
-| **Ativo** | Ligada | Quando desligada, o link não pode ser pago. |
+| **Desativar após pagamento** | Desligado | O link para de aceitar pagamentos depois do primeiro. Use para trabalhos avulsos. |
+| **Enviar e-mail com instruções após o pagamento** | Desligado | Depois de pagar, o cliente recebe um e-mail com as instruções que você escreveu: próximos passos, detalhes da entrega, como falar com você. |
+| **Listar no perfil** | Desligado | Mostra o link no seu perfil público do Gitpay, para qualquer visitante pagar. |
+| **Ativo** | Ligado | Quando desligado, o link não pode ser pago. |
 
-**Anexar arquivos** (entregar arquivos automaticamente após o pagamento) aparece como *Em breve*.
+**Anexar arquivos**, para entregar arquivos automaticamente depois do pagamento, aparece como em breve.
 
-### O que acontece ao salvar
+### Ao salvar
 
-O Gitpay cria o produto e o checkout na Whop e gera o seu link de pagamento. A taxa da plataforma em vigor nesse momento (hoje, 5%) fica gravada no link e vale para todos os pagamentos que ele receber, mesmo que a taxa do Gitpay mude depois.
+O Gitpay cria o produto e o checkout na sua conta Whop e entrega o link. A taxa de plataforma em vigor nesse momento, hoje 5%, fica gravada no link e vale para todo pagamento que ele receber, mesmo que a taxa do Gitpay mude depois.
 
-## O que o cliente vê
+## Envie
 
-- **Valor fixo:** o link abre um checkout seguro da Whop com seu título, descrição e preço. O cliente paga com cartão.
-- **Valor personalizado:** o link abre uma página do Gitpay onde o cliente digita o valor e paga em um checkout embutido na mesma página.
-
-O cliente não precisa de conta no Gitpay.
-
-Depois de pagar, o cliente recebe o seu e-mail de instruções, se você ativou essa opção.
+Copie o link e envie em particular para quem vai pagar: por e-mail, chat, mensagem direta, ou junto da fatura que você já manda. Seu cliente não precisa de conta no Gitpay. Veja [O que seu cliente vê](/docs/br/checkout/).
 
 ## Depois de um pagamento
 
-Você recebe um e-mail com o valor e o nome e e-mail do cliente. Em **Solicitações de pagamento → Pagamentos** você pode abrir cada pagamento para ver:
+Você recebe um e-mail com o valor e os dados do cliente. Em **Solicitações de pagamento → Pagamentos**, abra um pagamento para ver:
 
-- **valor pago pelo cliente**: o valor bruto;
-- **Taxa de processamento**: a taxa da Whop para processar o pagamento;
-- **Taxa de plataforma (5%)**: a taxa do Gitpay;
-- **Montante líquido**: o que você recebe. Aparece como **Pendente** até a Whop informar o valor final.
+- **Valor pago pelo cliente:** o valor bruto;
+- **Taxa de processamento:** a taxa do processador;
+- **Taxa de plataforma (5%):** a taxa do Gitpay;
+- **Montante líquido:** o que você recebe. Aparece como **Pendente** até a Whop informar o valor final.
 
-A mesma tela mostra o status do pagamento (concluído, falhou ou reembolsado) e o histórico.
+{% include screenshot.html src="/assets/img/docs/pr-payment-details.webp" alt="Detalhes do pagamento: cliente pagou US$ 100, taxa de processamento, taxa de plataforma de 5%, valor líquido, status Pago, e-mail do cliente e ID do pagamento." caption="O detalhamento de um pagamento." narrow="true" %}
 
 ## Gerencie seus links
 
-Em **Links de pagamento**, use **Ações** em qualquer link para:
+Em **Links de pagamento**, use as ações de qualquer link para:
 
 - editar o **título** e a **descrição**;
-- ligar ou desligar **Ativo**, por exemplo se o link foi enviado à pessoa errada;
-- mudar as outras opções, como **Listar no perfil** ou o e-mail de instruções.
+- ligar ou desligar o link, por exemplo se ele foi enviado para a pessoa errada;
+- mudar configurações como **Listar no perfil** ou o e-mail de instruções.
 
-Não é possível mudar o valor nem trocar entre valor fixo e personalizado em um link existente. Crie um link novo e desative o antigo.
+Não dá para mudar o valor, nem trocar entre valor fixo e livre, em um link existente. Crie um novo e desative o antigo.
 
-## Solicite pagamento por um pull request
+## Mostre seus links no perfil
 
-Se o trabalho é um pull request no GitHub, você pode importá-lo em vez de preencher o formulário, e publicar o link de pagamento como comentário no pull request. Veja [Solicitações de pagamento para pull requests](/docs/br/delivering-work/).
+Links com **Listar no perfil** ativado aparecem no seu perfil público, com o preço, quantas vezes foram pagos e um botão para pagar. Compartilhe o link do seu perfil como uma vitrine simples.
+
+{% include screenshot.html src="/assets/img/docs/profile-provider.webp" alt="Um perfil público com uma lista de links de pagamento, cada um com título, descrição, preço, número de pagamentos e botão de pagar." caption="Links de pagamento listados em um perfil público." url="gitpay.me/#/users/alexandremagno" %}
+
+## Peça pagamento por um pull request
+
+Se o trabalho é um pull request no GitHub, importe-o em vez de preencher o formulário, e publique o link como comentário no pull request. Veja [Importe um pull request mesclado](/docs/br/delivering-work/).
 
 ## Boas práticas
 
-- Envie o link em privado para quem vai pagar. Um link público pode ser pago por qualquer pessoa.
+- Envie os links em particular. Um link público pode ser pago por qualquer pessoa.
 - Combine por escrito preço, escopo e política de reembolso antes de enviar o link.
-- Guarde a prova de entrega (a conversa, os arquivos entregues) até o pagamento não poder mais ser contestado.
+- Guarde a prova de entrega até o pagamento não poder mais ser contestado.
 - Use **Desativar após pagamento** em trabalhos avulsos, para o link não ser pago duas vezes por engano.
 
 ## Próximos passos
 
-- [Como funcionam pagamentos e taxas](/docs/br/payments/)
-- [Reembolsos e disputas](/docs/br/disputes-and-refunds/)
-- [Saques](/docs/br/payouts/)
+{% include related.html pages="checkout,payments,disputes-and-refunds" %}

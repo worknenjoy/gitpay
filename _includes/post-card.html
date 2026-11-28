@@ -1,0 +1,12 @@
+{%- assign pc = include.post -%}
+{%- assign pc_topics = '' -%}
+{%- for c in pc.categories -%}{%- unless c == 'Payments' or c == 'Programmatic SEO' -%}{%- assign pc_topics = pc_topics | append: ' ' | append: c | slugify -%}{%- endunless -%}{%- endfor -%}
+<a class="post-card" href="{{ pc.url | relative_url }}" data-topics="{{ pc_topics | strip }}">
+  {% include post-art.html post=pc %}
+  <div class="post-card-body">
+    <div class="post-meta">{%- for c in pc.categories -%}{%- unless c == 'Payments' or c == 'Programmatic SEO' -%}<span class="badge green">{{ c }}</span>{%- break -%}{%- endunless -%}{%- endfor -%}</div>
+    <h3>{{ pc.title }}</h3>
+    <p>{{ pc.description | default: pc.excerpt | strip_html | truncatewords: 30 }}</p>
+    <div class="post-meta"><span>{{ pc.date | date: '%b %-d, %Y' }}</span>{% if pc.reading_time %}<span class="dot"></span><span>{{ pc.reading_time }}</span>{% endif %}</div>
+  </div>
+</a>

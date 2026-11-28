@@ -1,7 +1,35 @@
-<header class="uk-background-secondary">
-    <div data-uk-sticky="sel-target: .uk-navbar-container; cls-active: uk-navbar-sticky" class="uk-sticky uk-sticky-fixed" style="position: fixed; top: 0px; width: 1904px;">
-        <nav class="uk-navbar-container">
-            {% include navbar.html %}
-        </nav>
+<a class="skip-link" href="#main">{% if lang == 'br' %}Pular para o conteúdo{% else %}Skip to content{% endif %}</a>
+<header class="site-header">
+  <div class="header-inner">
+    <button class="icon-button nav-toggle" type="button" aria-label="{{ t.menu }}" aria-controls="docs-sidebar" aria-expanded="false" data-nav-toggle>{% include icon.html name='menu' px=20 %}</button>
+    <a class="brand" href="{{ '/' | append: lang | append: '/' | relative_url }}" aria-label="Gitpay Docs">
+      <img src="{{ '/assets/img/logo-complete.png' | relative_url }}" alt="Gitpay" width="94" height="24">
+      <span class="brand-docs">{% if lang == 'br' %}Docs{% else %}Docs{% endif %}</span>
+    </a>
+    <nav class="header-tabs" aria-label="{% if lang == 'br' %}Seções{% else %}Sections{% endif %}">
+      <a href="{{ docs_root | append: 'getting-started/' | relative_url }}" {% if current_tab == 'guides' %}class="is-active" aria-current="true"{% endif %}>{{ t.tab_guides }}</a>
+      <a href="{{ docs_root | append: 'architecture/' | relative_url }}" {% if current_tab == 'developers' %}class="is-active" aria-current="true"{% endif %}>{{ t.tab_developers }}</a>
+      <a href="{{ '/' | append: lang | append: '/news/' | relative_url }}" {% if current_tab == 'blog' or page.layout == 'post' %}class="is-active" aria-current="true"{% endif %}>{{ t.tab_blog }}</a>
+      <a href="{{ changelog_url | relative_url }}" {% if current_tab == 'changelog' %}class="is-active" aria-current="true"{% endif %}>{{ t.tab_changelog }}</a>
+    </nav>
+    <div class="header-actions">
+      <button class="search-trigger" type="button" data-search-open aria-label="{{ t.search_placeholder }}">
+        {% include icon.html name='search' px=16 %}<span>{{ t.search_placeholder }}</span><kbd>/</kbd>
+      </button>
+      <a class="lang-switch" href="{{ alt_url | relative_url }}" hreflang="{% if other == 'br' %}pt-BR{% else %}en{% endif %}" lang="{% if other == 'br' %}pt-BR{% else %}en{% endif %}">{% include icon.html name='globe' px=16 %}<span>{% if other == 'br' %}PT{% else %}EN{% endif %}</span></a>
+      <a class="icon-button header-github" href="https://github.com/worknenjoy/gitpay" aria-label="GitHub">{% include icon.html name='github' px=18 %}</a>
+      <a class="button button-primary header-cta" href="https://gitpay.me">{{ t.open_app }}</a>
     </div>
+  </div>
 </header>
+<div class="search-dialog" data-search-dialog hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="{{ t.search_placeholder }}">
+    <div class="search-field">
+      {% include icon.html name='search' px=18 %}
+      <input type="search" data-search-input placeholder="{{ t.search_placeholder }}" autocomplete="off" spellcheck="false" aria-label="{{ t.search_placeholder }}">
+      <button class="search-esc" type="button" data-search-close>Esc</button>
+    </div>
+    <ul class="search-results" data-search-results data-lang="{{ lang }}" data-empty="{{ t.search_no_results }}" data-hint="{{ t.search_hint }}" data-index="{{ '/search.json' | relative_url }}"></ul>
+  </div>
+</div>
