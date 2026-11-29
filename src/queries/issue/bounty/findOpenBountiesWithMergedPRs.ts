@@ -3,6 +3,7 @@ import { type IssueStatus } from '../../../types/issue'
 import Models from '../../../models'
 import { IssueStatuses } from '../../../constants/issue'
 import { getIssueTimeline } from '../../provider/github/getIssueTimeline'
+import { extractLinkedPullRequests } from '../pull-request/extractLinkedPullRequests'
 
 const models = Models as any
 
@@ -25,14 +26,7 @@ export const findOpenBountiesWithMergedPRs = async () => {
     tasks.map(async (issue: any) => {
       try {
         const timeline = await getIssueTimeline(issue.url)
-        const extractPRs = (eventType: string) =>
-          timeline
-            .filter((event: any) => event.event === eventType)
-            .filter((event: any) => event.source?.issue?.pull_request)
-            .map((event: any) => event.source.issue)
-
-        const connectedPrs = extractPRs('connected')
-        const linkedPrs = connectedPrs.length > 0 ? connectedPrs : extractPRs('cross-referenced')
+        const linkedPrs = extractLinkedPullRequests(timeline)
         const mergedPrs = linkedPrs.filter((pr: any) => pr?.pull_request?.merged_at != null)
         if (mergedPrs.length === 0) {
           return false

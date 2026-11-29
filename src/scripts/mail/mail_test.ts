@@ -128,6 +128,21 @@ function buildSamples(moduleName: string, methodName: string): any[] {
       transfer_id: 'cap_123'
     }
 
+    if (/unclaimedBountyRefunded/i.test(methodName)) {
+      return [
+        user,
+        task,
+        { ...order, provider: 'whop', amount: 100 },
+        {
+          refundedAmount: 96.5,
+          flow: 'not_on_gitpay',
+          notices: 3,
+          firstNotifiedAt: '2026-08-26T09:00:00Z',
+          months: 3
+        }
+      ]
+    }
+
     if (/oldBountyPaypalRefunded/i.test(methodName)) {
       const meta = {
         ageDays: 400,
@@ -274,6 +289,26 @@ function buildSamples(moduleName: string, methodName: string): any[] {
     }
     if (/notifyDonatedBountyToGitpay/i.test(methodName)) {
       return [user, issue]
+    }
+    const mergedPr = {
+      html_url: 'https://github.com/sample/repo/pull/999',
+      user: { login: 'contributor-user' },
+      pull_request: {
+        html_url: 'https://github.com/sample/repo/pull/999',
+        url: 'https://api.github.com/repos/sample/repo/pulls/999',
+        merged_at: '2025-03-10T12:00:00Z'
+      }
+    }
+    if (/notifyOwnerContributorNotOnGitpay/i.test(methodName)) {
+      return [user, issue, mergedPr, { notice: 1, limit: 3 }]
+    }
+    if (/notifyContributorNotOnGitpay/i.test(methodName)) {
+      return [
+        { email: 'contributor@example.com', username: 'contributor-user', language: 'en' },
+        issue,
+        mergedPr,
+        { notice: 1, limit: 3 }
+      ]
     }
     // notifyUnclaimedBounties (default)
     return [user, issue, pullRequest]

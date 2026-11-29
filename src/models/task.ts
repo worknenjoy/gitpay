@@ -12,6 +12,9 @@ export interface TaskAttributes {
   state?: string | null
   closed_reason?: string | null
   claim_retries?: number | null
+  claim_first_notified_at?: Date | null
+  invite_retries?: number | null
+  invite_first_notified_at?: Date | null
   stale_at?: Date | null
   deadline?: Date | null
   url?: string | null
@@ -46,6 +49,9 @@ export type TaskCreationAttributes = Optional<
   | 'state'
   | 'closed_reason'
   | 'claim_retries'
+  | 'claim_first_notified_at'
+  | 'invite_retries'
+  | 'invite_first_notified_at'
   | 'stale_at'
   | 'deadline'
   | 'url'
@@ -82,6 +88,9 @@ export default class Task
   public state!: string | null
   public closed_reason!: string | null
   public claim_retries!: number | null
+  public claim_first_notified_at!: Date | null
+  public invite_retries!: number | null
+  public invite_first_notified_at!: Date | null
   public stale_at!: Date | null
   public deadline!: Date | null
   public url!: string | null
@@ -151,6 +160,19 @@ export default class Task
           type: DataTypes.INTEGER,
           allowNull: true,
           defaultValue: 0
+        },
+        claim_first_notified_at: {
+          type: DataTypes.DATE,
+          allowNull: true
+        },
+        invite_retries: {
+          type: DataTypes.INTEGER,
+          allowNull: true,
+          defaultValue: 0
+        },
+        invite_first_notified_at: {
+          type: DataTypes.DATE,
+          allowNull: true
         },
         stale_at: {
           type: DataTypes.DATE,

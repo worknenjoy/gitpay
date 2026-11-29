@@ -585,6 +585,117 @@ export class WhopPaymentProvider implements PaymentProvider {
   }
 
   /**
+   * Amounts of a Whop payment, in major currency units (e.g. 108.0).
+   * - `total`: what the payer was charged (bounty + Gitpay fee)
+   * - `amountAfterFees`: what reached Gitpay after Whop's processing fees (null if Whop omits it)
+   * - `refundedAmount`: sum of refunds already issued (failed/canceled refunds excluded)
+   */
+  async retrievePayment(paymentId: string): Promise<{
+    id: string
+    total: number | null
+    amountAfterFees: number | null
+    refundedAmount: number
+    membershipId: string | null
+    metadata: Record<string, any>
+    raw: any
+  }> {
+    const payment = await this.client.get<any>(`/payments/${paymentId}`)
+    // Amounts come as plain numbers or as Money objects ({ amount: "108.00", currency, ... })
+    const toNumber = (value: unknown): number | null => {
+      const raw = value && typeof value === 'object' ? (value as any).amount : value
+      if (raw == null || raw === '') return null
+      const n = Number(raw)
+      return Number.isFinite(n) ? n : null
+    }
+    const refunds = Array.isArray(payment?.refunds) ? payment.refunds : []
+    const refundedFromList = refunds
+      .filter((r: any) => !['failed', 'canceled', 'cancelled'].includes(String(r?.status || '')))
+      .reduce((sum: number, r: any) => sum + (toNumber(r?.amount) ?? 0), 0)
+
+    return {
+      id: payment?.id || paymentId,
+      total: toNumber(payment?.total ?? payment?.usd_total ?? payment?.final_amount),
+      amountAfterFees: toNumber(payment?.amount_after_fees),
+      refundedAmount: toNumber(payment?.refunded_amount) ?? refundedFromList,
+      membershipId:
+        payment?.membership?.id ??
+        payment?.membership_id ??
+        (typeof payment?.membership === 'string' ? payment.membership : null),
+      metadata: payment?.metadata && typeof payment.metadata === 'object' ? payment.metadata : {},
+      raw: payment
+    }
+  }
+
+  /**
+   * Payment id (pay_…) of a bounty order whose `source` holds a membership id (mem_…): some
+   * orders were marked paid from `membership.activated` webhooks without a payment id.
+   *
+   * Whop requires a company filter on this endpoint and does not reliably apply
+   * `membership_id`, so every payment is matched here: same membership, `metadata.order_id`
+   * absent or equal to the order, and paid. Returns the id only when exactly one payment
+   * matches; never guesses.
+   */
+  async findBountyOrderPayment({
+    orderId,
+    membershipId
+  }: {
+    orderId: number | string
+    membershipId: string
+  }): Promise<string | null> {
+    const companyId = this.companyId()
+    if (!companyId) {
+      throw new Error('WHOP_COMPANY_ID is not configured')
+    }
+
+    const membershipOf = (p: any) =>
+      p?.membership?.id ??
+      p?.membership_id ??
+      (typeof p?.membership === 'string' ? p.membership : null)
+    const isPaid = (p: any) =>
+      String(p?.status || '').toLowerCase() === 'paid' ||
+      String(p?.substatus || '').toLowerCase() === 'succeeded'
+    const matchesOrder = (p: any) => {
+      const metaOrderId = p?.metadata?.order_id
+      return metaOrderId == null || metaOrderId === '' || String(metaOrderId) === String(orderId)
+    }
+
+    const matches: string[] = []
+    let after: string | null = null
+    for (let page = 0; page < 20; page++) {
+      const query = new URLSearchParams({
+        company_id: companyId,
+        membership_id: membershipId,
+        first: '100'
+      })
+      if (after) query.set('after', after)
+      const response = await this.client.get<any>(`/payments?${query.toString()}`)
+      const payments: any[] = Array.isArray(response?.data) ? response.data : []
+      for (const p of payments) {
+        if (
+          typeof p?.id === 'string' &&
+          p.id.startsWith('pay_') &&
+          membershipOf(p) === membershipId &&
+          matchesOrder(p) &&
+          isPaid(p)
+        ) {
+          matches.push(p.id)
+        }
+      }
+      const pageInfo = response?.page_info
+      if (!pageInfo?.has_next_page || !pageInfo?.end_cursor) break
+      after = pageInfo.end_cursor
+    }
+
+    if (matches.length !== 1) {
+      console.warn(
+        `[whop] findBountyOrderPayment: ${matches.length} paid payments match order ${orderId} / ${membershipId}; not resolving`
+      )
+      return null
+    }
+    return matches[0]
+  }
+
+  /**
    * Whether a Whop payment's funds have posted to the available balance.
    * Whop sets `settlement_time_at` (midnight UTC) once paid; holds (e.g. reserve) release separately.
    */

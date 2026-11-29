@@ -2,6 +2,7 @@ import moment from 'moment'
 import { refundStripePayment } from '../../payments/refunds/refundStripePayment'
 import { refundPaypalPayment } from '../../payments/refunds/refundPaypalPayment'
 import { refundWalletPayment } from '../../payments/refunds/refundWalletPayment'
+import { refundWhopPayment } from '../../payments/refunds/refundWhopPayment'
 import { markIssueStateAsClosed } from '../../../mutations/issue/state/markIssueStateAsClosed'
 import { ClosedReasons } from '../../../constants/task'
 import { isRefundEligibleAction } from '../../../queries/issue/state/findPendingTasks'
@@ -92,7 +93,7 @@ export function extractRefundFailureReason(err: any): string {
   return String(err)
 }
 
-function buildRefundFailedComment(provider: string, reason: string): string {
+export function buildRefundFailedComment(provider: string, reason: string): string {
   return (
     `${provider} refund failed [${new Date().toISOString()}]: ${reason}. ` +
     `Manual refund required — user should contact ${MANUAL_REFUND_CONTACT}`
@@ -275,6 +276,11 @@ export async function refundPendingTasksService(
           taskRefundedCount++
         } else if (provider === 'wallet') {
           await refundWalletPayment({ orderId: order.id, reason: 'old_open_bounty', ageDays })
+          results.push({ orderId: order.id, taskId: task.id, provider, status: 'refunded' })
+          refunded++
+          taskRefundedCount++
+        } else if (provider === 'whop') {
+          await refundWhopPayment({ orderId: order.id, reason: 'old_open_bounty', ageDays })
           results.push({ orderId: order.id, taskId: task.id, provider, status: 'refunded' })
           refunded++
           taskRefundedCount++

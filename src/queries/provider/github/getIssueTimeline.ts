@@ -10,7 +10,8 @@ export const getIssueTimeline = async (issueUrl: string) => {
   if (!owner || !repo || !issueNumber) {
     throw new Error('Invalid GitHub issue URL')
   }
-  const issueUrlFormatted = `https://api.github.com/repos/${owner}/${repo}/issues/${issueNumber}/timeline`
+  // GitHub returns 30 events by default; busy issues could push the PR event off the first page
+  const issueUrlFormatted = `https://api.github.com/repos/${owner}/${repo}/issues/${issueNumber}/timeline?per_page=100`
   const issueTimeline = await GithubConnect({ uri: issueUrlFormatted })
   return issueTimeline
 }
