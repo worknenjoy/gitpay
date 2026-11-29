@@ -2,7 +2,8 @@
 en:
   eyebrow: Gitpay documentation
   title: Pay for work that ships. Get paid when it does.
-  lead: Maintainers and companies fund GitHub issues and pay only when the pull request is merged. Developers solve those issues, or bill their own clients, and get paid for work they've delivered.
+  lead: Maintainers and companies fund GitHub issues and pay only when the pull request is merged. Developers solve those issues, or charge clients, and get paid for work they've delivered.
+  lead2: No complex setup. Fund an issue, claim a merged pull request or send a payment link, whichever fits how the work was delivered.
   search: Search the docs
   primary: Fund an issue
   primary_slug: getting-started-sponsor
@@ -50,7 +51,8 @@ en:
 br:
   eyebrow: Documentação do Gitpay
   title: Pague pelo trabalho entregue. Receba quando entregar.
-  lead: Mantenedores e empresas financiam issues do GitHub e pagam só quando o pull request é mesclado. Desenvolvedores resolvem essas issues, ou cobram os próprios clientes, e recebem pelo trabalho entregue.
+  lead: Mantenedores e empresas financiam issues do GitHub e pagam só quando o pull request é mesclado. Desenvolvedores resolvem essas issues, ou cobram clientes, e recebem pelo trabalho entregue.
+  lead2: Sem configuração complicada. Financie uma issue, reivindique um pull request mesclado ou envie um link de pagamento, do jeito que o trabalho foi entregue.
   search: Pesquisar na documentação
   primary: Financiar uma issue
   primary_slug: getting-started-sponsor

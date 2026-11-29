@@ -348,6 +348,7 @@ pre:hover .copy-button, .copy-button:focus { opacity: 1; }
 .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--teal); }
 .home-hero h1 { font-size: 52px; line-height: 1.08; color: #fff; margin: 14px 0 16px; letter-spacing: -0.035em; font-weight: 700; }
 .home-hero p.lead { color: #b6c1bb; font-size: 19px; max-width: 540px; }
+.home-hero p.lead-more { margin-top: 14px; font-size: 17px; }
 .hero-search {
   margin-top: 28px; display: flex; align-items: center; gap: 10px; width: 100%; max-width: 520px; height: 52px; padding: 0 14px 0 16px;
   background: #fff; border: 0; border-radius: 12px; color: var(--muted); font: inherit; font-size: 16px; cursor: pointer; text-align: left;

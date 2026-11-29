@@ -9,6 +9,7 @@ layout: default
       <span class="eyebrow">{{ h.eyebrow }}</span>
       <h1>{{ h.title }}</h1>
       <p class="lead">{{ h.lead }}</p>
+      {%- if h.lead2 %}<p class="lead lead-more">{{ h.lead2 }}</p>{% endif %}
       <button class="hero-search" type="button" data-search-open>{% include icon.html name='search' px=18 %}<span>{{ h.search }}</span><kbd>/</kbd></button>
       <div class="hero-actions">
         <a class="button button-primary button-lg" href="{{ docs_root | append: h.primary_slug | append: '/' | relative_url }}">{{ h.primary }} {% include icon.html name='arrow-right' px=16 %}</a>
