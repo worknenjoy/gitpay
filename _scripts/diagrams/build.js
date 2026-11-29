@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /*
- * Builds the documentation diagrams as inline SVG includes, one file per language:
- *   _includes/diagrams/<lang>/<name>.svg
- * Usage: node _scripts/diagrams/build.js
+ * Builds one Liquid SVG template per diagram: _includes/diagrams/<name>.svg
+ * The layout comes from specs.js. Every word comes from _data/diagrams.yml at
+ * build time on GitHub Pages, in the page's language, so text edits need no build.
+ * Run this only after changing the layout: node _scripts/diagrams/build.js
  * Every diagram uses the same visual language as the Gitpay app: white cards on a warm
  * background, Gitpay green for platform steps, orange for money, dark for GitHub.
  */
@@ -27,18 +28,7 @@ const KIND = {
   dark: { fill: C.dark, stroke: '#2c3531', title: '#ffffff', sub: '#b6c1bb', accent: '#16bfb4' }
 };
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const pick = (v, lang) => (v && typeof v === 'object' && !Array.isArray(v) ? v[lang] : v);
 
-function wrap(text, maxChars) {
-  const words = String(text).split(' ');
-  const lines = [];
-  let line = '';
-  for (const w of words) {
-    if ((line + ' ' + w).trim().length > maxChars && line) { lines.push(line); line = w; } else { line = (line + ' ' + w).trim(); }
-  }
-  if (line) lines.push(line);
-  return lines;
-}
 
 const ICONS = {
   user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>',
@@ -68,32 +58,40 @@ const ICONS = {
   slack: '<rect width="3" height="8" x="13" y="2" rx="1.5"/><path d="M19 8.5V10h1.5A1.5 1.5 0 1 0 19 8.5"/><rect width="3" height="8" x="8" y="14" rx="1.5"/><path d="M5 15.5V14H3.5A1.5 1.5 0 1 0 5 15.5"/><rect width="8" height="3" x="14" y="13" rx="1.5"/><path d="M15.5 19H14v1.5a1.5 1.5 0 1 0 1.5-1.5"/><rect width="8" height="3" x="2" y="8" rx="1.5"/><path d="M8.5 5H10V3.5A1.5 1.5 0 1 0 8.5 5"/>'
 };
 
-function node(n, lang) {
+
+// Liquid that writes the lines of a "|"-separated label, vertically centred in a box.
+function nodeText(n, k, tx) {
+  const h = n.h || 70;
+  const v = `d.nodes.${n.id}`;
+  const id = n.id.replace(/[^a-z0-9]/gi, '');
+  return [
+    `{%- assign tl_${id} = ${v}.title | split: '|' -%}`,
+    n.hasSub ? `{%- assign sl_${id} = ${v}.sub | split: '|' -%}` : `{%- assign sl_${id} = '' | split: '|' -%}`,
+    `{%- assign th_${id} = tl_${id}.size | times: 19 -%}{%- assign sh_${id} = sl_${id}.size | times: 16 -%}`,
+    `{%- assign ty_${id} = ${h} | minus: th_${id} | minus: sh_${id} | divided_by: 2 | plus: ${n.y + 13} -%}`,
+    `{%- for l in tl_${id} -%}<text x="${tx}" y="{{ forloop.index0 | times: 19 | plus: ty_${id} }}" font-size="15" font-weight="600" fill="${k.title}">{{ l | strip | xml_escape }}</text>{%- endfor -%}`,
+    `{%- for l in sl_${id} -%}<text x="${tx}" y="{{ forloop.index0 | times: 16 | plus: ty_${id} | plus: th_${id} | minus: 1 }}" font-size="12.5" fill="${k.sub}">{{ l | strip | xml_escape }}</text>{%- endfor -%}`
+  ].join('');
+}
+
+function node(n) {
   const k = KIND[n.kind || 'ext'];
   const w = n.w || 180, h = n.h || 70, r = n.r || 12;
-  const title = pick(n.title, lang), sub = pick(n.sub, lang), step = n.step;
   const out = [];
   out.push(`<g>`);
   out.push(`<rect x="${n.x}" y="${n.y}" width="${w}" height="${h}" rx="${r}" fill="${k.fill}" stroke="${k.stroke}" stroke-width="${n.kind === 'github' ? 1.5 : 1}"/>`);
   let tx = n.x + 16;
-  const hasIcon = !!n.icon;
-  if (hasIcon) {
-    const iy = n.y + (sub ? 14 : (h - 28) / 2);
+  if (n.icon) {
+    const iy = n.y + (n.hasSub ? 14 : (h - 28) / 2);
     out.push(`<rect x="${n.x + 12}" y="${iy}" width="28" height="28" rx="8" fill="${n.kind === 'dark' ? '#26302b' : '#ffffff'}" stroke="${n.kind === 'dark' ? '#26302b' : k.stroke}"/>`);
     out.push(`<g transform="translate(${n.x + 18} ${iy + 6}) scale(0.667)" fill="none" stroke="${k.accent}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[n.icon] || ''}</g>`);
     tx = n.x + 50;
   }
-  const maxChars = Math.floor((w - (tx - n.x) - 12) / 7.9);
-  const tLines = wrap(title, maxChars);
-  const sLines = sub ? wrap(sub, Math.floor((w - (tx - n.x) - 10) / 6.7)) : [];
-  const total = tLines.length * 18 + sLines.length * 16;
-  let ty = n.y + (h - total) / 2 + 13;
-  if (step) {
+  if (n.step) {
     out.push(`<circle cx="${n.x + w - 2}" cy="${n.y + 2}" r="11" fill="${k.accent === C.faint ? C.ink2 : k.accent}"/>`);
-    out.push(`<text x="${n.x + w - 2}" y="${n.y + 6}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">${esc(step)}</text>`);
+    out.push(`<text x="${n.x + w - 2}" y="${n.y + 6}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">${n.step}</text>`);
   }
-  for (const l of tLines) { out.push(`<text x="${tx}" y="${ty}" font-size="15" font-weight="600" fill="${k.title}">${esc(l)}</text>`); ty += 19; }
-  for (const l of sLines) { out.push(`<text x="${tx}" y="${ty - 1}" font-size="12.5" fill="${k.sub}">${esc(l)}</text>`); ty += 16; }
+  out.push(nodeText(n, k, tx));
   out.push(`</g>`);
   return out.join('');
 }
@@ -109,7 +107,7 @@ function anchor(n, side) {
   }
 }
 
-function edge(e, nodes, lang) {
+function edge(e, nodes) {
   const a = nodes[e.from], b = nodes[e.to];
   const [x1, y1] = anchor(a, e.fromSide || 'r');
   const [x2, y2] = anchor(b, e.toSide || 'l');
@@ -128,53 +126,49 @@ function edge(e, nodes, lang) {
   const mk = e.color === 'money' ? 'arrow-money' : e.color === 'green' ? 'arrow-green' : 'arrow';
   const both = e.both ? ` marker-start="url(#${mk}-start)"` : '';
   let s = `<path d="${d}" fill="none" stroke="${color}" stroke-width="1.6"${dash} marker-end="url(#${mk})"${both}/>`;
-  const label = pick(e.label, lang);
-  if (label) {
-    let lx = e.lx != null ? e.lx : (x1 + x2) / 2, ly = e.ly != null ? e.ly : (y1 + y2) / 2 - 8;
-    const lines = wrap(label, e.lw || 22);
-    const bw = Math.max(...lines.map((l) => l.length)) * 6.3 + 14, bh = lines.length * 15 + 6;
-    s += `<rect x="${lx - bw / 2}" y="${ly - bh / 2 - 4}" width="${bw}" height="${bh}" rx="6" fill="${C.cream}"/>`;
-    lines.forEach((l, i) => {
-      s += `<text x="${lx}" y="${ly - bh / 2 + 8 + i * 15}" text-anchor="middle" font-size="11.5" font-weight="500" fill="${e.color === 'money' ? C.orange700 : C.muted}">${esc(l)}</text>`;
-    });
+  if (e.hasLabel) {
+    const lx = e.lx != null ? e.lx : (x1 + x2) / 2, ly = e.ly != null ? e.ly : (y1 + y2) / 2 - 8;
+    const key = `${e.from}-${e.to}`;
+    const id = key.replace(/[^a-z0-9]/gi, '');
+    const fill = e.color === 'money' ? C.orange700 : C.muted;
+    s += `{%- assign el_${id} = d.edges['${key}'] | split: '|' -%}{%- assign mx_${id} = 0 -%}{%- for l in el_${id} -%}{%- if l.size > mx_${id} -%}{%- assign mx_${id} = l.size -%}{%- endif -%}{%- endfor -%}` +
+      `{%- assign bw_${id} = mx_${id} | times: 6.3 | plus: 14 -%}{%- assign bh_${id} = el_${id}.size | times: 15 | plus: 6 -%}{%- assign hb_${id} = bh_${id} | divided_by: 2.0 -%}` +
+      `<rect x="{{ bw_${id} | divided_by: 2.0 | minus: ${lx} | times: -1 }}" y="{{ bh_${id} | divided_by: 2.0 | plus: 4 | minus: ${ly} | times: -1 }}" width="{{ bw_${id} }}" height="{{ bh_${id} }}" rx="6" fill="${C.cream}"/>` +
+      `{%- for l in el_${id} -%}<text x="${lx}" y="{{ forloop.index0 | times: 15 | plus: ${ly + 8} | minus: hb_${id} }}" text-anchor="middle" font-size="11.5" font-weight="500" fill="${fill}">{{ l | strip | xml_escape }}</text>{%- endfor -%}`;
   }
   return s;
 }
 
-function group(g, lang) {
-  const label = pick(g.label, lang);
+function group(g) {
   let s = `<rect x="${g.x}" y="${g.y}" width="${g.w}" height="${g.h}" rx="16" fill="${g.fill || 'none'}" stroke="${g.stroke || '#d9d6cb'}" stroke-dasharray="${g.solid ? '0' : '6 6'}"/>`;
-  if (label) s += `<text x="${g.x + 16}" y="${g.y + 22}" font-size="11.5" font-weight="700" letter-spacing="0.08em" fill="${g.color || C.faint}">${esc(label.toUpperCase())}</text>`;
+  s += `<text x="${g.x + 16}" y="${g.y + 22}" font-size="11.5" font-weight="700" letter-spacing="0.08em" fill="${g.color || C.faint}">{{ d.groups.${g.id} | upcase | xml_escape }}</text>`;
   return s;
 }
 
-function render(spec, lang) {
+function render(spec) {
   const { width, height } = spec;
   const nodes = {};
   for (const n of spec.nodes) nodes[n.id] = n;
   const marker = (id, color) => `<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="${color}"/></marker><marker id="${id}-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="${color}"/></marker>`;
-  const title = pick(spec.title, lang), desc = pick(spec.desc, lang);
   const uid = spec.name.replace(/[^a-z0-9]/g, '');
   let body = '';
-  for (const g of spec.groups || []) body += group(g, lang);
-  for (const e of spec.edges || []) body += edge(e, nodes, lang);
-  for (const n of spec.nodes) body += node(n, lang);
+  for (const g of spec.groups || []) body += group(g);
+  for (const e of spec.edges || []) body += edge(e, nodes);
+  for (const n of spec.nodes) body += node(n);
   for (const t of spec.texts || []) {
-    body += `<text x="${t.x}" y="${t.y}" font-size="${t.size || 12}" font-weight="${t.weight || 500}" fill="${t.color || C.muted}" text-anchor="${t.anchor || 'start'}">${esc(pick(t.text, lang))}</text>`;
+    body += `<text x="${t.x}" y="${t.y}" font-size="${t.size || 12}" font-weight="${t.weight || 500}" fill="${t.color || C.muted}" text-anchor="${t.anchor || 'start'}">{{ d.texts.${t.id} | xml_escape }}</text>`;
   }
-  let svg = `<svg viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="${uid}-t ${uid}-d" font-family="Inter, Roboto, system-ui, sans-serif">` +
-    `<title id="${uid}-t">${esc(title)}</title><desc id="${uid}-d">${esc(desc)}</desc>` +
+  let svg = `{%- comment -%}Generated by _scripts/diagrams/build.js from specs.js. Text comes from _data/diagrams.yml. Set d to site.data.diagrams[lang]['${spec.name}'] before including.{%- endcomment -%}` +
+    `<svg viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="${uid}-t ${uid}-d" font-family="Inter, Roboto, system-ui, sans-serif">` +
+    `<title id="${uid}-t">{{ d.title | xml_escape }}</title><desc id="${uid}-d">{{ d.desc | xml_escape }}</desc>` +
     `<defs>${marker('arrow', '#9aa1aa')}${marker('arrow-money', C.orange)}${marker('arrow-green', C.green)}</defs>` + body + `</svg>`;
-  // Unique marker ids per diagram so several diagrams can live on one page.
   svg = svg.replace(/id="arrow/g, `id="${uid}-arrow`).replace(/url\(#arrow/g, `url(#${uid}-arrow`);
   return svg;
 }
 
 const outRoot = path.join(__dirname, '..', '..', '_includes', 'diagrams');
-for (const lang of ['en', 'br']) {
-  fs.mkdirSync(path.join(outRoot, lang), { recursive: true });
-  for (const spec of specs) {
-    fs.writeFileSync(path.join(outRoot, lang, spec.name + '.svg'), render(spec, lang) + '\n');
-  }
-}
-console.log(`Built ${specs.length} diagrams in 2 languages.`);
+fs.rmSync(path.join(outRoot, 'en'), { recursive: true, force: true });
+fs.rmSync(path.join(outRoot, 'br'), { recursive: true, force: true });
+fs.mkdirSync(outRoot, { recursive: true });
+for (const spec of specs) fs.writeFileSync(path.join(outRoot, spec.name + '.svg'), render(spec) + '\n');
+console.log(`Built ${specs.length} diagram templates.`);

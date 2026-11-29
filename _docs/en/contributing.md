@@ -54,7 +54,7 @@ These docs are a Jekyll site on the `gh-pages` branch.
 - Every page has **Edit this page on GitHub** at the bottom.
 - English pages are in `_docs/en/`, Portuguese pages in `_docs/br/`, with the same file name. Update both, or open an issue for the translation.
 - The sidebar is `_data/navigation_docs.yml`.
-- Diagrams are generated from `_scripts/diagrams/specs.js` with `node _scripts/diagrams/build.js`.
+- Diagram text is in `_data/diagrams.yml`, in English and Portuguese. The layout is in `_scripts/diagrams/specs.js`; run `node _scripts/diagrams/build.js` after changing it.
 
 ## Report a bug
 

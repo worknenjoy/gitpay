@@ -1,0 +1,563 @@
+# Text for every documentation diagram, in English (en) and Portuguese (br).
+# The layout lives in _scripts/diagrams/specs.js. Edit text here; no build step needed.
+# Use | to break a label into lines.
+en:
+  bounty-flow:
+    title: How a bounty is paid
+    desc: A sponsor funds an issue and Gitpay holds the money. A contributor opens a pull request; the maintainer merges it and the issue closes. The contributor sends the pull request to Gitpay as a solution, Gitpay checks it on GitHub and transfers 92% of the bounty, and the contributor withdraws it.
+    nodes:
+      a:
+        title: Sponsor funds|the issue
+        sub: Card, invoice or|wallet
+      b:
+        title: Gitpay holds the|bounty
+        sub: Shown as Funded
+      c:
+        title: Contributor|opens a pull|request
+        sub: 'Fixes #123'
+      d:
+        title: Maintainer|merges it
+        sub: The issue closes on|GitHub
+      e:
+        title: Contributor|sends the|solution
+        sub: Pastes the PR on|Gitpay
+      f:
+        title: Gitpay checks|GitHub
+        sub: Author, merge, issue|closed
+      g:
+        title: 92% is|transferred
+        sub: To the contributor's|balance
+      h:
+        title: Contributor|withdraws
+        sub: Bank, card or USDC
+    texts:
+      t1: 'No one presses "release": a merged pull request that passes the checks is the approval.'
+  payment-request-flow:
+    title: How a payment request is paid
+    desc: You create a payment link and send it to your customer. The customer pays on a secure checkout. Gitpay's 5% fee is split off in the same charge, the rest lands in your balance, and you request a payout.
+    nodes:
+      a:
+        title: You create a payment link
+        sub: Title, description, amount
+      b:
+        title: You send it to your|customer
+        sub: Email, chat, DM
+      c:
+        title: Your customer pays
+        sub: Secure checkout, no account|needed
+      d:
+        title: Fees come off the same|charge
+        sub: 5% platform fee + processing|fee
+      e:
+        title: The rest lands in your|balance
+        sub: Pending for 1–4 days, then|available
+      f:
+        title: You request a payout
+        sub: Bank, debit card or USDC
+  issue-states:
+    title: Issue states
+    desc: An imported issue starts as Created. When a sponsor pays a bounty it becomes Funded. When a solution is accepted it becomes Claimed, and Completed once the bounty is transferred. An issue can be Closed, for example when the bounty is refunded.
+    nodes:
+      a:
+        title: Created
+        sub: Imported, no bounty
+      b:
+        title: Funded
+        sub: Money held by Gitpay
+      c:
+        title: Claimed
+        sub: Transfer started
+      d:
+        title: Completed
+        sub: Contributor paid
+      e:
+        title: Closed
+        sub: For example, refunded
+    edges:
+      a-b: bounty paid
+      b-c: solution accepted
+      c-d: transfer done
+  bounty-fees:
+    title: Where the money goes on a $100 bounty
+    desc: 'On an open source issue, the sponsor pays $108: the $100 bounty plus an 8% fee. When the bounty is paid out, the contributor receives $92, which is 92% of the bounty.'
+    nodes:
+      a:
+        title: Sponsor pays $108
+        sub: $100 bounty + 8% fee
+      b:
+        title: $100 bounty
+        sub: Held until a solution|is merged
+      c:
+        title: $8 sponsor fee
+        sub: Kept by Gitpay
+      d:
+        title: Contributor gets|$92
+        sub: 92% of the bounty
+      e:
+        title: $8 payout fee
+        sub: Kept by Gitpay
+    edges:
+      b-d: on merge
+    texts:
+      t1: 'No fee for bounties of $5,000 or more. Private issues: 18% sponsor fee.'
+  payment-request-fees:
+    title: Where the money goes on a $180 payment
+    desc: Your customer pays $180. Gitpay's 5% platform fee, $9, is split off in the same charge. The processor deducts its fee. The rest is your net amount, in your balance.
+    nodes:
+      a:
+        title: Customer pays $180
+        sub: Charged on your own|account
+      b:
+        title: 'Platform fee: $9'
+        sub: 5%, to Gitpay
+      c:
+        title: Processing fee
+        sub: To the processor, varies|by method and country
+      d:
+        title: Your net amount
+        sub: $171 minus processing
+  money-path:
+    title: From claim to bank account
+    desc: A claim records money owed to you. A transfer moves it into your balance. A payout moves it from your balance to your bank, card or USDC wallet.
+    nodes:
+      a:
+        title: Claim
+        sub: The money is assigned to you
+      b:
+        title: Transfer
+        sub: It moves to your balance
+      c:
+        title: Payout
+        sub: You withdraw it to your bank
+  architecture:
+    title: Gitpay system overview
+    desc: A React web app talks to a Node.js and Express API over JSON. The API stores data in PostgreSQL through Sequelize, moves money through a payment provider layer for Whop and Stripe, reads GitHub through OAuth and the REST API, sends email through SendGrid and notifications to Slack. Providers call back through webhooks, and scheduled jobs run through cron or Inngest.
+    nodes:
+      web:
+        title: Web app
+        sub: React 18, MUI, Redux, React|Intl
+      sb:
+        title: Design library
+        sub: Storybook, atoms to pages
+      jobs:
+        title: Scheduled jobs
+        sub: cron in process, moving to|Inngest
+      api:
+        title: API server
+        sub: Node.js 24, Express 5,|TypeScript, Passport
+      db:
+        title: PostgreSQL
+        sub: Sequelize models and migrations
+      whop:
+        title: Whop
+        sub: Checkout, KYC, payouts
+      stripe:
+        title: Stripe
+        sub: Older accounts
+      gh:
+        title: GitHub
+        sub: OAuth, REST API,|comments
+      mail:
+        title: SendGrid
+        sub: Transactional email
+      slack:
+        title: Slack
+        sub: Team notifications
+    edges:
+      web-api: JSON over|HTTPS
+      api-whop: provider|layer
+    groups:
+      g1: External services
+  data-model:
+    title: Main data model
+    desc: Users import Tasks (issues), which belong to Projects and Organizations. Orders fund Tasks under a Plan. Contributors are assigned (Assign) and send TaskSolutions; accepted work creates Transfers, and Payouts move money out. Payment requests have payments and transfers. Wallets are topped up with WalletOrders.
+    nodes:
+      user:
+        title: User
+        sub: roles, payout|account
+      org:
+        title: Organization
+        sub: has many Projects
+      task:
+        title: Task
+        sub: an imported issue
+      order:
+        title: Order
+        sub: a bounty payment + Plan
+      transfer:
+        title: Transfer
+        sub: bounty to contributor
+      assign:
+        title: Assign
+        sub: who is assigned
+      sol:
+        title: TaskSolution
+        sub: a submitted pull request
+      payout:
+        title: Payout
+        sub: balance to bank
+      pr:
+        title: PaymentRequest
+        sub: a payment link
+      prp:
+        title: PaymentRequestPayment
+        sub: one customer payment
+      prt:
+        title: PaymentRequestTransfer
+        sub: claim for the seller
+      wallet:
+        title: Wallet
+        sub: prepaid balance
+      wo:
+        title: WalletOrder
+        sub: a top-up invoice
+    groups:
+      g1: Bounties
+      g2: Payment requests
+      g3: Wallets
+  webhook-flow:
+    title: How a webhook is handled
+    desc: Whop or Stripe sends an event to a webhook endpoint. The signature is verified, the event registry finds the handler for the event type, and the handler updates records and sends notifications.
+    nodes:
+      a:
+        title: Provider|event
+        sub: Signed JSON
+      b:
+        title: POST /webhooks/whop
+        sub: Express route
+      c:
+        title: Verify|signature
+        sub: webhook secret
+      d:
+        title: Event|registry
+        sub: type to|handler
+      e:
+        title: Handler
+        sub: records,|email, Slack
+  solution-check:
+    title: What Gitpay checks before paying
+    desc: 'Before a bounty is paid, Gitpay checks five things on GitHub: you are connected to GitHub, you authored the pull request, it was merged into the issue''s repository, it references the issue, and the issue is closed.'
+    nodes:
+      a:
+        title: Connected to|GitHub
+      b:
+        title: You authored|the PR
+      c:
+        title: Merged in the|same repo
+      d:
+        title: PR references|the issue
+      e:
+        title: Issue is|closed
+  hero:
+    title: Two ways money moves on Gitpay
+    desc: 'Bounties: an issue is funded, a pull request is merged, the contributor claims the bounty, and the contributor gets paid. Payment requests: you send a link, your customer pays, the money is transferred, and you get paid.'
+    nodes:
+      a:
+        title: Issue funded
+        sub: $350 held by Gitpay
+      b:
+        title: Pull request merged
+        sub: 'Fixes #3102'
+      c:
+        title: Contributor claims|bounty
+        sub: Sends the merged PR
+      g:
+        title: Contributor gets paid
+        sub: 92% to their balance
+      d:
+        title: Payment link sent
+        sub: Logo design, $180
+      e:
+        title: Customer pays
+        sub: Card, no account
+      f:
+        title: Transfer
+        sub: To your balance
+      h:
+        title: You get paid
+        sub: Payout to 100+ countries
+    texts:
+      t1: BOUNTIES
+      t2: PAYMENT REQUESTS
+      t3: Fund an issue, merge the fix, the contributor claims and gets paid.
+      t4: Or send a link for work you delivered.
+br:
+  bounty-flow:
+    title: Como uma recompensa é paga
+    desc: Um patrocinador financia uma issue e o Gitpay guarda o dinheiro. Um contribuidor abre um pull request; o mantenedor mescla e a issue é fechada. O contribuidor envia o pull request ao Gitpay como solução, o Gitpay confere no GitHub e transfere 92% da recompensa, e o contribuidor faz o saque.
+    nodes:
+      a:
+        title: Patrocinador|financia a issue
+        sub: Cartão, fatura ou|carteira
+      b:
+        title: O Gitpay guarda|a recompensa
+        sub: Aparece como|Financiada
+      c:
+        title: Contribuidor|abre um pull|request
+        sub: 'Fixes #123'
+      d:
+        title: Mantenedor|mescla
+        sub: A issue fecha no|GitHub
+      e:
+        title: Contribuidor|envia a solução
+        sub: Cola o PR no Gitpay
+      f:
+        title: O Gitpay confere|no GitHub
+        sub: Autor, merge, issue|fechada
+      g:
+        title: 92% é|transferido
+        sub: Para o saldo do|contribuidor
+      h:
+        title: Contribuidor|saca
+        sub: Banco, cartão ou|USDC
+    texts:
+      t1: 'Ninguém aperta "liberar": um pull request mesclado que passa nas verificações é a aprovação.'
+  payment-request-flow:
+    title: Como uma solicitação de pagamento é paga
+    desc: Você cria um link de pagamento e envia ao cliente. O cliente paga em um checkout seguro. A taxa de 5% do Gitpay é separada na mesma cobrança, o restante cai no seu saldo e você solicita o saque.
+    nodes:
+      a:
+        title: Você cria um link de|pagamento
+        sub: Título, descrição, valor
+      b:
+        title: Você envia ao seu cliente
+        sub: E-mail, chat, mensagem
+      c:
+        title: Seu cliente paga
+        sub: Checkout seguro, sem precisar|de conta
+      d:
+        title: As taxas saem da mesma|cobrança
+        sub: Taxa de 5% + taxa de|processamento
+      e:
+        title: O restante cai no seu|saldo
+        sub: Pendente por 1–4 dias, depois|disponível
+      f:
+        title: Você solicita o saque
+        sub: Banco, cartão de débito ou USDC
+  issue-states:
+    title: Estados de uma issue
+    desc: Uma issue importada começa como Criada. Quando um patrocinador paga uma recompensa ela fica Financiada. Quando uma solução é aceita fica Reivindicada, e Concluída quando a recompensa é transferida. Uma issue pode ser Fechada, por exemplo quando a recompensa é reembolsada.
+    nodes:
+      a:
+        title: Criada
+        sub: Importada, sem|recompensa
+      b:
+        title: Financiada
+        sub: Dinheiro guardado|pelo Gitpay
+      c:
+        title: Reivindicada
+        sub: Transferência|iniciada
+      d:
+        title: Concluída
+        sub: Contribuidor pago
+      e:
+        title: Fechada
+        sub: Por exemplo,|reembolsada
+    edges:
+      a-b: recompensa paga
+      b-c: solução aceita
+      c-d: transferência feita
+  bounty-fees:
+    title: Para onde vai o dinheiro em uma recompensa de US$ 100
+    desc: 'Em uma issue open source, o patrocinador paga US$ 108: a recompensa de US$ 100 mais uma taxa de 8%. Quando a recompensa é paga, o contribuidor recebe US$ 92, ou seja, 92% da recompensa.'
+    nodes:
+      a:
+        title: Patrocinador paga|US$ 108
+        sub: US$ 100 + taxa de 8%
+      b:
+        title: Recompensa de US$|100
+        sub: Guardada até o merge
+      c:
+        title: Taxa de US$ 8 do|patrocinador
+        sub: Fica com o Gitpay
+      d:
+        title: Contribuidor|recebe US$ 92
+        sub: 92% da recompensa
+      e:
+        title: Taxa de US$ 8 no|repasse
+        sub: Fica com o Gitpay
+    edges:
+      b-d: no merge
+    texts:
+      t1: 'Sem taxa para recompensas de US$ 5.000 ou mais. Issues privadas: taxa de 18% para o patrocinador.'
+  payment-request-fees:
+    title: Para onde vai o dinheiro em um pagamento de US$ 180
+    desc: Seu cliente paga US$ 180. A taxa de plataforma de 5% do Gitpay, US$ 9, é separada na mesma cobrança. O processador desconta a taxa dele. O restante é o seu valor líquido, no seu saldo.
+    nodes:
+      a:
+        title: Cliente paga US$ 180
+        sub: Cobrado na sua própria|conta
+      b:
+        title: 'Taxa de plataforma: US$ 9'
+        sub: 5%, para o Gitpay
+      c:
+        title: Taxa de processamento
+        sub: Para o processador, varia|por método e país
+      d:
+        title: Seu valor líquido
+        sub: US$ 171 menos|processamento
+  money-path:
+    title: Da reivindicação à conta bancária
+    desc: Uma reivindicação registra o dinheiro devido a você. Uma transferência leva o valor ao seu saldo. Um saque leva do seu saldo para o banco, cartão ou carteira USDC.
+    nodes:
+      a:
+        title: Reivindicação
+        sub: O dinheiro é atribuído a você
+      b:
+        title: Transferência
+        sub: Vai para o seu saldo
+      c:
+        title: Saque
+        sub: Você saca para o seu banco
+  architecture:
+    title: Visão geral do sistema Gitpay
+    desc: Um web app em React conversa com uma API em Node.js e Express via JSON. A API guarda os dados no PostgreSQL via Sequelize, movimenta dinheiro por uma camada de provedores para Whop e Stripe, lê o GitHub via OAuth e API REST, envia e-mails pelo SendGrid e notificações para o Slack. Os provedores respondem via webhooks, e tarefas agendadas rodam via cron ou Inngest.
+    nodes:
+      web:
+        title: Web app
+        sub: React 18, MUI, Redux, React|Intl
+      sb:
+        title: Design library
+        sub: Storybook, de átomos a|páginas
+      jobs:
+        title: Tarefas agendadas
+        sub: cron no processo, migrando|para Inngest
+      api:
+        title: Servidor da API
+        sub: Node.js 24, Express 5,|TypeScript, Passport
+      db:
+        title: PostgreSQL
+        sub: Models e migrações Sequelize
+      whop:
+        title: Whop
+        sub: Checkout, KYC, saques
+      stripe:
+        title: Stripe
+        sub: Contas antigas
+      gh:
+        title: GitHub
+        sub: OAuth, API REST,|comentários
+      mail:
+        title: SendGrid
+        sub: E-mails transacionais
+      slack:
+        title: Slack
+        sub: Notificações da equipe
+    edges:
+      web-api: JSON via|HTTPS
+      api-whop: camada de|provedores
+    groups:
+      g1: Serviços externos
+  data-model:
+    title: Modelo de dados principal
+    desc: Usuários importam Tasks (issues), que pertencem a Projects e Organizations. Orders financiam Tasks sob um Plan. Contribuidores são atribuídos (Assign) e enviam TaskSolutions; trabalho aceito gera Transfers, e Payouts tiram o dinheiro. Solicitações de pagamento têm pagamentos e transferências. Carteiras recebem WalletOrders.
+    nodes:
+      user:
+        title: User
+        sub: papéis, conta de|saque
+      org:
+        title: Organization
+        sub: tem vários Projects
+      task:
+        title: Task
+        sub: uma issue importada
+      order:
+        title: Order
+        sub: um pagamento + Plan
+      transfer:
+        title: Transfer
+        sub: recompensa ao|contribuidor
+      assign:
+        title: Assign
+        sub: quem está atribuído
+      sol:
+        title: TaskSolution
+        sub: um pull request enviado
+      payout:
+        title: Payout
+        sub: saldo para o banco
+      pr:
+        title: PaymentRequest
+        sub: um link de pagamento
+      prp:
+        title: PaymentRequestPayment
+        sub: um pagamento de cliente
+      prt:
+        title: PaymentRequestTransfer
+        sub: repasse ao vendedor
+      wallet:
+        title: Wallet
+        sub: saldo pré-pago
+      wo:
+        title: WalletOrder
+        sub: uma fatura de recarga
+    groups:
+      g1: Recompensas
+      g2: Solicitações de pagamento
+      g3: Carteiras
+  webhook-flow:
+    title: Como um webhook é tratado
+    desc: A Whop ou a Stripe envia um evento para um endpoint de webhook. A assinatura é verificada, o registro de eventos encontra o handler do tipo de evento, e o handler atualiza os registros e envia notificações.
+    nodes:
+      a:
+        title: Evento do|provedor
+        sub: JSON assinado
+      b:
+        title: POST /webhooks/whop
+        sub: Rota Express
+      c:
+        title: Verifica|assinatura
+        sub: segredo do|webhook
+      d:
+        title: Registro de|eventos
+        sub: tipo para|handler
+      e:
+        title: Handler
+        sub: registros,|e-mail, Slack
+  solution-check:
+    title: O que o Gitpay confere antes de pagar
+    desc: 'Antes de pagar uma recompensa, o Gitpay confere cinco coisas no GitHub: você está conectado ao GitHub, você é o autor do pull request, ele foi mesclado no repositório da issue, ele referencia a issue, e a issue está fechada.'
+    nodes:
+      a:
+        title: Conectado ao|GitHub
+      b:
+        title: Você é o|autor do PR
+      c:
+        title: Mesclado no|mesmo repo
+      d:
+        title: O PR cita a|issue
+      e:
+        title: A issue está|fechada
+  hero:
+    title: Duas formas de o dinheiro circular no Gitpay
+    desc: 'Recompensas: uma issue é financiada, um pull request é mesclado, o contribuidor reivindica a recompensa e o contribuidor recebe. Solicitações de pagamento: você envia um link, seu cliente paga, o dinheiro é transferido e você recebe.'
+    nodes:
+      a:
+        title: Issue financiada
+        sub: US$ 350 guardados
+      b:
+        title: Pull request mesclado
+        sub: 'Fixes #3102'
+      c:
+        title: Contribuidor|reivindica
+        sub: Envia o PR mesclado
+      g:
+        title: Contribuidor recebe
+        sub: 92% no saldo dele
+      d:
+        title: Link de pagamento|enviado
+        sub: Design de logo, US$ 180
+      e:
+        title: O cliente paga
+        sub: Cartão, sem conta
+      f:
+        title: Transferência
+        sub: Para o seu saldo
+      h:
+        title: Você recebe
+        sub: Saques para 100+ países
+    texts:
+      t1: RECOMPENSAS
+      t2: SOLICITAÇÕES DE PAGAMENTO
+      t3: Financie a issue, mescle a correção, o contribuidor reivindica e recebe.
+      t4: Ou envie um link pelo trabalho que você entregou.

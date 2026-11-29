@@ -15,7 +15,8 @@ layout: default
         <a class="button button-secondary button-lg" href="{{ docs_root | append: 'how-it-works/' | relative_url }}">{{ h.secondary }}</a>
       </div>
     </div>
-    <div class="hero-art" aria-hidden="false">{% include diagrams/{{ lang }}/hero.svg %}</div>
+    {%- assign d = site.data.diagrams[lang]['hero'] -%}
+    <div class="hero-art">{% include diagrams/hero.svg %}</div>
   </div>
 </section>
 
