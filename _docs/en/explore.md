@@ -26,14 +26,14 @@ Before you start, the issue page tells you what you need to know.
 {% include screenshot.html src="/assets/img/docs/issue-funded.webp" alt="An issue page showing state Funded, visibility Public, a deadline in 22 days, a $350 bounty paid in advance, 3 sponsors, and steps to solve the issue." caption="A funded issue. The money is held by Gitpay, so it will be paid." url="gitpay.me/#/task/1234" %}
 
 - **State:** look for **Funded**. **Created** means there's no bounty yet.
-- **Bounty:** the total and a breakdown per sponsor. **Paid in advance** is held by Gitpay; **To pay later** is a pledge, paid when a solution is accepted.
+- **Bounty:** the total and a breakdown per sponsor. The money is held by Gitpay until a solution is merged.
 - **Deadline:** the date the owner needs a solution by, with the days left.
-- **Solutions:** pull requests other contributors already sent. Check before you start.
+- **Pull requests:** check the GitHub issue for pull requests that are already open, so you don't duplicate someone's work.
 - **Solve this issue:** the three steps: open a pull request, send it here, get paid.
 
 | State | Meaning for you |
 |---|---|
-| **Created** | No bounty. You can still solve it and request payment from the maintainer. |
+| **Created** | No bounty. You can still solve it, then [import your merged pull request](/docs/en/delivering-work/) as a payment request. |
 | **Funded** | Money is held for whoever solves it. |
 | **Claimed** | A solution was accepted. |
 | **Completed** | The bounty was paid. |

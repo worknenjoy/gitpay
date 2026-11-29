@@ -12,7 +12,7 @@ When your pull request solves a funded issue, you send it to Gitpay as a **solut
 ## Send a solution
 
 1. Open the issue on Gitpay and select **Send solution**.
-2. Paste the pull request URL, or pick it from **My pull requests** if you're connected to GitHub.
+2. Paste the pull request URL.
 3. Gitpay runs the checks and shows the result of each one.
 4. Select **Send solution**.
 
@@ -32,7 +32,7 @@ You can send a solution before the pull request is merged. It shows **Waiting fo
 | **The issue is referenced** | Mention the issue in the description: `Fixes #123` or the full issue URL. |
 | **The issue is closed on GitHub** | `Fixes #123` closes it automatically on merge. |
 
-Gitpay also shows whether **the bounty is available**. If there's no bounty yet, you can still send the solution and request payment from the maintainer.
+Gitpay also shows whether **the bounty is available**. If there's no bounty yet, [import your merged pull request](/docs/en/delivering-work/) as a payment request instead.
 
 ## Payout status
 
@@ -44,9 +44,7 @@ Gitpay also shows whether **the bounty is available**. If there's no bounty yet,
 
 When the bounty is transferred, you receive 92% of the paid bounty in your payout balance, and a claim appears in **My claims**. See [Claims](/docs/en/claims/).
 
-The issue's **Solutions** tab lists every solution sent, with its pull request state and payout status.
-
-{% include screenshot.html src="/assets/img/docs/solutions-sent.webp" alt="The solutions sent drawer with two pull requests: one merged and ready to pay, one open and waiting for merge." caption="Solutions sent for an issue." narrow="true" %}
+The issue's **Solutions** tab shows the solution you sent, with its pull request state and payout status.
 
 ## If something fails
 

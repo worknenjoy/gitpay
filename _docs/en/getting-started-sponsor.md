@@ -26,7 +26,7 @@ Sign up at [gitpay.me](https://gitpay.me) with email, GitHub or Bitbucket, and s
 
 ## 3. Add a bounty
 
-On the issue page, select **Add bounty**. Choose an amount, and pick how to pay: card, invoice or wallet. The fee is added on top, and you see the total before you confirm.
+On the issue page, select **Add bounty**. Choose an amount and how to pay: card, invoice or wallet. The fee is added on top, and you see the total before you confirm.
 
 {% include screenshot.html src="/assets/img/docs/add-bounty-card.webp" alt="The Add a bounty drawer with amount presets, the 8% open source fee, a Paid in advance notice, and Credit card, Invoice and Wallet options." caption="Adding a bounty. Paying in advance shows contributors the money is already there." url="gitpay.me/#/task/1234" narrow="true" %}
 
@@ -44,7 +44,7 @@ When a contributor's pull request is merged and the issue closes, they send the 
 
 <div class="callout note" markdown="1">
 
-**If nobody solves the issue,** a bounty paid in advance can be refunded or moved to another issue, and a pledge to pay later is never charged. See [Refunds and disputes](/docs/en/disputes-and-refunds/).
+**If nobody solves the issue,** the bounty can be refunded or moved to another issue. See [Refunds and disputes](/docs/en/disputes-and-refunds/).
 
 </div>
 

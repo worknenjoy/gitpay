@@ -29,11 +29,11 @@ Toda recompensa tem dois lados:
 | | Patrocinadores | Contribuidores |
 |---|---|---|
 | **Quem** | Empresas, mantenedores, quem quer uma issue resolvida | Desenvolvedores que resolvem issues |
-| **O que fazem** | Importam uma issue e a financiam, agora ou com um compromisso de pagar depois | Encontram uma issue financiada, abrem um pull request e enviam como solução |
+| **O que fazem** | Importam uma issue e a financiam | Encontram uma issue financiada, abrem um pull request e enviam como solução |
 | **Dinheiro** | Pagam a recompensa mais a taxa do plano | Recebem 92% da recompensa quando o pull request é mesclado |
 | **Comece aqui** | [Comece como patrocinador](/docs/br/getting-started-sponsor/) | [Comece como contribuidor](/docs/br/getting-started-contributor/) |
 
-Os patrocinadores podem pagar agora, e o Gitpay guarda o dinheiro até uma solução ser mesclada, ou se comprometer a pagar depois, e nada é cobrado até uma solução ser aceita.
+Os patrocinadores pagam ao adicionar a recompensa, e o Gitpay guarda o dinheiro até uma solução ser mesclada.
 
 ## Solicitações de pagamento
 

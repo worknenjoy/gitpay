@@ -12,7 +12,7 @@ Quando o seu pull request resolve uma issue financiada, você o envia ao Gitpay 
 ## Envie uma solução
 
 1. Abra a issue no Gitpay e selecione **Enviar solução**.
-2. Cole a URL do pull request, ou escolha em **Meus pull requests** se você estiver conectado ao GitHub.
+2. Cole a URL do pull request.
 3. O Gitpay faz as verificações e mostra o resultado de cada uma.
 4. Selecione **Enviar solução**.
 
@@ -32,7 +32,7 @@ Você pode enviar a solução antes do merge. Ela aparece como **Aguardando fus�
 | **A issue é citada** | Mencione a issue na descrição: `Fixes #123` ou a URL completa da issue. |
 | **A issue está fechada no GitHub** | `Fixes #123` fecha a issue automaticamente no merge. |
 
-O Gitpay também mostra se **a recompensa está disponível**. Se ainda não houver recompensa, você pode enviar a solução mesmo assim e pedir pagamento ao mantenedor.
+O Gitpay também mostra se **a recompensa está disponível**. Se ainda não houver recompensa, [importe seu pull request mesclado](/docs/br/delivering-work/) como solicitação de pagamento.
 
 ## Status de pagamento
 
@@ -44,9 +44,7 @@ O Gitpay também mostra se **a recompensa está disponível**. Se ainda não hou
 
 Quando a recompensa é transferida, você recebe 92% do valor pago no seu saldo de saque, e uma reivindicação aparece em **Minhas Reivindicações**. Veja [Reivindicações](/docs/br/claims/).
 
-A aba **Soluções** da issue lista todas as soluções enviadas, com o estado do pull request e o status de pagamento.
-
-{% include screenshot.html src="/assets/img/docs/solutions-sent.webp" alt="A gaveta de soluções enviadas com dois pull requests: um mesclado e pronto para pagar, outro aberto e aguardando merge." caption="Soluções enviadas para uma issue." narrow="true" %}
+A aba **Soluções** da issue mostra a solução que você enviou, com o estado do pull request e o status de pagamento.
 
 ## Se algo falhar
 

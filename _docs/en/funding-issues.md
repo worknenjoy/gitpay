@@ -2,8 +2,8 @@
 layout: doc
 lang: en
 title: Payment methods
-subtitle: Pay a bounty by card, invoice or wallet, or pledge to pay later.
-description: The ways sponsors can pay for bounties on Gitpay, card, invoice, wallet and pay later, and how to manage invoices, transfers and payment statuses.
+subtitle: Pay a bounty by card, invoice or wallet.
+description: The ways sponsors can pay for bounties on Gitpay, by card, invoice or wallet, and how to manage invoices, transfers and payment statuses.
 tags: sponsor, payments, invoice, wallet, card
 redirect_from:
   - /docs/en/usage/
@@ -14,7 +14,6 @@ redirect_from:
 | **Credit card** | Now | Funding an issue right away |
 | **Invoice** | When you pay the invoice, by bank transfer | Companies that pay against an invoice |
 | **Wallet** | Now, from funds you added earlier | Funding many issues from one balance |
-| **Pay later** | When a solution is accepted | Issues you're not sure will be solved |
 
 ## Credit card
 
@@ -37,12 +36,6 @@ Your invoices are in **Payments**, where you can **Download invoice** or **Pay i
 A wallet holds funds you add in advance, so you can fund several issues without paying each one separately. The drawer shows your wallet balance and the total to pay with the fee. See [Wallets](/docs/en/wallets/).
 
 {% include screenshot.html src="/assets/img/docs/add-bounty-wallet.webp" alt="The Add a bounty drawer with Wallet selected, showing the wallet balance and a button to pay from it." caption="Paying from a wallet." narrow="true" %}
-
-## Pay later
-
-A pledge: nothing is charged now. It shows on the issue as **To pay later**. When a solution is accepted, you're asked to pay, and you choose card, invoice or wallet then.
-
-Pledges are useful when you're not sure an issue will be solved. Contributors can see the difference between paid and pledged money, so a bounty paid in advance attracts contributors more reliably.
 
 ## Manage your payments
 

@@ -32,7 +32,7 @@ AI can make you faster. It doesn't replace knowing what you're submitting.
 
 <div class="callout warning" markdown="1">
 
-**One good pull request beats five fast ones.** Maintainers see every solution sent on an issue. Low-effort, unreviewed pull requests get closed, and they make maintainers less likely to merge your next one.
+**One good pull request beats five fast ones.** Maintainers see every pull request opened on an issue. Low-effort, unreviewed pull requests get closed, and they make maintainers less likely to merge your next one.
 
 </div>
 

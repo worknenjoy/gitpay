@@ -25,7 +25,7 @@ Se tudo passar, o Gitpay atribui a issue a ele, se ainda não estava, e transfer
 
 ## O que o contribuidor recebe
 
-92% da recompensa que foi paga. Só o dinheiro efetivamente pago é transferido. Para compromissos marcados como **A pagar mais tarde**, o patrocinador recebe o pedido de pagamento quando a solução é aceita.
+92% da recompensa que foi paga. Só o dinheiro efetivamente pago é transferido.
 
 Se a conta de saque do contribuidor ainda não estiver ativa, a transferência espera. Ele é avisado para terminar a configuração e enviar a solução de novo.
 

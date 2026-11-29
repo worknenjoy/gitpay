@@ -21,7 +21,7 @@ This works for any merged pull request you authored on GitHub, whether or not th
 ## Import a pull request
 
 1. Select **Import → Import pull request** in the top bar.
-2. Paste the pull request URL, or pick it from your pull requests.
+2. Paste the URL of the merged pull request.
 3. Choose the amount:
    - **Fixed amount:** you set the price, and the payer pays that amount.
    - **Custom amount:** the payer chooses how much to pay.

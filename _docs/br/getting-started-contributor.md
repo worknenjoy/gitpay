@@ -41,7 +41,7 @@ Abra um pull request no repositório da issue e cite a issue, por exemplo `Fixes
 
 <div class="callout tip" markdown="1">
 
-**A issue que você quer não tem recompensa?** Você ainda pode resolver e pedir pagamento ao mantenedor, ou [importar seu pull request mesclado](/docs/br/delivering-work/) como solicitação de pagamento.
+**A issue que você quer não tem recompensa?** Você ainda pode resolver e depois [importar seu pull request mesclado](/docs/br/delivering-work/) como solicitação de pagamento.
 
 </div>
 

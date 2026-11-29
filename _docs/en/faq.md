@@ -70,7 +70,7 @@ Your payout account isn't active yet. Finish verification and add a payout metho
 
 ### Do I pay if nobody solves the issue?
 
-No. A bounty paid in advance can be refunded or moved to another issue, and a pledge to pay later is never charged.
+No. The bounty can be refunded or moved to another issue.
 
 ### Who decides that the work is done?
 

@@ -3,7 +3,7 @@ layout: doc
 lang: en
 title: Glossary
 subtitle: The words Gitpay uses, in one place.
-description: Definitions of the terms used across Gitpay and its documentation, from bounty and claim to payout, pledge and wallet.
+description: Definitions of the terms used across Gitpay and its documentation, from bounty and claim to payout and wallet.
 tags: glossary, reference, terms
 ---
 
@@ -34,9 +34,6 @@ tags: glossary, reference, terms
 
 **Paid in advance**
 : Bounty money that was already charged and is held by Gitpay until a solution is merged.
-
-**Pledge** (pay later)
-: A promise to pay a bounty when a solution is accepted. Nothing is charged until then. Shown as **To pay later**.
 
 **Invoice pending**
 : A bounty paid by invoice that hasn't been paid yet.

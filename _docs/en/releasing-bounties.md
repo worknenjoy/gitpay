@@ -25,7 +25,7 @@ If every check passes, Gitpay assigns the issue to them, if it wasn't already, a
 
 ## What the contributor receives
 
-92% of the bounty that was paid. Only money that was actually paid is transferred. For pledges marked **To pay later**, the sponsor is asked to pay when the solution is accepted.
+92% of the bounty that was paid. Only money that was actually paid is transferred.
 
 If the contributor's payout account isn't active yet, the transfer waits. They're asked to finish setting it up, then send the solution again.
 

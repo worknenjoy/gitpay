@@ -32,7 +32,7 @@ A IA pode deixar você mais rápido. Ela não substitui saber o que você está 
 
 <div class="callout warning" markdown="1">
 
-**Um bom pull request vale mais que cinco rápidos.** Os mantenedores veem todas as soluções enviadas para uma issue. Pull requests fracos e sem revisão são fechados, e deixam o mantenedor menos disposto a mesclar o seu próximo.
+**Um bom pull request vale mais que cinco rápidos.** Os mantenedores veem todos os pull requests abertos para uma issue. Pull requests fracos e sem revisão são fechados, e deixam o mantenedor menos disposto a mesclar o seu próximo.
 
 </div>
 

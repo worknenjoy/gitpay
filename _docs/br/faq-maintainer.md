@@ -29,7 +29,7 @@ Sim. Aí você é mantenedor e patrocinador ao mesmo tempo. Veja [Financie uma i
 
 ### E se ninguém resolver a issue?
 
-Escreva para [contact@gitpay.me](mailto:contact@gitpay.me) para pedir o reembolso, ou transfira a recompensa para outra issue em **Pagamentos**. Compromissos de pagar depois nunca são cobrados se não houver solução.
+Escreva para [contact@gitpay.me](mailto:contact@gitpay.me) para pedir o reembolso, ou transfira a recompensa para outra issue em **Pagamentos**.
 
 ### Posso pagar um contribuidor que trabalhou sem recompensa?
 
@@ -45,4 +45,4 @@ Não. A IA deixa o primeiro rascunho barato, mas alguém ainda precisa escolher 
 
 ### Como atraio contribuidores?
 
-Escreva uma issue clara, financie com antecedência em vez de só prometer, defina um prazo e use **Postar no GitHub** para quem navega pelo repositório ver a recompensa.
+Escreva uma issue clara, financie, defina um prazo e convide contribuidores pela página da issue. O Gitpay também comenta na issue do GitHub com um link para a recompensa.

@@ -29,11 +29,11 @@ Every bounty has two sides:
 | | Sponsors | Contributors |
 |---|---|---|
 | **Who** | Companies, maintainers, anyone who wants an issue solved | Developers who solve issues |
-| **What they do** | Import an issue and fund it, now or as a pledge to pay later | Find a funded issue, open a pull request, send it as a solution |
+| **What they do** | Import an issue and fund it | Find a funded issue, open a pull request, send it as a solution |
 | **Money** | Pay the bounty plus the plan's fee | Receive 92% of the bounty when the pull request is merged |
 | **Start here** | [Get started as a sponsor](/docs/en/getting-started-sponsor/) | [Get started as a contributor](/docs/en/getting-started-contributor/) |
 
-Sponsors can pay now, so Gitpay holds the money until a solution is merged, or pledge to pay later, so nothing is charged until a solution is accepted.
+Sponsors pay when they add the bounty, and Gitpay holds the money until a solution is merged.
 
 ## Payment requests
 

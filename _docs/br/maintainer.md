@@ -13,8 +13,8 @@ Você não instala nada no repositório. Você importa as issues em que quer aju
 
 1. **Importe** as issues em que quer ajuda. → [Importe issues e projetos](/docs/br/getting-started-maintainer/)
 2. **Financie** as issues, ou convide patrocinadores. → [Financie uma issue](/docs/br/sponsor/)
-3. **Divulgue.** **Postar no GitHub** adiciona um comentário na issue do GitHub com o link para a página do Gitpay, para quem navega pelo repositório ver a recompensa.
-4. **Coordene** com os contribuidores por mensagens, e acompanhe as soluções enviadas. → [Revise e mescle o trabalho](/docs/br/validating-work/)
+3. **Divulgue.** O Gitpay comenta na issue do GitHub com o link para a página do Gitpay quando você importa a issue e quando uma recompensa é adicionada, e você pode convidar contribuidores e patrocinadores pela página da issue.
+4. **Coordene** com os contribuidores por mensagens. → [Revise e mescle o trabalho](/docs/br/validating-work/)
 5. **Revise e mescle** o pull request no GitHub.
 6. O contribuidor **envia a solução** e recebe automaticamente. → [Como as recompensas são pagas](/docs/br/releasing-bounties/)
 
@@ -45,7 +45,7 @@ Os contribuidores decidem só pela issue se vão encará-la. Antes de financiar 
 - aponte o guia de contribuição e o estilo de código;
 - defina um prazo, se o tempo importa.
 
-Uma definição clara de pronto significa menos pull requests recusados, e uma recompensa paga com antecedência atrai mais contribuidores do que um compromisso.
+Uma definição clara de pronto significa menos pull requests recusados, e uma issue financiada atrai mais contribuidores.
 
 ## Defina um prazo
 

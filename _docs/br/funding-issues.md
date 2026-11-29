@@ -2,8 +2,8 @@
 layout: doc
 lang: br
 title: Formas de pagamento
-subtitle: Pague uma recompensa com cartão, fatura ou carteira, ou se comprometa a pagar depois.
-description: As formas de os patrocinadores pagarem recompensas no Gitpay, cartão, fatura, carteira e pagar depois, e como gerenciar faturas, transferências e status de pagamento.
+subtitle: Pague uma recompensa com cartão, fatura ou carteira.
+description: As formas de os patrocinadores pagarem recompensas no Gitpay, com cartão, fatura ou carteira, e como gerenciar faturas, transferências e status de pagamento.
 tags: sponsor, payments, invoice, wallet, card
 redirect_from:
   - /docs/br/usage/
@@ -14,7 +14,6 @@ redirect_from:
 | **Cartão de crédito** | Agora | Financiar uma issue na hora |
 | **Fatura** | Quando você paga a fatura, por transferência bancária | Empresas que pagam contra fatura |
 | **Carteira** | Agora, com fundos adicionados antes | Financiar várias issues com um só saldo |
-| **Pagar mais tarde** | Quando uma solução é aceita | Issues que você não tem certeza se serão resolvidas |
 
 ## Cartão de crédito
 
@@ -37,12 +36,6 @@ Suas faturas ficam em **Pagamentos**, onde você pode **Baixar fatura** ou **Pag
 Uma carteira guarda fundos que você adiciona antes, para financiar várias issues sem pagar cada uma separadamente. A gaveta mostra o saldo da carteira e o total a pagar com a taxa. Veja [Carteiras](/docs/br/wallets/).
 
 {% include screenshot.html src="/assets/img/docs/add-bounty-wallet.webp" alt="A gaveta Adicionar recompensa com Carteira selecionada, mostrando o saldo e um botão para pagar com ela." caption="Pagando com a carteira." narrow="true" %}
-
-## Pagar mais tarde
-
-Um compromisso: nada é cobrado agora. Na issue, aparece como **A pagar mais tarde**. Quando uma solução é aceita, você recebe o pedido de pagamento e escolhe cartão, fatura ou carteira nesse momento.
-
-Compromissos são úteis quando você não tem certeza se a issue será resolvida. Os contribuidores veem a diferença entre dinheiro pago e prometido, então uma recompensa paga com antecedência atrai contribuidores com mais confiança.
 
 ## Gerencie seus pagamentos
 

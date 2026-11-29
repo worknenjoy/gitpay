@@ -21,7 +21,7 @@ Funciona para qualquer pull request mesclado de sua autoria no GitHub, com ou se
 ## Importe um pull request
 
 1. Selecione **Importar → Importar solicitação pull** na barra superior.
-2. Cole a URL do pull request, ou escolha entre os seus pull requests.
+2. Cole a URL do pull request mesclado.
 3. Escolha o valor:
    - **Quantia fixa:** você define o preço, e quem paga paga esse valor.
    - **Montante personalizado:** quem paga escolhe quanto pagar.

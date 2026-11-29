@@ -13,8 +13,8 @@ You don't install anything on your repository. You import the issues you want he
 
 1. **Import** the issues you want help with. → [Import issues and projects](/docs/en/getting-started-maintainer/)
 2. **Fund** them, or invite sponsors to. → [Fund an issue](/docs/en/sponsor/)
-3. **Share** them. **Post on GitHub** adds a comment to the GitHub issue that links to the Gitpay page, so people browsing your repository see the bounty.
-4. **Coordinate** with contributors through messages, and follow the solutions sent. → [Review and merge work](/docs/en/validating-work/)
+3. **Share** them. Gitpay comments on the GitHub issue with a link to the Gitpay page when you import it and when a bounty is added, and you can invite contributors and sponsors from the issue page.
+4. **Coordinate** with contributors through messages. → [Review and merge work](/docs/en/validating-work/)
 5. **Review and merge** the pull request on GitHub.
 6. The contributor **sends the solution** and is paid automatically. → [How bounties are paid out](/docs/en/releasing-bounties/)
 
@@ -45,7 +45,7 @@ Contributors decide from the issue alone whether to take it on. Before funding o
 - point to your contribution guide and code style;
 - set a deadline if timing matters.
 
-A clear definition of done means fewer pull requests you have to turn down, and a bounty that's paid in advance attracts more contributors than a pledge.
+A clear definition of done means fewer pull requests you have to turn down, and a funded issue attracts more contributors.
 
 ## Set a deadline
 

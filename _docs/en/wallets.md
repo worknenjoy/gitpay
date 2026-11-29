@@ -21,7 +21,7 @@ When the invoice is paid, the amount is added to your wallet balance. Adding fun
 ## Fund an issue from your wallet
 
 1. On the issue, select **Add bounty**.
-2. Choose **Paid in advance** and **Wallet**.
+2. Choose **Wallet**.
 3. Check the total, which includes the plan's fee, and select **Pay with your wallet**.
 
 The bounty is funded immediately. If your balance doesn't cover the total, Gitpay tells you, and you can add funds or choose another method.
