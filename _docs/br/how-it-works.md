@@ -13,11 +13,11 @@ O Gitpay tem duas formas de movimentar dinheiro. As duas terminam do mesmo jeito
 
 {% include diagram.html name="bounty-flow" caption="Oito passos, de uma issue financiada ao dinheiro no banco do contribuidor." %}
 
-1. **Um patrocinador financia uma issue.** Qualquer pessoa pode importar uma issue pública do GitHub para o Gitpay e adicionar uma recompensa. O patrocinador paga com cartão, fatura ou carteira pré-paga, ou se compromete a pagar depois.
-2. **O Gitpay guarda a recompensa.** O dinheiro pago antecipadamente fica com o Gitpay. A issue aparece como **Financiada**, então os contribuidores sabem que o dinheiro está lá.
+1. **Um patrocinador financia uma issue.** Qualquer pessoa pode importar uma issue pública do GitHub para o Gitpay e adicionar uma recompensa. O patrocinador paga com cartão, fatura ou carteira pré-paga.
+2. **O Gitpay guarda a recompensa.** O dinheiro fica com o Gitpay até uma solução ser mesclada. A issue aparece como **Financiada**, então os contribuidores sabem que o dinheiro está lá.
 3. **Um contribuidor abre um pull request.** Ele trabalha no GitHub como sempre e cita a issue na descrição, por exemplo `Fixes #123`.
 4. **O mantenedor faz o merge.** A revisão de código acontece no GitHub, não no Gitpay. Quando o pull request é mesclado, o GitHub fecha a issue.
-5. **O contribuidor envia a solução.** Na página da issue, ele seleciona **Enviar solução** e cola a URL do pull request, ou escolhe entre os seus pull requests.
+5. **O contribuidor envia a solução.** Na página da issue, ele seleciona **Enviar solução** e cola a URL do pull request.
 6. **O Gitpay confere no GitHub.** Ele confirma que o contribuidor está conectado com a conta do GitHub que é autora do pull request, que ele foi mesclado no repositório da issue, que cita a issue e que a issue está fechada.
 7. **A recompensa é transferida.** Se tudo estiver certo, 92% da recompensa paga vai automaticamente para o saldo de saque do contribuidor, e a issue fica **Reivindicada**, depois **Concluída**.
 8. **O contribuidor saca.** Ele solicita um saque para o banco, cartão de débito ou carteira USDC.
@@ -32,7 +32,7 @@ Saiba mais em [Como as recompensas são pagas](/docs/br/releasing-bounties/).
 
 ### E se ninguém resolver a issue?
 
-Uma recompensa paga antecipadamente pode ser reembolsada ou transferida para outra issue. Um compromisso de pagar depois nunca é cobrado. Se um pull request for mesclado mas o autor nunca enviar a solução, o Gitpay manda um lembrete todo dia 26. Depois de dois lembretes, a recompensa é reembolsada aos patrocinadores. Veja [Reembolsos e disputas](/docs/br/disputes-and-refunds/).
+A recompensa pode ser reembolsada ou transferida para outra issue. Se um pull request for mesclado mas o autor nunca enviar a solução, o Gitpay manda um lembrete todo dia 26. Depois de dois lembretes, a recompensa é reembolsada aos patrocinadores. Veja [Reembolsos e disputas](/docs/br/disputes-and-refunds/).
 
 ## Uma solicitação de pagamento, passo a passo
 

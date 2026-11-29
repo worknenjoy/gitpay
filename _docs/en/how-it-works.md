@@ -13,11 +13,11 @@ Gitpay has two ways to move money. Both end the same way: the money lands in the
 
 {% include diagram.html name="bounty-flow" caption="Eight steps from a funded issue to money in the contributor's bank." %}
 
-1. **A sponsor funds an issue.** Anyone can import a public GitHub issue into Gitpay and add a bounty to it. The sponsor pays by card, by invoice or from a prepaid wallet, or pledges to pay later.
-2. **Gitpay holds the bounty.** Money paid in advance stays with Gitpay. The issue shows as **Funded**, so contributors know the money is there.
+1. **A sponsor funds an issue.** Anyone can import a public GitHub issue into Gitpay and add a bounty to it. The sponsor pays by card, by invoice or from a prepaid wallet.
+2. **Gitpay holds the bounty.** The money stays with Gitpay until a solution is merged. The issue shows as **Funded**, so contributors know the money is there.
 3. **A contributor opens a pull request.** They work on GitHub as usual and reference the issue in the description, for example `Fixes #123`.
 4. **The maintainer merges it.** Code review happens on GitHub, not on Gitpay. When the pull request is merged, GitHub closes the issue.
-5. **The contributor sends the solution.** On the issue page they select **Send solution** and paste the pull request URL, or pick it from their pull requests.
+5. **The contributor sends the solution.** On the issue page they select **Send solution** and paste the pull request URL.
 6. **Gitpay checks GitHub.** It confirms the contributor is signed in with the GitHub account that authored the pull request, that it was merged into the issue's repository, that it references the issue, and that the issue is closed.
 7. **The bounty is transferred.** If every check passes, 92% of the paid bounty goes to the contributor's payout balance automatically, and the issue becomes **Claimed**, then **Completed**.
 8. **The contributor withdraws.** They request a payout to their bank, debit card or USDC wallet.
@@ -32,7 +32,7 @@ Read more in [How bounties are paid out](/docs/en/releasing-bounties/).
 
 ### What if nobody solves the issue?
 
-A bounty paid in advance can be refunded, or moved to another issue. A pledge to pay later is never charged. If a pull request is merged but its author never sends the solution, Gitpay reminds them on the 26th of each month. After two reminders, the bounty is refunded to the sponsors. See [Refunds and disputes](/docs/en/disputes-and-refunds/).
+The bounty can be refunded, or moved to another issue. If a pull request is merged but its author never sends the solution, Gitpay reminds them on the 26th of each month. After two reminders, the bounty is refunded to the sponsors. See [Refunds and disputes](/docs/en/disputes-and-refunds/).
 
 ## A payment request, step by step
 

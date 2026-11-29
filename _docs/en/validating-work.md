@@ -11,15 +11,13 @@ A bounty is paid to the author of the merged pull request that solves the issue,
 
 ## See who's working on it
 
-The issue page shows every solution sent for the issue, with each pull request's state and payout status. Contributors who want to coordinate first can message you from the issue page.
-
-{% include screenshot.html src="/assets/img/docs/solutions-sent.webp" alt="The solutions sent drawer with two pull requests: one merged and ready to pay, one open and waiting for merge." caption="Solutions sent for an issue, with their status." narrow="true" %}
+Contributors work on GitHub, so their pull requests show up on the GitHub issue as usual. Contributors who want to coordinate first can message you from the issue page.
 
 ## Messages
 
 Contributors can message the person who imported the issue. Messages arrive by email, and the sender's address stays hidden until you reply.
 
-{% include screenshot.html src="/assets/img/docs/message-importer.webp" alt="The message dialog with topics: question about the issue, ask to add a bounty, working on it, payment or payout, other." caption="Contributors can reach the importer without seeing their email." narrow="true" %}
+{% include screenshot.html src="/assets/img/docs/message-importer.webp" alt="The message dialog with the importer's name, a message box, and a note that it's sent by email and the sender's address stays hidden." caption="Contributors can reach the importer without seeing their email." narrow="true" %}
 
 Keep technical discussion on the GitHub issue, where other maintainers can see it.
 

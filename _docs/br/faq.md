@@ -70,7 +70,7 @@ Sua conta de saque ainda não está ativa. Termine a verificação e adicione um
 
 ### Eu pago se ninguém resolver a issue?
 
-Não. Uma recompensa paga com antecedência pode ser reembolsada ou transferida para outra issue, e um compromisso de pagar depois nunca é cobrado.
+Não. A recompensa pode ser reembolsada ou transferida para outra issue.
 
 ### Quem decide que o trabalho está pronto?
 

@@ -21,7 +21,7 @@ Quando a fatura é paga, o valor entra no saldo da carteira. Adicionar fundos n�
 ## Financie uma issue com a carteira
 
 1. Na issue, selecione **Adicionar recompensa**.
-2. Escolha **Pago com antecedência** e **Carteira**.
+2. Escolha **Carteira**.
 3. Confira o total, que inclui a taxa do plano, e pague com a carteira.
 
 A recompensa é financiada na hora. Se o saldo não cobrir o total, o Gitpay avisa, e você pode adicionar fundos ou escolher outra forma.

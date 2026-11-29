@@ -26,14 +26,14 @@ Antes de começar, a página da issue diz o que você precisa saber.
 {% include screenshot.html src="/assets/img/docs/issue-funded.webp" alt="A página de uma issue com estado Financiado, visibilidade Pública, prazo em 22 dias, recompensa de US$ 350 paga com antecedência, 3 patrocinadores e os passos para resolver a issue." caption="Uma issue financiada. O dinheiro está guardado pelo Gitpay, então vai ser pago." url="gitpay.me/#/task/1234" %}
 
 - **Estado:** procure **Financiado**. **Criado** significa que ainda não há recompensa.
-- **Recompensa:** o total e o detalhe por patrocinador. **Pago com antecedência** está guardado pelo Gitpay; **A pagar mais tarde** é um compromisso, pago quando uma solução é aceita.
+- **Recompensa:** o total e o detalhe por patrocinador. O dinheiro fica guardado pelo Gitpay até uma solução ser mesclada.
 - **Prazo:** até quando o dono precisa de uma solução, com os dias restantes.
-- **Soluções:** pull requests que outros contribuidores já enviaram. Confira antes de começar.
+- **Pull requests:** confira na issue do GitHub se já há pull requests abertos, para não duplicar o trabalho de alguém.
 - **Resolver este problema:** os três passos: abrir um pull request, enviar aqui, receber.
 
 | Estado | O que significa para você |
 |---|---|
-| **Criado** | Sem recompensa. Você ainda pode resolver e pedir pagamento ao mantenedor. |
+| **Criado** | Sem recompensa. Você ainda pode resolver e depois [importar seu pull request mesclado](/docs/br/delivering-work/) como solicitação de pagamento. |
 | **Financiado** | O dinheiro está guardado para quem resolver. |
 | **Reivindicado** | Uma solução foi aceita. |
 | **Concluído** | A recompensa foi paga. |

@@ -3,19 +3,15 @@ layout: doc
 lang: br
 title: Trabalhe em uma issue financiada
 subtitle: Você não precisa de permissão para resolver uma issue, mas avisar o dono evita trabalho perdido.
-description: Como trabalhar em uma issue financiada no Gitpay, seguir a issue, mandar mensagem para o dono e convidar outras pessoas antes de enviar o pull request.
+description: Como trabalhar em uma issue financiada no Gitpay, mandar mensagem para o dono e convidar outras pessoas antes de enviar o pull request.
 tags: contributor, bounties
 ---
 
 A recompensa vai para quem for o autor do pull request mesclado que resolve a issue. Mesmo assim, avisar o dono que você está trabalhando nela evita que duas pessoas resolvam a mesma issue, e deixa vocês combinarem uma data antes.
 
-## Siga uma issue
-
-Selecione **Seguir** no topo da issue para ser avisado quando uma recompensa for adicionada, uma solução for enviada ou a issue for paga.
-
 ## Mande mensagem para o dono
 
-Selecione **Mensagem** ao lado do nome de quem importou a issue. Escolha um assunto, como uma dúvida sobre a issue ou um pedido para adicionar recompensa, e escreva. A mensagem vai por e-mail, e o seu endereço fica oculto até a pessoa responder.
+Selecione **Mensagem** ao lado do nome de quem importou a issue. Escreva sua mensagem. A mensagem vai por e-mail, e o seu endereço fica oculto até a pessoa responder.
 
 Mantenha a discussão técnica na issue do GitHub, onde os mantenedores vão ver.
 
@@ -25,11 +21,10 @@ Use o compartilhamento da issue para:
 
 - **Convidar contribuidor:** chamar um desenvolvedor para trabalhar nela;
 - **Convidar patrocinador:** pedir que alguém some à recompensa;
-- **Postar no GitHub:** comentar na issue do GitHub com um link para a página do Gitpay.
 
 ## Antes de abrir o pull request
 
-- Confira as **Soluções**, para não duplicar o trabalho de outra pessoa.
+- Confira na issue do GitHub se já há pull requests abertos, para não duplicar o trabalho de outra pessoa.
 - Leia o guia de contribuição do projeto.
 - Confirme que você está conectado ao Gitpay com a conta do GitHub com que vai abrir o pull request.
 

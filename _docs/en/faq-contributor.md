@@ -36,14 +36,7 @@ Once the bounty is in your Whop balance and available. Then go to **My payouts â
 
 ### The issue has no bounty. Can I still get paid?
 
-Yes:
-
-- send your solution and **request payment from the maintainer**; or
-- [import your merged pull request](/docs/en/delivering-work/) as a payment request.
-
-### What does "To pay later" mean?
-
-The sponsor pledged that amount but hasn't paid it yet. They're asked to pay when a solution is accepted. **Paid in advance** money is already held by Gitpay.
+Yes. Once your pull request is merged, [import it](/docs/en/delivering-work/) as a payment request and share the payment link with the maintainer.
 
 ### I forgot to submit my solution.
 

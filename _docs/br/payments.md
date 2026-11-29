@@ -46,7 +46,7 @@ A taxa do plano é somada à recompensa e aparece antes do pagamento: 8% para op
 
 ### Onde o dinheiro fica
 
-Quando um patrocinador paga com antecedência, o Gitpay guarda o dinheiro até uma solução ser mesclada. A issue mostra **Financiado**, ou **Fatura pendente** até a fatura ser paga. Compromissos aparecem como **A pagar mais tarde** e não são cobrados até uma solução ser aceita.
+Quando um patrocinador paga com antecedência, o Gitpay guarda o dinheiro até uma solução ser mesclada. A issue mostra **Financiado**, ou **Fatura pendente** até a fatura ser paga.
 
 ### O que o contribuidor recebe
 

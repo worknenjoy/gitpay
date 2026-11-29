@@ -29,7 +29,7 @@ Yes. You're then both maintainer and sponsor. See [Fund an issue](/docs/en/spons
 
 ### What if nobody solves the issue?
 
-Email [contact@gitpay.me](mailto:contact@gitpay.me) for a refund, or move the bounty to another issue with **Transfer bounty** in **Payments**. Pledges to pay later are never charged if there's no solution.
+Email [contact@gitpay.me](mailto:contact@gitpay.me) for a refund, or move the bounty to another issue with **Transfer bounty** in **Payments**.
 
 ### Can I pay a contributor who worked without a bounty?
 
@@ -45,4 +45,4 @@ No. AI makes a first draft cheap, but someone still has to pick the right fix, t
 
 ### How do I attract contributors?
 
-Write a clear issue, fund it in advance rather than only pledging, set a deadline, and use **Post on GitHub** so people browsing your repository see the bounty.
+Write a clear issue, fund it, set a deadline, and invite contributors from the issue page. Gitpay also comments on the GitHub issue with a link to the bounty.

@@ -11,15 +11,13 @@ Uma recompensa é paga ao autor do pull request mesclado que resolve a issue, se
 
 ## Veja quem está trabalhando nela
 
-A página da issue mostra todas as soluções enviadas para ela, com o estado de cada pull request e o status de pagamento. Contribuidores que querem combinar antes podem mandar mensagem para você pela página da issue.
-
-{% include screenshot.html src="/assets/img/docs/solutions-sent.webp" alt="A gaveta de soluções enviadas com dois pull requests: um mesclado e pronto para pagar, outro aberto e aguardando merge." caption="Soluções enviadas para uma issue, com o status de cada uma." narrow="true" %}
+Os contribuidores trabalham no GitHub, então os pull requests deles aparecem na issue do GitHub como sempre. Contribuidores que querem combinar antes podem mandar mensagem para você pela página da issue.
 
 ## Mensagens
 
 Os contribuidores podem mandar mensagem para quem importou a issue. As mensagens chegam por e-mail, e o endereço de quem envia fica oculto até você responder.
 
-{% include screenshot.html src="/assets/img/docs/message-importer.webp" alt="A janela de mensagem com assuntos: dúvida sobre a issue, pedir para adicionar recompensa, estou trabalhando nela, pagamento ou saque, outro." caption="Os contribuidores falam com o importador sem ver o e-mail dele." narrow="true" %}
+{% include screenshot.html src="/assets/img/docs/message-importer.webp" alt="A janela de mensagem com o nome de quem importou a issue, uma caixa de texto e um aviso de que vai por e-mail e o endereço de quem envia fica oculto." caption="Os contribuidores falam com o importador sem ver o e-mail dele." narrow="true" %}
 
 Mantenha a discussão técnica na issue do GitHub, onde os outros mantenedores podem ver.
 

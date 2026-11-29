@@ -27,7 +27,7 @@ Models live in `src/models/`, one file per model. Migrations are in `src/db/migr
 | Model | What it is |
 |---|---|
 | `Task` | An imported issue. In the app it's called an issue. Holds the URL, provider, state, value, deadline and visibility. |
-| `Order` | A payment toward a task's bounty: card, invoice, wallet or pay later. Linked to a `Plan`. |
+| `Order` | A payment toward a task's bounty: card, invoice or wallet. Linked to a `Plan`. |
 | `Plan`, `PlanSchema` | The fee plan applied to an order: open source (8%), open source from $5,000 (0%), private (18%), plus refund plans. |
 | `Assign` | A contributor assigned to a task. |
 | `Offer` | Legacy: bounty offers from contributors. Offers are no longer part of the app. |

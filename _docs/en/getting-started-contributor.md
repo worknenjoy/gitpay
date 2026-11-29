@@ -41,7 +41,7 @@ Open a pull request on the issue's repository and reference the issue, for examp
 
 <div class="callout tip" markdown="1">
 
-**No bounty on the issue you want?** You can still solve it and ask the maintainer for payment, or [import your merged pull request](/docs/en/delivering-work/) as a payment request.
+**No bounty on the issue you want?** You can still solve it, then [import your merged pull request](/docs/en/delivering-work/) as a payment request.
 
 </div>
 

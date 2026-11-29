@@ -36,14 +36,7 @@ Quando a recompensa estiver no seu saldo Whop e disponível. Aí é só ir em **
 
 ### A issue não tem recompensa. Ainda posso receber?
 
-Sim:
-
-- envie sua solução e **peça pagamento ao mantenedor**; ou
-- [importe seu pull request mesclado](/docs/br/delivering-work/) como solicitação de pagamento.
-
-### O que significa "A pagar mais tarde"?
-
-O patrocinador se comprometeu com esse valor mas ainda não pagou. Ele recebe o pedido de pagamento quando uma solução for aceita. O dinheiro **Pago com antecedência** já está guardado pelo Gitpay.
+Sim. Depois que o seu pull request for mesclado, [importe-o](/docs/br/delivering-work/) como solicitação de pagamento e compartilhe o link de pagamento com o mantenedor.
 
 ### Esqueci de enviar minha solução.
 

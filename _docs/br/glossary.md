@@ -3,7 +3,7 @@ layout: doc
 lang: br
 title: Glossário
 subtitle: As palavras que o Gitpay usa, em um só lugar.
-description: Definições dos termos usados no Gitpay e na documentação, de recompensa e reivindicação a saque, compromisso de pagamento e carteira.
+description: Definições dos termos usados no Gitpay e na documentação, de recompensa e reivindicação a saque e carteira.
 tags: glossary, reference, terms
 ---
 
@@ -34,9 +34,6 @@ tags: glossary, reference, terms
 
 **Pago com antecedência**
 : Dinheiro de recompensa que já foi cobrado e fica guardado pelo Gitpay até uma solução ser mesclada.
-
-**Compromisso** (pagar depois)
-: A promessa de pagar uma recompensa quando uma solução for aceita. Nada é cobrado até lá. Aparece como **A pagar mais tarde**.
 
 **Fatura pendente**
 : Uma recompensa paga por fatura que ainda não foi paga.

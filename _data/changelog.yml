@@ -114,9 +114,6 @@ releases:
       - type: new
         en: "A Provider role for people who sell services, with sign-up by account type."
         br: "Um papel de Prestador para quem vende serviços, com cadastro por tipo de conta."
-      - type: new
-        en: "Post on GitHub: share a Gitpay issue as a comment on the GitHub issue."
-        br: "Publicar no GitHub: compartilhe uma issue do Gitpay como comentário na issue do GitHub."
       - type: improved
         en: "Redesigned project and organization lists."
         br: "Listas de projetos e organizações redesenhadas."

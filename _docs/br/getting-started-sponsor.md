@@ -17,7 +17,7 @@ Um patrocinador financia issues: no seu próprio projeto, em um projeto do qual 
 
 ## 1. Crie uma conta
 
-Cadastre-se em [gitpay.me](https://gitpay.me) com e-mail, GitHub ou Bitbucket, e selecione o papel **Financiamento**. Você não precisa de conta de saque para financiar issues; ela só é necessária para receber dinheiro.
+Cadastre-se em [gitpay.me](https://gitpay.me) com e-mail, GitHub ou Bitbucket, e selecione o papel **Financiamento**.
 
 ## 2. Encontre ou importe a issue
 
@@ -26,17 +26,13 @@ Cadastre-se em [gitpay.me](https://gitpay.me) com e-mail, GitHub ou Bitbucket, e
 
 ## 3. Adicione uma recompensa
 
-Na página da issue, selecione **Adicionar recompensa**. Escolha um valor, decida entre pagar agora ou depois e escolha como pagar: cartão, fatura ou carteira. A taxa é somada ao valor, e você vê o total antes de confirmar.
+Na página da issue, selecione **Adicionar recompensa**. Escolha um valor e como pagar: cartão, fatura ou carteira. A taxa é somada ao valor, e você vê o total antes de confirmar.
 
 {% include screenshot.html src="/assets/img/docs/add-bounty-card.webp" alt="A gaveta Adicionar recompensa com valores sugeridos, a taxa open source de 8%, o aviso Pago com antecedência e as opções Cartão de crédito, Fatura e Carteira." caption="Adicionando uma recompensa. Pagar com antecedência mostra aos contribuidores que o dinheiro já está lá." url="gitpay.me/#/task/1234" narrow="true" %}
 
 Todas as opções estão em [Financie uma issue](/docs/br/sponsor/) e [Formas de pagamento](/docs/br/funding-issues/).
 
-## 4. Divulgue
-
-Uma recompensa funciona melhor quando as pessoas certas a veem. Na issue, use **Postar no GitHub** para comentar na issue do GitHub com um link para a página do Gitpay, ou convide contribuidores e outros patrocinadores diretamente.
-
-## 5. Acompanhe o trabalho
+## 4. Acompanhe o trabalho
 
 - As issues que você financia ficam em **Minhas tarefas → Patrocínio**.
 - Pagamentos, faturas e status ficam em **Pagamentos**.
@@ -48,7 +44,7 @@ Quando o pull request de um contribuidor é mesclado e a issue é fechada, ele e
 
 <div class="callout note" markdown="1">
 
-**Se ninguém resolver a issue,** uma recompensa paga com antecedência pode ser reembolsada ou transferida para outra issue, e um compromisso de pagar depois nunca é cobrado. Veja [Reembolsos e disputas](/docs/br/disputes-and-refunds/).
+**Se ninguém resolver a issue,** a recompensa pode ser reembolsada ou transferida para outra issue. Veja [Reembolsos e disputas](/docs/br/disputes-and-refunds/).
 
 </div>
 

@@ -46,7 +46,7 @@ The plan's fee is added on top of the bounty and shown before paying: 8% for ope
 
 ### Where the money is held
 
-When a sponsor pays in advance, Gitpay holds the money until a solution is merged. The issue shows **Funded**, or **Invoice pending** until an invoice is paid. Pledges show as **To pay later** and aren't charged until a solution is accepted.
+When a sponsor pays in advance, Gitpay holds the money until a solution is merged. The issue shows **Funded**, or **Invoice pending** until an invoice is paid.
 
 ### What the contributor receives
 
