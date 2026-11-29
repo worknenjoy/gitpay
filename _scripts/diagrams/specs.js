@@ -258,29 +258,31 @@ module.exports = [
   },
   {
     name: 'hero',
-    width: 520, height: 400,
+    width: 520, height: 470,
     title: { en: 'Two ways money moves on Gitpay', br: 'Duas formas de o dinheiro circular no Gitpay' },
     desc: {
-      en: 'Bounties: an issue is funded, a pull request is merged, and the contributor is paid. Payment requests: you send a link, your customer pays, and you are paid.',
-      br: 'Recompensas: uma issue é financiada, um pull request é mesclado e o contribuidor recebe. Solicitações de pagamento: você envia um link, seu cliente paga e você recebe.'
+      en: 'Bounties: an issue is funded, a pull request is merged, the contributor claims the bounty, and the contributor gets paid. Payment requests: you send a link, your customer pays, the money is transferred, and you get paid.',
+      br: 'Recompensas: uma issue é financiada, um pull request é mesclado, o contribuidor reivindica a recompensa e o contribuidor recebe. Solicitações de pagamento: você envia um link, seu cliente paga, o dinheiro é transferido e você recebe.'
     },
     nodes: [
       { id: 'a', x: 16, y: 44, w: 230, h: 64, kind: 'dark', icon: 'issue', title: { en: 'Issue funded', br: 'Issue financiada' }, sub: { en: '$350 held by Gitpay', br: 'US$ 350 guardados' } },
       { id: 'b', x: 16, y: 134, w: 230, h: 64, kind: 'dark', icon: 'merge', title: { en: 'Pull request merged', br: 'Pull request mesclado' }, sub: 'Fixes #3102' },
-      { id: 'c', x: 16, y: 224, w: 230, h: 64, kind: 'dark', icon: 'coins', title: { en: 'Contributor paid', br: 'Contribuidor pago' }, sub: { en: 'Automatically', br: 'Automaticamente' } },
+      { id: 'c', x: 16, y: 224, w: 230, h: 64, kind: 'dark', icon: 'check', title: { en: 'Contributor claims bounty', br: 'Contribuidor reivindica' }, sub: { en: 'Sends the merged PR', br: 'Envia o PR mesclado' } },
+      { id: 'g', x: 16, y: 314, w: 230, h: 64, kind: 'dark', icon: 'coins', title: { en: 'Contributor gets paid', br: 'Contribuidor recebe' }, sub: { en: '92% to their balance', br: '92% no saldo dele' } },
       { id: 'd', x: 274, y: 44, w: 230, h: 64, kind: 'dark', icon: 'link', title: { en: 'Payment link sent', br: 'Link de pagamento enviado' }, sub: { en: 'Logo design, $180', br: 'Design de logo, US$ 180' } },
       { id: 'e', x: 274, y: 134, w: 230, h: 64, kind: 'dark', icon: 'card', title: { en: 'Customer pays', br: 'O cliente paga' }, sub: { en: 'Card, no account', br: 'Cartão, sem conta' } },
-      { id: 'f', x: 274, y: 224, w: 230, h: 64, kind: 'dark', icon: 'wallet', title: { en: 'You get paid', br: 'Você recebe' }, sub: { en: 'Payout to 100+ countries', br: 'Saques para 100+ países' } }
+      { id: 'f', x: 274, y: 224, w: 230, h: 64, kind: 'dark', icon: 'wallet', title: { en: 'Transfer', br: 'Transferência' }, sub: { en: 'To your Whop balance', br: 'Para o seu saldo Whop' } },
+      { id: 'h', x: 274, y: 314, w: 230, h: 64, kind: 'dark', icon: 'bank', title: { en: 'You get paid', br: 'Você recebe' }, sub: { en: 'Payout to 100+ countries', br: 'Saques para 100+ países' } }
     ],
     edges: [
-      { from: 'a', to: 'b', fromSide: 'b', toSide: 't', color: 'green' }, { from: 'b', to: 'c', fromSide: 'b', toSide: 't', color: 'green' },
-      { from: 'd', to: 'e', fromSide: 'b', toSide: 't', color: 'money' }, { from: 'e', to: 'f', fromSide: 'b', toSide: 't', color: 'money' }
+      { from: 'a', to: 'b', fromSide: 'b', toSide: 't', color: 'green' }, { from: 'b', to: 'c', fromSide: 'b', toSide: 't', color: 'green' }, { from: 'c', to: 'g', fromSide: 'b', toSide: 't', color: 'green' },
+      { from: 'd', to: 'e', fromSide: 'b', toSide: 't', color: 'money' }, { from: 'e', to: 'f', fromSide: 'b', toSide: 't', color: 'money' }, { from: 'f', to: 'h', fromSide: 'b', toSide: 't', color: 'money' }
     ],
     texts: [
       { x: 18, y: 26, size: 11.5, weight: 700, color: '#16bfb4', text: { en: 'BOUNTIES', br: 'RECOMPENSAS' } },
       { x: 276, y: 26, size: 11.5, weight: 700, color: '#e39457', text: { en: 'PAYMENT REQUESTS', br: 'SOLICITAÇÕES DE PAGAMENTO' } },
-      { x: 18, y: 330, size: 12.5, color: '#8d9993', text: { en: 'Fund an issue, merge the fix, pay the contributor.', br: 'Financie a issue, mescle a correção, pague o contribuidor.' } },
-      { x: 18, y: 352, size: 12.5, color: '#8d9993', text: { en: 'Or send a link for work you delivered.', br: 'Ou envie um link pelo trabalho que você entregou.' } }
+      { x: 18, y: 420, size: 12.5, color: '#8d9993', text: { en: 'Fund an issue, merge the fix, the contributor claims and gets paid.', br: 'Financie a issue, mescle a correção, o contribuidor reivindica e recebe.' } },
+      { x: 18, y: 442, size: 12.5, color: '#8d9993', text: { en: 'Or send a link for work you delivered.', br: 'Ou envie um link pelo trabalho que você entregou.' } }
     ]
   }
 ];
