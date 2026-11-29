@@ -10,6 +10,8 @@ export type PaypalReturnMethod = 'refund' | 'payout'
 
 type RefundPaypalPaymentParams = {
   orderId: number
+  /** Skip the refund emails; the caller sends its own notification */
+  skipMail?: boolean
   reason?: RefundPaypalPaymentReason
   ageDays?: number | null
   olderThanDays?: number
@@ -134,7 +136,8 @@ export async function refundPaypalPayment({
   reason,
   ageDays,
   olderThanDays,
-  fallbackToPayoutOnTimeLimit
+  fallbackToPayoutOnTimeLimit,
+  skipMail
 }: RefundPaypalPaymentParams) {
   const order = await models.Order.findByPk(orderId, {
     include: [models.User, models.Task]
@@ -303,7 +306,9 @@ export async function refundPaypalPayment({
     const user = order.User || (userId != null ? await models.User.findByPk(userId) : null)
     const task = order.Task || (taskId != null ? await models.Task.findByPk(taskId) : null)
 
-    if (!user) {
+    if (skipMail) {
+      // caller notifies the sponsor itself
+    } else if (!user) {
       console.warn(
         `refundPaypalPayment: no user for order ${order.id} (userId=${userId}); skipping refund emails`
       )

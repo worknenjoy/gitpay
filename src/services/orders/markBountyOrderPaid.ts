@@ -37,6 +37,13 @@ export async function markBountyOrderPaid(
   }
 
   if (order.paid && order.status === 'succeeded') {
+    // A membership webhook may have marked it paid with the membership id (mem_…) as source;
+    // when the payment event arrives later, store the real payment id (pay_…) so refunds and
+    // refund webhooks can find the payment.
+    const currentSource = String(order.source || '')
+    if (params.paymentSourceId?.startsWith('pay_') && !currentSource.startsWith('pay_')) {
+      await order.update({ source: params.paymentSourceId })
+    }
     return { updated: false, skipped: true, reason: 'already_paid', order }
   }
 

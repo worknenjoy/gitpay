@@ -16,6 +16,15 @@ describe('Queries - Issue - Bounty - findUnclaimedBounties', () => {
     const user = await UserFactory()
     const taskWithBountyUnclaimed = await IssueFactory({
       status: 'closed',
+      state: 'funded',
+      value: 100,
+      paid: false,
+      userId: user.id
+    })
+    // No succeeded order behind it (state created): nothing to claim or refund
+    await IssueFactory({
+      status: 'closed',
+      state: 'created',
       value: 100,
       paid: false,
       userId: user.id
@@ -36,6 +45,7 @@ describe('Queries - Issue - Bounty - findUnclaimedBounties', () => {
 
     const taskNoPaidButWithTransfer = await IssueFactory({
       status: 'closed',
+      state: 'funded',
       value: 150,
       paid: false,
       userId: user.id
@@ -49,5 +59,6 @@ describe('Queries - Issue - Bounty - findUnclaimedBounties', () => {
     const unclaimedBounties = await findUnclaimedBounties()
     expect(unclaimedBounties).to.have.lengthOf(1)
     expect(unclaimedBounties[0].id).to.equal(taskWithBountyUnclaimed.id)
+    expect(unclaimedBounties[0].User.id).to.equal(user.id)
   })
 })

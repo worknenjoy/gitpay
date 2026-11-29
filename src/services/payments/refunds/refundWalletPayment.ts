@@ -8,6 +8,8 @@ export type RefundWalletPaymentReason = 'old_open_bounty'
 
 type RefundWalletPaymentParams = {
   orderId: number
+  /** Skip the refund emails; the caller sends its own notification */
+  skipMail?: boolean
   reason?: RefundWalletPaymentReason
   ageDays?: number | null
   olderThanDays?: number
@@ -17,7 +19,8 @@ export async function refundWalletPayment({
   orderId,
   reason,
   ageDays,
-  olderThanDays
+  olderThanDays,
+  skipMail
 }: RefundWalletPaymentParams) {
   const order = await models.Order.findByPk(orderId, {
     include: [models.User, models.Task]
@@ -48,7 +51,9 @@ export async function refundWalletPayment({
     const user = order.User || (userId != null ? await models.User.findByPk(userId) : null)
     const task = order.Task || (taskId != null ? await models.Task.findByPk(taskId) : null)
 
-    if (!user) {
+    if (skipMail) {
+      // caller notifies the sponsor itself
+    } else if (!user) {
       console.warn(
         `refundWalletPayment: no user for order ${order.id} (userId=${userId}); skipping refund emails`
       )

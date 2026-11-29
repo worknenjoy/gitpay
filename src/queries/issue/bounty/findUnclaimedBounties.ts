@@ -15,10 +15,11 @@ export const findUnclaimedBounties = async () => {
         { transfer_id: null },
         { TransferId: null },
         { '$Transfer.id$': null },
-        { state: { [Op.ne]: TaskStates.CLOSED } }
+        // Only funded tasks still hold sponsor money that can be claimed or refunded
+        { state: TaskStates.FUNDED }
       ]
     },
-    include: [models.Order, models.Transfer]
+    include: [models.Order, models.Transfer, models.User]
   })
   return tasks
 }

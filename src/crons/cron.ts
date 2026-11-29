@@ -12,7 +12,8 @@ const PaymentRequestTransferCron = require('./paymentRequests/paymentRequestTran
 const WhopPayoutSyncCron = require('./whop/whopPayoutSyncCron')
 const bountyClosedNotPaidComment = require('../bot/bountyClosedNotPaidComment')
 const {
-  notifyUnclaimedBounties: notifyUnclaimedBountiesService
+  runUnclaimedBounties,
+  summarizeUnclaimedBountyResults
 } = require('../services/issues/claims/unclaimedBountyService')
 const { syncAllIssuesStates } = require('../services/issues/state/issueStateService')
 const { syncInfo } = require('../modules/info/syncInfo')
@@ -145,16 +146,12 @@ const TaskCron = {
     return tasks
   },
   notifyUnclaimedBounties: async () => {
-    const results = await notifyUnclaimedBountiesService()
-    const counts = results.reduce((acc: Record<string, number>, r: { action: string }) => {
-      acc[r.action] = (acc[r.action] || 0) + 1
-      return acc
-    }, {})
+    const results = await runUnclaimedBounties()
     console.log(
       'Monthly unclaimed bounty notifications processed:',
       results.length,
       'outcomes:',
-      counts
+      summarizeUnclaimedBountyResults(results)
     )
     return results
   },
@@ -210,9 +207,10 @@ const weeklyJobBountiesClosedNotPaid = new CronJob({
 })
 
 const monthlyJobNotifyUnclaimedBounties = new CronJob({
-  cronTime: '0 0 0 26 * *', // every month on the 26th at 12:00AM
+  cronTime: '0 0 0 1 * *', // every month on the 1st at 12:00AM
   onTick: () => {
-    TaskCron.notifyUnclaimedBounties()
+    // Runs as the `unclaimed-bounties` Inngest function when Inngest is enabled
+    if (!isInngestEnabled()) TaskCron.notifyUnclaimedBounties()
   }
 })
 

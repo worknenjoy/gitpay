@@ -418,6 +418,98 @@ const PaymentMail = {
     } catch (error) {
       console.error('Error sending email:', error)
     }
+  },
+
+  /**
+   * Sponsor notice for the unclaimed-bounties workflow: the PR was merged but nobody claimed
+   * the bounty after the notice period, so this order was refunded. Explains who we tried to
+   * reach, for how long, and any non-refundable fees.
+   */
+  unclaimedBountyRefunded: async (
+    user: any,
+    task: any,
+    order: any,
+    meta: {
+      /** Amount actually returned (major units); can be lower than the bounty for Whop */
+      refundedAmount: number | string
+      flow: 'gitpay_user' | 'not_on_gitpay'
+      notices: number
+      firstNotifiedAt?: Date | string | null
+      months: number
+    }
+  ) => {
+    if (!user?.email) {
+      console.warn('PaymentMail.unclaimedBountyRefunded skipped: missing user or email')
+      return
+    }
+    if (!user.receiveNotifications) return
+
+    const language = user.language || 'en'
+    i18n.setLocale(language)
+
+    const currency = String(order.currency || 'usd').toLowerCase()
+    const symbol = currencyInfo[currency as keyof typeof currencyInfo]?.symbol || ''
+    const bountyAmount = Number(order.amount) || 0
+    const refundedAmount = Number(meta.refundedAmount) || 0
+    const deductedFee = Math.max(0, Math.round((bountyAmount - refundedAmount) * 100) / 100)
+    const provider = String(order.provider || '').toLowerCase()
+    const paymentMethod = i18n.__(
+      `mail.payment.unclaimedBountyRefunded.method.${provider || 'other'}`
+    )
+    const firstNotifiedAt = meta.firstNotifiedAt
+      ? new Date(meta.firstNotifiedAt).toLocaleDateString(language === 'br' ? 'pt-BR' : 'en-US', {
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric'
+        })
+      : '-'
+    const vars = {
+      name: user.name || user.username || 'Gitpay User',
+      title: task?.title || '',
+      url: `${process.env.FRONTEND_HOST}/#/task/${task?.id}`,
+      notices: String(meta.notices),
+      months: String(meta.months),
+      firstNotifiedAt,
+      symbol,
+      fee: deductedFee.toFixed(2)
+    }
+    const label = (key: string) => i18n.__(`mail.payment.unclaimedBountyRefunded.table.${key}`)
+    const money = (value: number) => `${symbol} ${value.toFixed(2)}`
+
+    try {
+      return await request(user.email, i18n.__('mail.payment.unclaimedBountyRefunded.subject'), [
+        {
+          type: 'text/html',
+          value: tableContentEmailTemplate(
+            i18n.__('mail.payment.unclaimedBountyRefunded.intro', vars),
+            i18n.__('mail.payment.unclaimedBountyRefunded.message', vars) +
+              i18n.__(
+                meta.flow === 'gitpay_user'
+                  ? 'mail.payment.unclaimedBountyRefunded.reason.claim'
+                  : 'mail.payment.unclaimedBountyRefunded.reason.invite',
+                vars
+              ),
+            {
+              headers: [label('field'), label('value')],
+              rows: [
+                [label('method'), paymentMethod],
+                [label('bounty'), money(bountyAmount)],
+                [label('refunded'), money(refundedAmount)]
+              ]
+            },
+            (deductedFee > 0
+              ? i18n.__('mail.payment.unclaimedBountyRefunded.processingFee', vars)
+              : '') + i18n.__('mail.payment.unclaimedBountyRefunded.footer', vars),
+            {
+              link: vars.url,
+              text: i18n.__('mail.payment.unclaimedBountyRefunded.cta')
+            } as ActionButton
+          )
+        }
+      ])
+    } catch (error) {
+      console.error('Error sending email:', error)
+    }
   }
 }
 

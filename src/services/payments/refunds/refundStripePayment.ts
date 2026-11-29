@@ -10,6 +10,8 @@ export type RefundStripePaymentReason = 'old_open_bounty'
 
 type RefundStripePaymentParams = {
   orderId: number
+  /** Skip the refund emails; the caller sends its own notification */
+  skipMail?: boolean
   reason?: RefundStripePaymentReason
   ageDays?: number | null
   olderThanDays?: number
@@ -19,7 +21,8 @@ export async function refundStripePayment({
   orderId,
   reason,
   ageDays,
-  olderThanDays
+  olderThanDays,
+  skipMail
 }: RefundStripePaymentParams) {
   const order = await models.Order.findByPk(orderId, {
     include: [models.User, models.Task]
@@ -64,7 +67,9 @@ export async function refundStripePayment({
     const user = (userId != null ? await models.User.findByPk(userId) : null) || order.User || null
     const task = (taskId != null ? await models.Task.findByPk(taskId) : null) || order.Task || null
 
-    if (!user) {
+    if (skipMail) {
+      // caller notifies the sponsor itself
+    } else if (!user) {
       console.warn(
         `refundStripePayment: User row not found for order ${order.id} ` +
           `(order.userId=${userId}, association loaded=${Boolean(order.User)}). ` +
