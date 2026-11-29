@@ -40,6 +40,9 @@ export const createOrder = async (req: any, res: any) => {
     res.send(data)
   } catch (error: any) {
     console.log('error on createOrder', error)
+    if (error?.message === 'TASK_CLOSED') {
+      return res.status(400).send({ error: 'TASK_CLOSED' })
+    }
     res.status(401).send(error)
   }
 }

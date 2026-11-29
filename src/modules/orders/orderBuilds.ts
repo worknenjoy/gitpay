@@ -8,6 +8,7 @@ import Sendmail from '../../mail/mail'
 import { userCustomerCreate } from '../users/userCustomerCreate'
 import { PaypalConnect } from '../../client/provider/paypal'
 import { getDefaultPaymentProviderName, getPaymentProvider } from '../../providers'
+import { TaskStates } from '../../constants/task'
 const slack = require('../../shared/slack')
 
 const currentModels = models as any
@@ -36,6 +37,15 @@ export async function orderBuilds(orderParameters: OrderBuildsParams) {
 
   const { source_id, source_type, currency, provider, amount, email, userId, taskId, plan } =
     orderParameters
+  // Closed tasks are final (e.g. refunded to sponsors after going unclaimed): new money would
+  // never be claimed or refunded, since state sync does not reopen closed tasks.
+  if (taskId) {
+    const task = await currentModels.Task.findByPk(taskId, { attributes: ['id', 'state'] })
+    if (task?.state === TaskStates.CLOSED) {
+      throw new Error('TASK_CLOSED')
+    }
+  }
+
   const taskUrl = `${process.env.API_HOST}/#/task/${orderParameters.taskId}`
   const order = await currentModels.Order.build({
     source_id: source_id || 'internal_' + Math.random(),

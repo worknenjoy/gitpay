@@ -49,6 +49,14 @@ export const PaidOut: Story = {
   args: { total: 350, sponsors, disabled: true }
 }
 
+export const Refunded: Story = {
+  args: { total: 350, sponsors, closedReason: 'refunded' }
+}
+
+export const Closed: Story = {
+  args: { total: 350, sponsors, closedReason: 'manual' }
+}
+
 export const Loading: Story = {
   args: { total: 0, completed: false }
 }

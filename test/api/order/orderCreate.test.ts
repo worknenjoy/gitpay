@@ -73,6 +73,30 @@ describe('POST /order', () => {
     expect(res.body.amount).to.equal('200')
   })
 
+  it('should reject a new order on a closed task', async () => {
+    const user = await registerAndLogin(agent)
+    const task = await TaskFactory({
+      userId: user.body.id,
+      state: 'closed',
+      closed_reason: 'refunded'
+    })
+    const res = await agent
+      .post('/orders')
+      .send({
+        source_id: '12345',
+        currency: 'USD',
+        amount: 200,
+        email: 'testing@gitpay.me',
+        taskId: task.id,
+        userId: user.body.id
+      })
+      .set('Authorization', user.headers.authorization)
+      .expect(400)
+
+    expect(res.body).to.deep.equal({ error: 'TASK_CLOSED' })
+    expect(await models.Order.count({ where: { TaskId: task.id } })).to.equal(0)
+  })
+
   it('should not call notifyNewBounty when order is created for a task with not_listed set to true', async () => {
     chai.use(spies)
     const slackModule = require('../../../src/shared/slack')

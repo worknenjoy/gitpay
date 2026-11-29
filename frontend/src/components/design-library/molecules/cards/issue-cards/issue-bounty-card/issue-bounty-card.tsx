@@ -11,6 +11,9 @@ import AddBountyButton, {
   AddBountyWhen
 } from 'design-library/atoms/buttons/add-bounty-button/add-bounty-button'
 import EmptyBounty from 'design-library/molecules/content/empty/empty-bounty/empty-bounty'
+import IssueClosedAlert, {
+  IssueClosedReason
+} from 'design-library/atoms/alerts/issue-closed-alert/issue-closed-alert'
 import { Total, Unit, Sponsors } from './issue-bounty-card.styles'
 
 type IssueBountyCardProps = {
@@ -26,6 +29,8 @@ type IssueBountyCardProps = {
   onBreakdown?: () => void
   /** Bounty already paid out → no more funding. */
   disabled?: boolean
+  /** Task closed (e.g. refunded after going unclaimed) → closed state, no funding. */
+  closedReason?: IssueClosedReason
   completed?: boolean
 }
 
@@ -43,9 +48,32 @@ const IssueBountyCard = ({
   allowLater = false,
   onBreakdown,
   disabled = false,
+  closedReason,
   completed = true
 }: IssueBountyCardProps) => {
   const hasBounty = total > 0
+
+  if (closedReason) {
+    return (
+      <IssueSidebarCardBase
+        caption={<FormattedMessage id="issue.bounty.caption" defaultMessage="Bounty" />}
+        completed={completed}
+      >
+        <IssueClosedAlert context="bounty" reason={closedReason} amount={total} />
+        {sponsors.length > 0 && (
+          <Sponsors>
+            <AvatarStack people={sponsors} max={5} />
+            <FormattedMessage
+              id="issue.bounty.sponsors"
+              defaultMessage="{count, plural, one {# sponsor} other {# sponsors}}"
+              values={{ count: sponsors.length }}
+            />
+          </Sponsors>
+        )}
+      </IssueSidebarCardBase>
+    )
+  }
+
   const addButton = (
     <AddBountyButton
       hasBounty={hasBounty}

@@ -135,6 +135,18 @@ PaidOut.args = {
   task: { completed: true, data: { ...taskData, paid: true, transfer_id: 'tr_1' } }
 }
 
+export const Refunded = Template.bind({})
+Refunded.args = {
+  ...baseArgs,
+  task: { completed: true, data: { ...taskData, state: 'closed', closed_reason: 'refunded' } }
+}
+
+export const Closed = Template.bind({})
+Closed.args = {
+  ...baseArgs,
+  task: { completed: true, data: { ...taskData, state: 'closed', closed_reason: 'manual' } }
+}
+
 export const Loading = Template.bind({})
 Loading.args = { ...baseArgs, task: { completed: false, data: null } }
 

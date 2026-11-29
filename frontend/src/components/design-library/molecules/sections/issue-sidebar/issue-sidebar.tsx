@@ -24,7 +24,8 @@ import {
   getDeadlineInfo,
   getGithubInfo,
   getIssueVisibility,
-  isBountyLocked
+  isBountyLocked,
+  getClosedReason
 } from 'design-library/organisms/layouts/page-layouts/issue-page-layout/issue-page.helpers'
 import inviteCover from 'images/funds.png'
 import useIssueAuthor from '../../../../../hooks/use-issue-author'
@@ -125,6 +126,7 @@ const IssueSidebar = ({
   const totals = getBreakdownTotals(bounty.payments)
   const github = getGithubInfo(taskData)
   const locked = isBountyLocked(taskData)
+  const closedReason = getClosedReason(taskData)
   const pageUrl =
     typeof window !== 'undefined'
       ? `${window.location.origin}/#/task/${taskData.id}`
@@ -174,6 +176,7 @@ const IssueSidebar = ({
         allowLater={allowPayLater}
         onBreakdown={bounty.payments.length > 0 ? onBreakdown : undefined}
         disabled={locked}
+        closedReason={closedReason}
       />
 
       <IssueSolveCard
@@ -184,6 +187,7 @@ const IssueSidebar = ({
         onSend={onSendSolution}
         level={level}
         disabled={locked}
+        closedReason={closedReason}
       />
 
       {github && (

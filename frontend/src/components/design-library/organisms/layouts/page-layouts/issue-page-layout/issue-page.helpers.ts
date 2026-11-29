@@ -216,6 +216,16 @@ export const getLabels = (taskData: any): { name: string; color?: string }[] =>
 export const isBountyLocked = (taskData: any): boolean =>
   Boolean(taskData?.paid || taskData?.transfer_id || taskData?.Transfer?.id)
 
+/** Closed tasks are final (e.g. refunded to sponsors after going unclaimed). */
+export const isBountyClosed = (taskData: any): boolean => taskData?.state === 'closed'
+
+/** Why the task was closed, for the closed card states; undefined while it is open. */
+export const getClosedReason = (taskData: any): 'refunded' | 'manual' | 'other' | undefined => {
+  if (!isBountyClosed(taskData)) return undefined
+  const reason = taskData?.closed_reason
+  return reason === 'refunded' || reason === 'manual' ? reason : 'other'
+}
+
 export const hasBountyAvailable = (taskData: any): boolean => {
   const value = Number(taskData?.value)
   return Number.isFinite(value) && value > 0 && !taskData?.paid
@@ -269,7 +279,8 @@ export const canSubmitSolution = ({
       pr.isIssueClosed &&
       pr.hasIssueReference &&
       hasBountyAvailable(taskData) &&
-      !isBountyLocked(taskData)
+      !isBountyLocked(taskData) &&
+      !isBountyClosed(taskData)
   )
 }
 

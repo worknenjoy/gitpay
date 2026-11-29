@@ -41,6 +41,13 @@ export const Completed: Story = {
   }
 }
 
+export const Closed: Story = {
+  args: {
+    state: 'closed',
+    date: new Date(Date.now() - 1000 * 60 * 60 * 24).toISOString() // 1 day ago
+  }
+}
+
 export const WithoutDate: Story = {
   args: {
     state: 'funded'

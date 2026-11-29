@@ -24,4 +24,8 @@ export const PayLater: Story = { args: { bountyTotal: 300, payLater: true, solut
 export const NoBounty: Story = { args: { bountyTotal: 0 } }
 export const WithLevel: Story = { args: { bountyTotal: 350, level: 'Intermediate' } }
 export const PaidOut: Story = { args: { bountyTotal: 350, disabled: true } }
+export const Refunded: Story = {
+  args: { bountyTotal: 350, solutionsCount: 1, closedReason: 'refunded' }
+}
+export const Closed: Story = { args: { bountyTotal: 350, closedReason: 'manual' } }
 export const Loading: Story = { args: { bountyTotal: 0, completed: false } }

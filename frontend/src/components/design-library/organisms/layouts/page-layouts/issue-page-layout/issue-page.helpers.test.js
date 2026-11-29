@@ -13,6 +13,8 @@ import {
   getAddBountyFooter,
   hasBountyAvailable,
   isBountyLocked,
+  isBountyClosed,
+  getClosedReason,
   getSolutionsFromTaskSolution
 } from './issue-page.helpers'
 
@@ -180,6 +182,15 @@ describe('issue page helpers', () => {
       expect(isBountyLocked({ transfer_id: 'tr_1' })).toBe(true)
       expect(isBountyLocked({})).toBe(false)
     })
+
+    it('detects a closed task and its reason', () => {
+      expect(isBountyClosed({ state: 'closed' })).toBe(true)
+      expect(isBountyClosed({ state: 'funded' })).toBe(false)
+      expect(getClosedReason({ state: 'closed', closed_reason: 'refunded' })).toBe('refunded')
+      expect(getClosedReason({ state: 'closed', closed_reason: 'manual' })).toBe('manual')
+      expect(getClosedReason({ state: 'closed' })).toBe('other')
+      expect(getClosedReason({ state: 'funded', closed_reason: 'refunded' })).toBeUndefined()
+    })
   })
 
   describe('solution checklist', () => {
@@ -225,6 +236,13 @@ describe('issue page helpers', () => {
           pullRequestURL: 'https://github.com/a/b/pull/1',
           pullRequestData: ready,
           taskData: { value: '100', paid: true }
+        })
+      ).toBe(false)
+      expect(
+        canSubmitSolution({
+          pullRequestURL: 'https://github.com/a/b/pull/1',
+          pullRequestData: ready,
+          taskData: { value: '100', state: 'closed', closed_reason: 'refunded' }
         })
       ).toBe(false)
     })

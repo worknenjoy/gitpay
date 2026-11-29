@@ -409,3 +409,7 @@ export const AnonymousSponsor = {
 export const PaidOut = {
   args: { ...baseArgs, task: withTask({ paid: true, transfer_id: 'tr_1', state: 'completed' }) }
 }
+
+export const Refunded = {
+  args: { ...baseArgs, task: withTask({ state: 'closed', closed_reason: 'refunded' }) }
+}
