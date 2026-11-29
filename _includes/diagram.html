@@ -1,2 +1,3 @@
 {%- assign d_lang = page.lang | default: 'en' -%}
-<figure class="figure"><div class="diagram{% if include.class %} {{ include.class }}{% endif %}">{% include diagrams/{{ d_lang }}/{{ include.name }}.svg %}</div>{% if include.caption %}<figcaption>{{ include.caption }}</figcaption>{% endif %}</figure>
+{%- assign d = site.data.diagrams[d_lang][include.name] -%}
+<figure class="figure"><div class="diagram{% if include.class %} {{ include.class }}{% endif %}">{% include diagrams/{{ include.name }}.svg %}</div>{% if include.caption %}<figcaption>{{ include.caption }}</figcaption>{% endif %}</figure>

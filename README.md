@@ -20,14 +20,15 @@ _data/
   ui.yml              Interface strings in both languages
   home.yml            Text for the docs home pages
   changelog.yml       Changelog entries in both languages
+  diagrams.yml        Text for every diagram, in both languages
 _layouts/             default, doc, home, blog, post, changelog, page
 _includes/
-  diagrams/en|br/     Generated SVG diagrams (do not edit by hand)
+  diagrams/           SVG diagram templates, generated from specs.js (text from _data/diagrams.yml)
   diagram.html        {% include diagram.html name="bounty-flow" caption="…" %}
   screenshot.html     {% include screenshot.html src="/assets/img/docs/x.webp" alt="…" %}
   related.html        {% include related.html pages="fees,payouts" %}
   icon.html           Inline SVG icons
-_scripts/diagrams/    Diagram generator: specs.js (content) and build.js (renderer)
+_scripts/diagrams/    Diagram generator: specs.js (layout) and build.js (renderer)
 assets/css/docs.css   The theme
 assets/js/docs.js     Search, table of contents, mobile menu, copy buttons, blog filters
 assets/img/docs/      App screenshots (WebP)
@@ -57,12 +58,17 @@ storybook/            Storybook build, published by the main repository's CI
 
 ## Diagrams
 
-Diagrams share one visual language with the app. To change one, edit
-`_scripts/diagrams/specs.js` (text is given in `en` and `br`) and run:
+Each diagram is one SVG template in `_includes/diagrams/<name>.svg`, filled in by Jekyll in the
+page's language.
 
-```bash
-node _scripts/diagrams/build.js
-```
+- **To change the words**, edit `_data/diagrams.yml`. It has an `en:` and a `br:` section with the
+  same keys. Use `|` to break a label into lines, for example `title: Contributor claims|bounty`.
+  No build step is needed: GitHub Pages picks it up on the next deploy.
+- **To change the layout** (positions, sizes, colors, icons, arrows), edit
+  `_scripts/diagrams/specs.js` and run `node _scripts/diagrams/build.js` to regenerate the
+  templates. Every node, arrow label, group and free text in a spec needs matching keys in
+  `_data/diagrams.yml`.
+- Use a diagram in a page with `{% include diagram.html name="bounty-flow" caption="…" %}`.
 
 ## Screenshots
 
