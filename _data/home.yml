@@ -1,11 +1,14 @@
 # Text for the documentation home pages (/en/ and /br/).
 en:
   eyebrow: Gitpay documentation
-  title: Pay for work that ships.
-  lead: Gitpay connects money to the work in your repositories. Fund GitHub issues and pay contributors when their pull request is merged, or send a payment link for work you delivered.
+  title: Pay for work that ships. Get paid when it does.
+  lead: Maintainers and companies fund GitHub issues and pay only when the pull request is merged. Developers solve those issues, or charge clients, and get paid for work they've delivered.
+  lead2: No complex setup. Fund an issue, claim a merged pull request or send a payment link, whichever fits how the work was delivered.
   search: Search the docs
-  primary: Start with the basics
-  secondary: How Gitpay works
+  primary: Fund an issue
+  primary_slug: getting-started-sponsor
+  secondary: Get paid for your work
+  secondary_slug: choose-your-path
   paths_eyebrow: Choose your path
   paths_title: What do you want to do?
   paths_lead: Each path takes you from sign-up to the first payment, step by step.
@@ -47,11 +50,14 @@ en:
       action: Create your first payment link
 br:
   eyebrow: Documentação do Gitpay
-  title: Pague pelo trabalho entregue.
-  lead: O Gitpay liga o dinheiro ao trabalho nos seus repositórios. Financie issues do GitHub e pague contribuidores quando o pull request for mesclado, ou envie um link de pagamento pelo trabalho que você entregou.
+  title: Pague pelo trabalho entregue. Receba quando entregar.
+  lead: Mantenedores e empresas financiam issues do GitHub e pagam só quando o pull request é mesclado. Desenvolvedores resolvem essas issues, ou cobram clientes, e recebem pelo trabalho entregue.
+  lead2: Sem configuração complicada. Financie uma issue, reivindique um pull request mesclado ou envie um link de pagamento, do jeito que o trabalho foi entregue.
   search: Pesquisar na documentação
-  primary: Comece pelo básico
-  secondary: Como o Gitpay funciona
+  primary: Financiar uma issue
+  primary_slug: getting-started-sponsor
+  secondary: Receber pelo seu trabalho
+  secondary_slug: choose-your-path
   paths_eyebrow: Escolha seu caminho
   paths_title: O que você quer fazer?
   paths_lead: Cada caminho leva você do cadastro ao primeiro pagamento, passo a passo.
