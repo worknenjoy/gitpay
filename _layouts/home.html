@@ -11,8 +11,8 @@ layout: default
       <p class="lead">{{ h.lead }}</p>
       <button class="hero-search" type="button" data-search-open>{% include icon.html name='search' px=18 %}<span>{{ h.search }}</span><kbd>/</kbd></button>
       <div class="hero-actions">
-        <a class="button button-primary button-lg" href="{{ docs_root | append: 'getting-started/' | relative_url }}">{{ h.primary }} {% include icon.html name='arrow-right' px=16 %}</a>
-        <a class="button button-secondary button-lg" href="{{ docs_root | append: 'how-it-works/' | relative_url }}">{{ h.secondary }}</a>
+        <a class="button button-primary button-lg" href="{{ docs_root | append: h.primary_slug | append: '/' | relative_url }}">{{ h.primary }} {% include icon.html name='arrow-right' px=16 %}</a>
+        <a class="button button-secondary button-lg" href="{{ docs_root | append: h.secondary_slug | append: '/' | relative_url }}">{{ h.secondary }}</a>
       </div>
     </div>
     {%- assign d = site.data.diagrams[lang]['hero'] -%}
