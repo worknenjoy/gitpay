@@ -17,7 +17,7 @@ A sponsor funds issues: in your own project, in a project your company depends o
 
 ## 1. Create an account
 
-Sign up at [gitpay.me](https://gitpay.me) with email, GitHub or Bitbucket, and select the **Funding** role. You don't need a payout account to fund issues; you only need one to receive money.
+Sign up at [gitpay.me](https://gitpay.me) with email, GitHub or Bitbucket, and select the **Funding** role.
 
 ## 2. Find or import the issue
 
