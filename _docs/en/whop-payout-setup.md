@@ -58,7 +58,8 @@ To change your payout method, schedule or identity details, select **Manage on W
 Before Whop, Gitpay paid out through Stripe Connect and PayPal.
 
 - **Stripe:** new Stripe payout accounts can't be created. Existing ones keep paying out on their schedule until they're moved to Whop; support will contact you about the move.
-- **PayPal:** can no longer be added. Use Whop, which covers the same countries.
+- **PayPal:** You can receive payments in your Paypal using Whop.
+- **Pix(Brazil):** You can also set up your Pix in Brazil on Whop connected to Gitpay.
 
 ## Next steps
 
