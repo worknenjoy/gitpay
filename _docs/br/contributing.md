@@ -54,7 +54,7 @@ Esta documentação é um site Jekyll na branch `gh-pages`.
 - Toda página tem **Editar esta página no GitHub** no fim.
 - As páginas em inglês ficam em `_docs/en/` e as em português em `_docs/br/`, com o mesmo nome de arquivo. Atualize as duas, ou abra uma issue para a tradução.
 - A barra lateral é `_data/navigation_docs.yml`.
-- Os diagramas são gerados a partir de `_scripts/diagrams/specs.js` com `node _scripts/diagrams/build.js`.
+- O texto dos diagramas fica em `_data/diagrams.yml`, em inglês e português. O layout fica em `_scripts/diagrams/specs.js`; rode `node _scripts/diagrams/build.js` depois de mudá-lo.
 
 ## Relate um bug
 
