@@ -18,8 +18,6 @@ When your pull request solves a funded issue, you send it to Gitpay as a **solut
 
 {% include screenshot.html src="/assets/img/docs/solution-checklist.webp" alt="The solution checklist with every check passed: bounty available, connected to GitHub, author of the pull request, merged, issue closed, issue referenced." caption="A solution that passes every check." %}
 
-You can send a solution before the pull request is merged. It shows **Waiting for merge**, and you can edit it to run the checks again once it's merged.
-
 ## The checks
 
 {% include diagram.html name="solution-check" %}
