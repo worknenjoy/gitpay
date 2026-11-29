@@ -32,11 +32,7 @@ On the issue page, select **Add bounty**. Choose an amount, and pick how to pay:
 
 Every option is explained in [Fund an issue](/docs/en/sponsor/) and [Payment methods](/docs/en/funding-issues/).
 
-## 4. Share it
-
-A bounty works best when the right people see it. From the issue, use **Post on GitHub** to comment on the GitHub issue with a link to the Gitpay page, or invite contributors and other sponsors directly.
-
-## 5. Follow the work
+## 4. Follow the work
 
 - Issues you fund are in **My issues → Sponsoring**.
 - Payments, invoices and their status are in **Payments**.
