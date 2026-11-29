@@ -34,7 +34,7 @@ en:
       title: Solve issues
       who: For developers and contributors
       text: Find funded issues, open a pull request, and get paid when it's merged.
-      points: ["Browse funded issues", "Paid automatically when merged", "Payouts to 100+ countries"]
+      points: ["Browse funded issues", "Claim the bounty when merged", "Payouts to 100+ countries"]
       slug: getting-started-contributor
       action: Find your first bounty
     - key: paid
@@ -80,7 +80,7 @@ br:
       title: Resolva issues
       who: Para desenvolvedores e contribuidores
       text: Encontre issues financiadas, abra um pull request e receba quando ele for mesclado.
-      points: ["Navegue por issues financiadas", "Pagamento automático ao mesclar", "Saques para mais de 100 países"]
+      points: ["Navegue por issues financiadas", "Requisite o pagamento dos fundos quando integrar seu Pull Request", "Saques para mais de 100 países"]
       slug: getting-started-contributor
       action: Encontre sua primeira recompensa
     - key: paid
