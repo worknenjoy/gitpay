@@ -157,8 +157,7 @@ describe('POST /orders (Whop)', () => {
         .reply(200, checkoutConfig)
 
       const user = await registerAndLogin(agent)
-      const longTitle =
-        'Multi-language support / internationalize descriptions and display-values'
+      const longTitle = 'Multi-language support / internationalize descriptions and display-values'
       const task = await TaskFactory({
         url: 'https://github.com/test/repo/issues/11',
         userId: user.body.id,
@@ -289,6 +288,65 @@ describe('POST /orders (Whop)', () => {
       expect(res.body.provider).to.equal('whop')
       expect(invoiceBody.line_items[0].unit_price).to.equal(5000)
       expect(invoiceBody.plan.initial_price).to.equal(5000)
+    })
+  })
+
+  it('should reject a Whop bounty order without a task and never open a checkout', async () => {
+    await withPaymentProvider('whop', async () => {
+      pinWhopApiForTests()
+      const productScope = nock(WHOP_API_HOST).post('/api/v1/products').reply(200, {})
+      const checkoutScope = nock(WHOP_API_HOST)
+        .post('/api/v1/checkout_configurations')
+        .reply(200, checkoutConfig)
+
+      const user = await registerAndLogin(agent)
+
+      const res = await agent
+        .post('/orders')
+        .send({
+          currency: 'usd',
+          amount: 50,
+          email: 'funder@gitpay.me',
+          userId: user.body.id,
+          plan: 'open source',
+          provider: 'whop'
+        })
+        .set('Authorization', user.headers.authorization)
+        .expect(400)
+
+      expect(res.body).to.deep.equal({ error: 'TASK_REQUIRED' })
+      expect(await models.Order.count()).to.equal(0)
+      expect(productScope.isDone()).to.equal(false)
+      expect(checkoutScope.isDone()).to.equal(false)
+    })
+  })
+
+  it('should reject a Whop bounty order for a task that does not exist', async () => {
+    await withPaymentProvider('whop', async () => {
+      pinWhopApiForTests()
+      const checkoutScope = nock(WHOP_API_HOST)
+        .post('/api/v1/checkout_configurations')
+        .reply(200, checkoutConfig)
+
+      const user = await registerAndLogin(agent)
+
+      const res = await agent
+        .post('/orders')
+        .send({
+          currency: 'usd',
+          amount: 50,
+          email: 'funder@gitpay.me',
+          userId: user.body.id,
+          taskId: 999999,
+          plan: 'open source',
+          provider: 'whop'
+        })
+        .set('Authorization', user.headers.authorization)
+        .expect(404)
+
+      expect(res.body).to.deep.equal({ error: 'TASK_NOT_FOUND' })
+      expect(await models.Order.count()).to.equal(0)
+      expect(checkoutScope.isDone()).to.equal(false)
     })
   })
 })

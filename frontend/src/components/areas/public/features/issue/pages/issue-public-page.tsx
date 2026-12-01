@@ -39,7 +39,28 @@ const IssuePublicPage = (props) => {
     }
   }, [id, status])
 
-  return <IssuePublicPageComponent {...rest} addNotification={addNotification} fetchTask={fetchTask} syncTask={syncTask} />
+  // Redirect only once this issue's own fetch has finished and the API said it doesn't exist.
+  // While loading, the page renders as usual (the sidebar shows its placeholder).
+  const task = rest.task
+  const issueNotFound =
+    Boolean(task?.completed && task?.notFound) && task?.notFoundId === String(id)
+  useEffect(() => {
+    if (issueNotFound) {
+      history.replace({ pathname: '/404', state: { reason: 'issue' } })
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [issueNotFound])
+
+  if (issueNotFound) return null
+
+  return (
+    <IssuePublicPageComponent
+      {...rest}
+      addNotification={addNotification}
+      fetchTask={fetchTask}
+      syncTask={syncTask}
+    />
+  )
 }
 
 export default IssuePublicPage

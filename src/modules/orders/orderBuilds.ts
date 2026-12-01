@@ -37,11 +37,21 @@ export async function orderBuilds(orderParameters: OrderBuildsParams) {
 
   const { source_id, source_type, currency, provider, amount, email, userId, taskId, plan } =
     orderParameters
+  // A Whop order charges the funder straight away. Without a task the money funds nothing:
+  // no bounty to claim, no wallet credit, and the checkout is labelled "Gitpay bounty #<order id>".
+  // This happened when the issue page failed to load and still offered "Add bounty" (taskId undefined).
+  if (provider === 'whop' && !taskId) {
+    throw new Error('TASK_REQUIRED')
+  }
+
   // Closed tasks are final (e.g. refunded to sponsors after going unclaimed): new money would
   // never be claimed or refunded, since state sync does not reopen closed tasks.
   if (taskId) {
     const task = await currentModels.Task.findByPk(taskId, { attributes: ['id', 'state'] })
-    if (task?.state === TaskStates.CLOSED) {
+    if (!task) {
+      throw new Error('TASK_NOT_FOUND')
+    }
+    if (task.state === TaskStates.CLOSED) {
       throw new Error('TASK_CLOSED')
     }
   }

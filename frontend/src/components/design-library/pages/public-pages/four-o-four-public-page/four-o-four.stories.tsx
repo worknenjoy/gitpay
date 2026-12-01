@@ -9,6 +9,9 @@ export default {
 const Template = (args) => <FourOFour {...args} />
 
 export const Default = Template.bind({})
-Default.args = {
-  // Add default props here if any
+Default.args = {}
+
+export const IssueNotFound = Template.bind({})
+IssueNotFound.args = {
+  reason: 'issue'
 }

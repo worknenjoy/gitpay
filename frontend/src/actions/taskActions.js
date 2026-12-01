@@ -635,10 +635,18 @@ const fetchTask = (taskId) => {
         if (task.data) {
           return dispatch(fetchTaskSuccess(task))
         }
-        dispatch(addNotification('actions.task.fetch.error', { severity: 'error' }))
-        return dispatch(fetchTaskError({ message: 'actions.task.fetch.unavailable' }))
+        // The API answers a missing issue with 200 + `false`: treat it as not found so the
+        // issue page can redirect to /404 instead of rendering an empty, payable layout.
+        return dispatch(
+          fetchTaskError({ message: 'actions.task.fetch.unavailable', notFound: true, taskId })
+        )
       })
       .catch((e) => {
+        if (e?.response?.status === 404) {
+          return dispatch(
+            fetchTaskError({ message: 'actions.task.fetch.unavailable', notFound: true, taskId })
+          )
+        }
         dispatch(addNotification('actions.task.fetch.other.error', { severity: 'error' }))
         dispatch(fetchTaskError(e))
         // eslint-disable-next-line no-console
