@@ -153,11 +153,16 @@ export const task = (
       return { ...state, completed: true, error: action.error }
 
     case FETCH_TASK_REQUESTED:
-      return { ...state, completed: false, data: action.data }
+      return { ...state, completed: false, data: action.data, notFound: false }
     case FETCH_TASK_SUCCESS:
-      return { ...state, completed: true, data: action.data, filterOrdersBy: {} }
+      return { ...state, completed: true, data: action.data, filterOrdersBy: {}, notFound: false }
     case FETCH_TASK_ERROR:
-      return { ...state, completed: true, error: action.error }
+      return {
+        ...state,
+        completed: true,
+        error: action.error,
+        notFound: Boolean(action.error?.notFound)
+      }
     case FILTER_TASK_ORDERS_REQUESTED:
       return { ...state, completed: false }
     case FILTER_TASK_ORDERS_SUCCESS:

@@ -39,7 +39,24 @@ const IssuePublicPage = (props) => {
     }
   }, [id, status])
 
-  return <IssuePublicPageComponent {...rest} addNotification={addNotification} fetchTask={fetchTask} syncTask={syncTask} />
+  const task = rest.task
+  useEffect(() => {
+    if (task?.completed && task?.notFound) {
+      history.replace('/404')
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [task?.completed, task?.notFound])
+
+  if (task?.notFound) return null
+
+  return (
+    <IssuePublicPageComponent
+      {...rest}
+      addNotification={addNotification}
+      fetchTask={fetchTask}
+      syncTask={syncTask}
+    />
+  )
 }
 
 export default IssuePublicPage

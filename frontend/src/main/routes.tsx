@@ -40,9 +40,11 @@ export default (props) => (
       />
       <Route exact path="/payment-requests/:id/pay" component={PaymentRequestPayPage} />
 
+      {/* Must come before the non-exact "/" route below, which otherwise swallows /404 */}
+      <Route exact path="/404" component={FourOFour} />
+
       <Route path="/" component={PublicPageContainer} />
 
-      <Route path="/404" component={FourOFour} />
       <Route component={FourOFour} />
     </Switch>
   </HashRouter>

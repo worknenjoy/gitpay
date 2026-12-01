@@ -28,11 +28,12 @@ const WhopCheckout = (props: any) => {
   const { task, price, formatedPrice, user, createOrder, onClose, addNotification, plan } = props
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const [session, setSession] = useState<{
-    orderId?: number
-    sessionId?: string
-    paymentUrl?: string
-  } | null>(null)
+  const [session, setSession] =
+    useState<{
+      orderId?: number
+      sessionId?: string
+      paymentUrl?: string
+    } | null>(null)
 
   const taskId = task?.id || task?.data?.id
   const displayPrice =
@@ -52,6 +53,13 @@ const WhopCheckout = (props: any) => {
   }
 
   const startCheckout = async () => {
+    // Never charge for a bounty that isn't attached to an issue (e.g. issue failed to load).
+    if (!taskId) {
+      const msg = 'This issue could not be loaded. Please reload the page and try again.'
+      setError(msg)
+      addNotification && addNotification('payment.message.error', msg)
+      return
+    }
     if (!price || Number(price) <= 0) {
       addNotification && addNotification('payment.message.error', 'Invalid amount')
       return
@@ -169,7 +177,7 @@ const WhopCheckout = (props: any) => {
       <Button
         variant="contained"
         color="primary"
-        disabled={loading || !price || Number(price) <= 0}
+        disabled={loading || !taskId || !price || Number(price) <= 0}
         onClick={startCheckout}
         startIcon={loading ? <CircularProgress size={16} color="inherit" /> : null}
       >
