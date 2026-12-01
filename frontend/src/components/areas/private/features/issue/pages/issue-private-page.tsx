@@ -20,7 +20,7 @@ const IssuePrivatePage = (props) => {
   const task = rest.task
   useEffect(() => {
     if (task?.completed && task?.notFound) {
-      history.replace('/404')
+      history.replace({ pathname: '/404', state: { reason: 'issue' } })
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [task?.completed, task?.notFound])

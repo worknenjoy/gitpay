@@ -6,7 +6,6 @@ import ProfileContainer from '../containers/profile'
 import VerifyEmailContainer from '../containers/auth/verify-email'
 import AcceptTermsContainer from '../containers/auth/accept-terms'
 import SessionPage from '../components/areas/public/features/session/pages/session-page'
-import FourOFour from '../components/design-library/pages/public-pages/four-o-four-public-page/four-o-four-public-page'
 import PaymentRequestPayPage from '../components/areas/public/features/payment-request/pages/payment-request-pay-page'
 import Auth from '../modules/auth'
 
@@ -40,12 +39,8 @@ export default (props) => (
       />
       <Route exact path="/payment-requests/:id/pay" component={PaymentRequestPayPage} />
 
-      {/* Must come before the non-exact "/" route below, which otherwise swallows /404 */}
-      <Route exact path="/404" component={FourOFour} />
-
+      {/* /404 and unknown paths render inside the public layout (see public-page.tsx) */}
       <Route path="/" component={PublicPageContainer} />
-
-      <Route component={FourOFour} />
     </Switch>
   </HashRouter>
 )

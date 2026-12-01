@@ -18,6 +18,7 @@ import FundWorkPage from '../features/welcome/pages/fund-work-page'
 import BountiesPage from '../features/welcome/pages/bounties-page'
 import CountriesPage from '../features/countries/pages/countries-page'
 import DonateToPlatformFundsConfirmation from '../features/issue/donate-to-platform-funds/donate-to-platform-funds-confirmation'
+import FourOFour from 'design-library/pages/public-pages/four-o-four-public-page/four-o-four-public-page'
 
 const PublicPage = ({
   user,
@@ -59,7 +60,11 @@ const PublicPage = ({
           <Route exact path="/countries" component={CountriesPage} />
           <Route exact path="/team" render={() => <TeamPage joinTeamAPICall={joinTeam} />} />
           <Route path="/pricing" component={PricingPage} />
-          <Route exact path="/task/:id/donate-to-platform-funds" component={DonateToPlatformFundsConfirmation} />
+          <Route
+            exact
+            path="/task/:id/donate-to-platform-funds"
+            component={DonateToPlatformFundsConfirmation}
+          />
           <Route exact path="/task/:id" component={TaskContainer} />
           <Route exact path="/task/:id/:slug" component={TaskContainer} />
           <Route exact path="/task/:id/orders" component={TaskContainer} />
@@ -95,6 +100,14 @@ const PublicPage = ({
           <Route path="/explore" component={ExplorePage} />
           <Route exact path="/tasks/:filter" component={() => <Redirect to="/explore" />} />
           <Route exact path="/users/:userId" component={TaskListUser} />
+          <Route
+            exact
+            path="/404"
+            render={({ location }) => (
+              <FourOFour reason={(location.state as { reason?: 'issue' })?.reason} />
+            )}
+          />
+          <Route component={FourOFour} />
         </Switch>
       </HashRouter>
     </PublicBase>
