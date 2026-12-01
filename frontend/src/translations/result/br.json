@@ -1472,6 +1472,7 @@
   "task.actions.import.pullRequest.description": "Receba pagamentos por um PR mesclado que você criou",
   "task.actions.insert.label": "Inserir",
   "task.actions.insert.new": "Importar um incidente de um repositório",
+  "task.actions.insert.notAnIssue": "This link isn't an issue. Open the issue you want to fund and paste its link, for example https://github.com/owner/repo/issues/123.",
   "task.actions.insert.novalid": "Esta não é uma URL válida",
   "task.actions.insert.subheading": "Cole a url de um incidente do Github ou Bitbucket",
   "task.actions.menu.user.account": "Conta",
