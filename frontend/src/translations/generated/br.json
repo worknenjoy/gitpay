@@ -1472,6 +1472,7 @@
   "task.actions.import.pullRequest.description": "",
   "task.actions.insert.label": "",
   "task.actions.insert.new": "",
+  "task.actions.insert.notAnIssue": "",
   "task.actions.insert.novalid": "",
   "task.actions.insert.subheading": "",
   "task.actions.menu.user.account": "",

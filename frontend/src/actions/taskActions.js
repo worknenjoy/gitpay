@@ -318,12 +318,24 @@ const createTask = (task, history) => {
           dispatch(addNotification(ERROR_CODES[response.data.name], { severity: 'error' }))
           return dispatch(createTaskError(JSON.parse(response.data.error)))
         }
+        // Only a created issue has an id. Anything else (e.g. `false` or `{}`) used to be
+        // reported as "imported" and opened /task/undefined, where "Add bounty" still worked.
+        if (!response.data || !response.data.id) {
+          dispatch(addNotification('actions.task.issues.error.notfound', { severity: 'error' }))
+          return dispatch(createTaskError({ message: 'task_create_without_id' }))
+        }
         dispatch(createTaskSuccess())
         dispatch(addNotification('actions.issue.import.notification.success'))
         history.push(`/task/${response.data.id}`)
         return dispatch(fetchTask(response.data.id))
       })
       .catch((error) => {
+        // Not a link to a single issue (e.g. a repository). Stay where the user is;
+        // the import dialogs already explain this inline before sending the request.
+        if (error.response && error.response.status === 400) {
+          dispatch(addNotification('actions.task.issues.error.notfound', { severity: 'error' }))
+          return dispatch(createTaskError(error))
+        }
         if (error.response && error.response.status === 401) {
           dispatch(addNotification('actions.task.create.auth.error', { severity: 'error' }))
           return dispatch(createTaskError(error))

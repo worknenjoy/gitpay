@@ -264,7 +264,7 @@ describe('Task CRUD', () => {
     expect(fetchResponse.body.id).to.equal(body.id)
   })
 
-  xit('should try to create an invalid task', async () => {
+  it('should try to create an invalid task', async () => {
     const res = await registerAndLogin(agent)
     const taskRes = await agent
       .post('/tasks/create/')
@@ -274,6 +274,24 @@ describe('Task CRUD', () => {
       .expect(400)
 
     expect(taskRes.statusCode).to.equal(400)
+    expect(taskRes.body.error).to.equal('invalid_issue_url')
+    expect(await models.Task.count()).to.equal(0)
+  })
+
+  it('should reject a repository URL with 400 instead of answering 200 with an empty body', async () => {
+    const res = await registerAndLogin(agent)
+    const taskRes = await agent
+      .post('/tasks/create/')
+      .send({ url: 'https://github.com/claudianus/SuperBlendLuxCore', provider: 'github' })
+      .set('Authorization', res.headers.authorization)
+      .expect('Content-Type', /json/)
+      .expect(400)
+
+    expect(taskRes.body).to.deep.equal({
+      error: 'not_an_issue_url',
+      message: 'Repository URL does not match expected issue pattern'
+    })
+    expect(await models.Task.count()).to.equal(0)
   })
 
   xit('should create a new task with one member', async () => {

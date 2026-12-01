@@ -11,6 +11,8 @@ import {
   LIST_FUNDING_BOUNTIES_SUCCESS,
   LIST_FUNDING_BOUNTIES_ERROR,
   fetchTask,
+  createTask,
+  CREATE_TASK_ERROR,
   FETCH_TASK_REQUESTED,
   FETCH_TASK_SUCCESS,
   FETCH_TASK_ERROR
@@ -238,5 +240,50 @@ describe('task reducer not found state', () => {
     })
     expect(state.notFound).toBe(false)
     expect(state.notFoundId).toBe(null)
+  })
+})
+
+describe('createTask with a link that is not an issue', () => {
+  beforeEach(() => {
+    global.localStorage = { getItem: () => null }
+    moxios.install()
+  })
+
+  afterEach(() => {
+    moxios.uninstall()
+    delete global.localStorage
+  })
+
+  const run = (response, done) => {
+    const store = mockStore({ intl: { messages: {} } })
+    const history = { push: jest.fn() }
+
+    moxios.wait(() => {
+      moxios.requests
+        .mostRecent()
+        .respondWith(response)
+        .then(() => {
+          const types = store.getActions().map((a) => a.type)
+          expect(types).toContain(CREATE_TASK_ERROR)
+          expect(types).not.toContain(FETCH_TASK_REQUESTED)
+          expect(history.push).not.toHaveBeenCalled()
+          done()
+        })
+    })
+
+    store.dispatch(
+      createTask(
+        { url: 'https://github.com/claudianus/SuperBlendLuxCore', provider: 'github' },
+        history
+      )
+    )
+  }
+
+  it('stays on the page when the API rejects the link with 400', (done) => {
+    run({ status: 400, response: { error: 'not_an_issue_url' } }, done)
+  })
+
+  it('stays on the page when the API answers without an issue id', (done) => {
+    run({ status: 200, response: {} }, done)
   })
 })
