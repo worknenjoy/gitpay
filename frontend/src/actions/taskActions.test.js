@@ -9,8 +9,13 @@ import {
   listFundingBounties,
   LIST_FUNDING_BOUNTIES_REQUESTED,
   LIST_FUNDING_BOUNTIES_SUCCESS,
-  LIST_FUNDING_BOUNTIES_ERROR
+  LIST_FUNDING_BOUNTIES_ERROR,
+  fetchTask,
+  FETCH_TASK_REQUESTED,
+  FETCH_TASK_SUCCESS,
+  FETCH_TASK_ERROR
 } from './taskActions'
+import { task as taskReducer } from '../reducers/taskReducer'
 
 const mockStore = configureMockStore([thunk])
 
@@ -132,5 +137,106 @@ describe('listFundingBounties', () => {
     })
 
     store.dispatch(listFundingBounties(7))
+  })
+})
+
+describe('fetchTask not found', () => {
+  beforeEach(() => {
+    // fetchTask reads the auth token from localStorage, which the node test env lacks
+    global.localStorage = { getItem: () => null }
+    moxios.install()
+  })
+
+  afterEach(() => {
+    moxios.uninstall()
+    delete global.localStorage
+  })
+
+  it('marks the issue as not found when the API answers 200 with `false`', (done) => {
+    const store = mockStore({})
+
+    moxios.wait(() => {
+      moxios.requests
+        .mostRecent()
+        .respondWith({ status: 200, response: false })
+        .then(() => {
+          const actions = store.getActions()
+          expect(actions[0].type).toEqual(FETCH_TASK_REQUESTED)
+          expect(actions[1]).toEqual({
+            type: FETCH_TASK_ERROR,
+            completed: true,
+            error: { message: 'actions.task.fetch.unavailable', notFound: true, taskId: '1557' }
+          })
+          done()
+        })
+    })
+
+    store.dispatch(fetchTask('1557'))
+  })
+
+  it('marks the issue as not found on a 404 response, without an error notification', (done) => {
+    const store = mockStore({})
+
+    moxios.wait(() => {
+      moxios.requests
+        .mostRecent()
+        .respondWith({ status: 404, response: {} })
+        .then(() => {
+          const actions = store.getActions()
+          expect(actions.map((a) => a.type)).toEqual([FETCH_TASK_REQUESTED, FETCH_TASK_ERROR])
+          expect(actions[1].error).toMatchObject({ notFound: true, taskId: '42' })
+          done()
+        })
+    })
+
+    store.dispatch(fetchTask('42'))
+  })
+})
+
+describe('task reducer not found state', () => {
+  const notFound = {
+    type: FETCH_TASK_ERROR,
+    completed: true,
+    error: { message: 'actions.task.fetch.unavailable', notFound: true, taskId: 7 }
+  }
+
+  it('records which issue was not found', () => {
+    const state = taskReducer(undefined, notFound)
+    expect(state.completed).toBe(true)
+    expect(state.notFound).toBe(true)
+    expect(state.notFoundId).toBe('7')
+  })
+
+  it('clears the flag as soon as the next issue starts loading, so it never shows a 404 while loading', () => {
+    const afterNotFound = taskReducer(undefined, notFound)
+    const loading = taskReducer(afterNotFound, {
+      type: FETCH_TASK_REQUESTED,
+      completed: false,
+      data: {}
+    })
+    expect(loading.completed).toBe(false)
+    expect(loading.notFound).toBe(false)
+    expect(loading.notFoundId).toBe(null)
+  })
+
+  it('clears the flag when an issue loads', () => {
+    const afterNotFound = taskReducer(undefined, notFound)
+    const loaded = taskReducer(afterNotFound, {
+      type: FETCH_TASK_SUCCESS,
+      completed: true,
+      data: { id: 8 }
+    })
+    expect(loaded.notFound).toBe(false)
+    expect(loaded.notFoundId).toBe(null)
+  })
+
+  it('does not treat other fetch errors as not found', () => {
+    const state = taskReducer(undefined, {
+      type: FETCH_TASK_ERROR,
+      completed: true,
+      error: { message: 'Network Error' }
+    })
+    expect(state.notFound).toBe(false)
+    expect(state.notFoundId).toBe(null)
   })
 })

@@ -153,15 +153,25 @@ export const task = (
       return { ...state, completed: true, error: action.error }
 
     case FETCH_TASK_REQUESTED:
-      return { ...state, completed: false, data: action.data, notFound: false }
+      return { ...state, completed: false, data: action.data, notFound: false, notFoundId: null }
     case FETCH_TASK_SUCCESS:
-      return { ...state, completed: true, data: action.data, filterOrdersBy: {}, notFound: false }
+      return {
+        ...state,
+        completed: true,
+        data: action.data,
+        filterOrdersBy: {},
+        notFound: false,
+        notFoundId: null
+      }
     case FETCH_TASK_ERROR:
       return {
         ...state,
         completed: true,
         error: action.error,
-        notFound: Boolean(action.error?.notFound)
+        notFound: Boolean(action.error?.notFound),
+        // Which issue was not found, so a stale flag from a previous issue never redirects
+        // the next one before its own fetch has started.
+        notFoundId: action.error?.notFound ? String(action.error.taskId) : null
       }
     case FILTER_TASK_ORDERS_REQUESTED:
       return { ...state, completed: false }
