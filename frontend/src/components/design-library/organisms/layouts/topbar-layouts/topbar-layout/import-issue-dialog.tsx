@@ -15,11 +15,11 @@ import {
   FormControlLabel,
   Checkbox
 } from '@mui/material'
-import isGithubUrl from 'is-github-url'
 import logoGithub from 'images/github-logo.png'
 import logoBitbucket from 'images/bitbucket-logo.png'
 import api from '../../../../../../consts'
 import Auth from '../../../../../../modules/auth'
+import { getIssueUrlProblem, IssueUrlProblem } from '../../../../../../utils/issue-url'
 import {
   FullWidthFormControl,
   ProvidersWrapper,
@@ -28,43 +28,41 @@ import {
 
 const ImportIssueDialog = ({ user, open, onClose, onCreate }) => {
   const { completed } = user
-  const [error, setError] = useState(false)
+  const [error, setError] = useState<IssueUrlProblem>(null)
   const [url, setUrl] = useState('')
   const [provider, setProvider] = useState('github')
   const [privateRepo, setPrivateRepo] = useState(false)
   const [notListed, setNotListed] = useState(false)
 
-  const validURL = (url) => {
-    return isGithubUrl(url) || isBitbucketUrl(url)
-  }
-
-  const isBitbucketUrl = (url) => {
-    return url.indexOf('bitbucket') > -1
-  }
-
   const onChange = (e: any) => {
     setUrl(e.target.value)
-    setError(false)
+    setError(null)
   }
 
   const handleCreateTask = async (e: any) => {
-    if (validURL(url)) {
-      if (privateRepo) {
-        window.location.href = `${api.API_URL}/authorize/github/private/?url=${encodeURIComponent(url)}&token=${Auth.getToken()}`
-        return
-      }
-      try {
-        await onCreate({
-          private: !!privateRepo,
-          not_listed: !!notListed,
-          url: url,
-          provider: provider
-        })
-      } catch (e) {
-        console.error(e)
-      }
-    } else {
-      setError(true)
+    e?.preventDefault?.()
+    // Catch repository links (and other non-issue URLs) here, before any request,
+    // so the user stays in this dialog with an explanation instead of landing on an empty issue page.
+    const problem = getIssueUrlProblem(url, provider)
+    if (problem) {
+      setError(problem)
+      return
+    }
+    if (privateRepo) {
+      window.location.href = `${api.API_URL}/authorize/github/private/?url=${encodeURIComponent(
+        url
+      )}&token=${Auth.getToken()}`
+      return
+    }
+    try {
+      await onCreate({
+        private: !!privateRepo,
+        not_listed: !!notListed,
+        url: url,
+        provider: provider
+      })
+    } catch (e) {
+      console.error(e)
     }
   }
 
@@ -84,9 +82,9 @@ const ImportIssueDialog = ({ user, open, onClose, onCreate }) => {
               />
             </Typography>
           </DialogContentText>
-          <FullWidthFormControl error={error}>
+          <FullWidthFormControl error={!!error}>
             <TextField
-              error={error}
+              error={!!error}
               onChange={onChange}
               autoFocus
               margin="dense"
@@ -139,11 +137,18 @@ const ImportIssueDialog = ({ user, open, onClose, onCreate }) => {
             </ProvidersWrapper>
 
             {error && (
-              <FormHelperText error={error}>
-                <FormattedMessage
-                  id="task.actions.insert.novalid"
-                  defaultMessage="This is not a valid URL"
-                />
+              <FormHelperText error>
+                {error === 'not_an_issue' ? (
+                  <FormattedMessage
+                    id="task.actions.insert.notAnIssue"
+                    defaultMessage="This link isn't an issue. Open the issue you want to fund and paste its link, for example https://github.com/owner/repo/issues/123."
+                  />
+                ) : (
+                  <FormattedMessage
+                    id="task.actions.insert.novalid"
+                    defaultMessage="This is not a valid URL"
+                  />
+                )}
               </FormHelperText>
             )}
           </FullWidthFormControl>

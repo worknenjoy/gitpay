@@ -17,6 +17,7 @@ import {
 import DialogTitle from '../dialog-title/dialog-title'
 import logoGithub from 'images/github-logo.png'
 import logoBitbucket from 'images/bitbucket-logo.png'
+import { getIssueUrlProblem, IssueUrlProblem } from '../../../../../utils/issue-url'
 
 type ImportIssueDialogProps = {
   open: boolean
@@ -25,7 +26,7 @@ type ImportIssueDialogProps = {
 }
 
 const ImportIssueDialog = ({ open, onClose, onImport }: ImportIssueDialogProps) => {
-  const [error, setError] = useState(false)
+  const [error, setError] = useState<IssueUrlProblem | 'failed'>(null)
   const [url, setUrl] = useState('')
   const [provider, setProvider] = useState('github')
   const [privateRepo, setPrivateRepo] = useState(false)
@@ -33,14 +34,21 @@ const ImportIssueDialog = ({ open, onClose, onImport }: ImportIssueDialogProps) 
 
   const onChange = (e: any) => {
     setUrl(e.target.value)
-    setError(false)
+    setError(null)
   }
 
   const handleCreateTask = async (e: any) => {
+    e?.preventDefault?.()
+    // Catch repository links (and other non-issue URLs) before any request is sent.
+    const problem = getIssueUrlProblem(url, provider)
+    if (problem) {
+      setError(problem)
+      return
+    }
     try {
       await onImport({ url, privateRepo, notListed, provider })
     } catch (e) {
-      setError(true)
+      setError('failed')
       console.error(e)
     }
   }
@@ -64,9 +72,9 @@ const ImportIssueDialog = ({ open, onClose, onImport }: ImportIssueDialogProps) 
               />
             </Typography>
           </DialogContentText>
-          <FormControl style={{ width: '100%' }} error={error}>
+          <FormControl style={{ width: '100%' }} error={!!error}>
             <TextField
-              error={error}
+              error={!!error}
               onChange={onChange}
               autoFocus
               margin="dense"
@@ -120,11 +128,18 @@ const ImportIssueDialog = ({ open, onClose, onImport }: ImportIssueDialogProps) 
             </div>
 
             {error && (
-              <FormHelperText error={error}>
-                <FormattedMessage
-                  id="task.actions.insert.novalid"
-                  defaultMessage="This is not a valid URL"
-                />
+              <FormHelperText error>
+                {error === 'not_an_issue' ? (
+                  <FormattedMessage
+                    id="task.actions.insert.notAnIssue"
+                    defaultMessage="This link isn't an issue. Open the issue you want to fund and paste its link, for example https://github.com/owner/repo/issues/123."
+                  />
+                ) : (
+                  <FormattedMessage
+                    id="task.actions.insert.novalid"
+                    defaultMessage="This is not a valid URL"
+                  />
+                )}
               </FormHelperText>
             )}
           </FormControl>

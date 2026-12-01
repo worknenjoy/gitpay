@@ -1472,6 +1472,7 @@
   "task.actions.import.pullRequest.description": "Get paid for a merged PR you authored",
   "task.actions.insert.label": "Insert",
   "task.actions.insert.new": "Insert a new task",
+  "task.actions.insert.notAnIssue": "This link isn't an issue. Open the issue you want to fund and paste its link, for example https://github.com/owner/repo/issues/123.",
   "task.actions.insert.novalid": "This is not a valid URL",
   "task.actions.insert.subheading": "Paste the url of an incident of Github or Bitbucket",
   "task.actions.menu.user.account": "Account",
