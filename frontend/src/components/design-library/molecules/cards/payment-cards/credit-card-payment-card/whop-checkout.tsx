@@ -28,12 +28,11 @@ const WhopCheckout = (props: any) => {
   const { task, price, formatedPrice, user, createOrder, onClose, addNotification, plan } = props
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const [session, setSession] =
-    useState<{
-      orderId?: number
-      sessionId?: string
-      paymentUrl?: string
-    } | null>(null)
+  const [session, setSession] = useState<{
+    orderId?: number
+    sessionId?: string
+    paymentUrl?: string
+  } | null>(null)
 
   const taskId = task?.id || task?.data?.id
   const displayPrice =
