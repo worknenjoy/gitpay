@@ -112,7 +112,7 @@ module.exports.defaultEmailTemplate = (content) => `
                     <span class="apple-link" style="color: #9a9ea6; font-size: 16px; text-align: center;">
                       https://gitpay.me (Web) <br />
                       contact@gitpay.me (Email) <br />
-                      Worknenjoy Inc. (Company) <br />
+                      Alexandre Magno Consulting, CVR 46435508 (Company) <br />
                     </span>
                     <br> Don't like these emails? <a href="https://gitpay.me/#/profile/user-account/settings" style="text-decoration: underline; color: #9a9ea6; font-size: 16px; text-align: center;">Change your e-mail notification settings in your account</a>.
                   </td>

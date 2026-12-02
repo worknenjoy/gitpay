@@ -14,7 +14,7 @@ ${i18n.__('mail.sign.team')}
 <p>
 https://gitpay.me (Web) <br />
 contact@gitpay.me (Email) <br />
-Worknenjoy Inc. (Company) <br />
+Alexandre Magno Consulting, CVR 46435508 (Company) <br />
 </p>
 `
   },

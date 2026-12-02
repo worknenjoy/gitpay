@@ -24,7 +24,6 @@ import TermsOfService from '../../../../molecules/content/terms/terms-of-service
 import CookiePolicy from '../../../../molecules/content/terms/cookie-policy/cookie-policy'
 
 import logoCompleteGray from 'images/logo-complete-gray.png'
-import logoWorknEnjoy from 'images/worknenjoy-logo.png'
 
 const Bottom = ({ info, getInfo }) => {
   const history = useHistory()
@@ -98,27 +97,16 @@ const Bottom = ({ info, getInfo }) => {
               <SubscribeForm render />
             </SubscribeFromWrapper>
             <div style={{ float: 'right' }}>
-              <BaseFooter style={{ display: 'flex', alignItems: 'center' }}>
+              <BaseFooter
+                style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end' }}
+              >
                 <div>
                   <LogoImg src={logoCompleteGray} width="100" />
                 </div>
-                <Typography
-                  component="span"
-                  style={{
-                    marginLeft: 10,
-                    marginRight: 10,
-                    display: 'inline-block'
-                  }}
-                >
-                  <FormattedMessage id="bottom.company.org" defaultMessage="is part of" />
-                </Typography>
-                <a href="http://worknenjoy.com" target="_blank" rel="noreferrer">
-                  <LogoImg src={logoWorknEnjoy} width="100" />
-                </a>
               </BaseFooter>
               <div style={{ textAlign: 'right' }}>
                 <Typography variant={'caption'} component="span">
-                  <a href="http://worknenjoy.com">worknenjoy, Inc.</a> <br />
+                  © Alexandre Magno Consulting · CVR 46435508
                 </Typography>
               </div>
             </div>
