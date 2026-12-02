@@ -123,7 +123,7 @@
     "inngest": "3.54.2",
     "intl": "^1.2.5",
     "invert-color": "^2.0.0",
-    "ip": "^1.1.5",
+    "ip": "^2.0.1",
     "jquery": "^3.4.1",
     "jsonwebtoken": "^9.0.0",
     "mailchimp-api-v3": "^1.12.1",
