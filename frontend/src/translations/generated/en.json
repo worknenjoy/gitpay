@@ -968,7 +968,7 @@
   "issue.transfer.card.id": "Transfer id: {value}",
   "issue.visibility.change": "Change visibility",
   "issue.visibility.private": "Private",
-  "issue.visibility.private.description": "Imported as private. Hidden from Explore and search.",
+  "issue.visibility.private.description": "Hidden from Explore and search. Share the link only with people you invite.",
   "issue.visibility.public": "Public",
   "issue.visibility.public.description": "Listed in Explore and search. Anyone can find it.",
   "issue.visibility.unlisted": "Not listed",

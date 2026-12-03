@@ -24,6 +24,7 @@ import {
   getDeadlineInfo,
   getGithubInfo,
   getIssueVisibility,
+  visibilityToTaskFields,
   isBountyLocked,
   getClosedReason
 } from 'design-library/organisms/layouts/page-layouts/issue-page-layout/issue-page.helpers'
@@ -159,7 +160,7 @@ const IssueSidebar = ({
         visibility={getIssueVisibility(taskData)}
         onVisibilityChange={
           issueAuthor
-            ? (value) => updateTask({ id: taskData.id, not_listed: value === 'unlisted' })
+            ? (value) => updateTask({ id: taskData.id, ...visibilityToTaskFields(value) })
             : undefined
         }
         deadline={getDeadlineInfo(taskData.deadline)}

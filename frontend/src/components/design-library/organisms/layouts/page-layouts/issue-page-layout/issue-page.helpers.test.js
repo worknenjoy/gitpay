@@ -4,6 +4,7 @@ import {
   getPaymentTiming,
   getPaymentMethod,
   getIssueVisibility,
+  visibilityToTaskFields,
   getDeadlineInfo,
   getGithubInfo,
   getImporter,
@@ -96,6 +97,20 @@ describe('issue page helpers', () => {
       expect(getPaymentTiming([payments[1]])).toBe('later')
       expect(getPaymentTiming([payments[0]])).toBe('advance')
       expect(getPaymentTiming([])).toBe('advance')
+    })
+  })
+
+  describe('visibilityToTaskFields', () => {
+    it('maps each visibility to the private and not_listed fields', () => {
+      expect(visibilityToTaskFields('public')).toEqual({ private: false, not_listed: false })
+      expect(visibilityToTaskFields('unlisted')).toEqual({ private: false, not_listed: true })
+      expect(visibilityToTaskFields('private')).toEqual({ private: true, not_listed: true })
+    })
+
+    it('round-trips through getIssueVisibility', () => {
+      ;['public', 'unlisted', 'private'].forEach((v) =>
+        expect(getIssueVisibility(visibilityToTaskFields(v))).toBe(v)
+      )
     })
   })
 

@@ -36,18 +36,17 @@ const IssueVisibilityMenu = ({ value, onChange, defaultOpen }: IssueVisibilityMe
         id: 'issue.visibility.unlisted.description',
         defaultMessage: 'Hidden from Explore and search. Anyone with the link can open it.'
       })
+    },
+    {
+      id: 'private',
+      label: intl.formatMessage({ id: 'issue.visibility.private', defaultMessage: 'Private' }),
+      description: intl.formatMessage({
+        id: 'issue.visibility.private.description',
+        defaultMessage:
+          'Hidden from Explore and search. Share the link only with people you invite.'
+      })
     }
   ]
-  // Set when the issue was imported as private. It also changes how the issue syncs with
-  // GitHub, so it is shown here but not switchable from this menu.
-  const privateOption = {
-    id: 'private' as IssueVisibility,
-    label: intl.formatMessage({ id: 'issue.visibility.private', defaultMessage: 'Private' }),
-    description: intl.formatMessage({
-      id: 'issue.visibility.private.description',
-      defaultMessage: 'Imported as private. Hidden from Explore and search.'
-    })
-  }
   const icon = (id: IssueVisibility) =>
     id === 'private' ? (
       <PrivateIcon fontSize="small" />
@@ -56,14 +55,11 @@ const IssueVisibilityMenu = ({ value, onChange, defaultOpen }: IssueVisibilityMe
     ) : (
       <UnlistedIcon fontSize="small" />
     )
-  const current =
-    value === 'private'
-      ? privateOption
-      : options.find((option) => option.id === value) || options[0]
+  const current = options.find((option) => option.id === value) || options[0]
 
-  if (!onChange || value === 'private') {
+  if (!onChange) {
     return (
-      <ReadOnly title={value === 'private' ? privateOption.description : undefined}>
+      <ReadOnly title={current.description}>
         {icon(current.id)}
         {current.label}
       </ReadOnly>
