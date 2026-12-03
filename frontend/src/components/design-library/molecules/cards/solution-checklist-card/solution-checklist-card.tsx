@@ -32,7 +32,7 @@ const LABELS: Record<
     warning: (
       <FormattedMessage
         id="solutionCheck.bounty.none"
-        defaultMessage="No bounty yet · you can request payment below"
+        defaultMessage="No bounty yet · you can't request payment yet"
       />
     )
   },
