@@ -14,3 +14,4 @@ export const Public: Story = { args: { value: 'public', onChange: () => {} } }
 export const NotListed: Story = { args: { value: 'unlisted', onChange: () => {} } }
 export const Open: Story = { args: { value: 'public', onChange: () => {}, defaultOpen: true } }
 export const ReadOnly: Story = { args: { value: 'public' } }
+export const Private: Story = { args: { value: 'private', onChange: () => {} } }

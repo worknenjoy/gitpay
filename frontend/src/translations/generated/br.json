@@ -967,6 +967,8 @@
   "issue.solve.step.send": "",
   "issue.transfer.card.id": "",
   "issue.visibility.change": "",
+  "issue.visibility.private": "",
+  "issue.visibility.private.description": "",
   "issue.visibility.public": "",
   "issue.visibility.public.description": "",
   "issue.visibility.unlisted": "",

@@ -3,12 +3,13 @@ import { useIntl } from 'react-intl'
 import {
   VisibilityOutlined as PublicIcon,
   VisibilityOffOutlined as UnlistedIcon,
+  LockOutlined as PrivateIcon,
   ExpandMore as ChevronIcon
 } from '@mui/icons-material'
 import ActionsMenu from 'design-library/molecules/menus/actions-menu/actions-menu'
 import { Trigger, ReadOnly } from './issue-visibility-menu.styles'
 
-export type IssueVisibility = 'public' | 'unlisted'
+export type IssueVisibility = 'public' | 'unlisted' | 'private'
 
 type IssueVisibilityMenuProps = {
   value: IssueVisibility
@@ -37,13 +38,32 @@ const IssueVisibilityMenu = ({ value, onChange, defaultOpen }: IssueVisibilityMe
       })
     }
   ]
+  // Set when the issue was imported as private. It also changes how the issue syncs with
+  // GitHub, so it is shown here but not switchable from this menu.
+  const privateOption = {
+    id: 'private' as IssueVisibility,
+    label: intl.formatMessage({ id: 'issue.visibility.private', defaultMessage: 'Private' }),
+    description: intl.formatMessage({
+      id: 'issue.visibility.private.description',
+      defaultMessage: 'Imported as private. Hidden from Explore and search.'
+    })
+  }
   const icon = (id: IssueVisibility) =>
-    id === 'public' ? <PublicIcon fontSize="small" /> : <UnlistedIcon fontSize="small" />
-  const current = options.find((option) => option.id === value) || options[0]
+    id === 'private' ? (
+      <PrivateIcon fontSize="small" />
+    ) : id === 'public' ? (
+      <PublicIcon fontSize="small" />
+    ) : (
+      <UnlistedIcon fontSize="small" />
+    )
+  const current =
+    value === 'private'
+      ? privateOption
+      : options.find((option) => option.id === value) || options[0]
 
-  if (!onChange) {
+  if (!onChange || value === 'private') {
     return (
-      <ReadOnly>
+      <ReadOnly title={value === 'private' ? privateOption.description : undefined}>
         {icon(current.id)}
         {current.label}
       </ReadOnly>

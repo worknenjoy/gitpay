@@ -104,6 +104,13 @@ describe('issue page helpers', () => {
       expect(getIssueVisibility({ not_listed: true })).toBe('unlisted')
       expect(getIssueVisibility({ not_listed: false })).toBe('public')
     })
+
+    it('shows private issues as private, even when not_listed is false', () => {
+      expect(getIssueVisibility({ private: true, not_listed: false })).toBe('private')
+      expect(getIssueVisibility({ private: true, not_listed: true })).toBe('private')
+      expect(getIssueVisibility({ private: false, not_listed: true })).toBe('unlisted')
+      expect(getIssueVisibility({ private: null, not_listed: null })).toBe('public')
+    })
   })
 
   describe('getDeadlineInfo', () => {
