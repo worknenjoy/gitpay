@@ -384,12 +384,15 @@ describe('Task CRUD', () => {
       .post('/login/oauth/access_token/', { code: 'eb518274e906c68580f7' })
       .basicAuth({ user: secrets.github.id, pass: secrets.github.secret })
       .reply(200, { access_token: 'e72e16c7e42f292c6912e7710c838347ae178b4a' })
-    nock('https://api.github.com')
+    // A private repo is only readable with the user's OAuth token
+    nock('https://api.github.com', {
+      reqheaders: { authorization: 'token e72e16c7e42f292c6912e7710c838347ae178b4a' }
+    })
       .get('/repos/alexanmtz/festifica/issues/1')
-      .query(true)
-      .reply(200, sampleIssue.issue)
+      .reply(200, getSingleIssue.issue)
+      .get('/repos/alexanmtz/festifica/languages')
+      .reply(200, { JavaScript: 100 })
       .get('/users/alexanmtz')
-      .query({ client_id: secrets.github.id, client_secret: secrets.github.secret })
       .reply(200, { email: 'test@gmail.com' })
 
     const registerRes = await agent
@@ -413,6 +416,44 @@ describe('Task CRUD', () => {
     expect(callbackRes.headers.location).to.equal(
       `${process.env.FRONTEND_HOST}/#/task/${createdTask.id}`
     )
+    expect(createdTask.private).to.equal(true)
+    expect(createdTask.not_listed).to.equal(true)
+    expect(createdTask.token).to.not.exist
+  })
+
+  it('should import a private task even when the repo owner has no public email', async () => {
+    nock('https://github.com')
+      .post('/login/oauth/access_token/', { code: 'eb518274e906c68580f7' })
+      .basicAuth({ user: secrets.github.id, pass: secrets.github.secret })
+      .reply(200, { access_token: 'e72e16c7e42f292c6912e7710c838347ae178b4a' })
+    nock('https://api.github.com')
+      .get('/repos/alexanmtz/festifica/issues/1')
+      .reply(200, getSingleIssue.issue)
+      .get('/repos/alexanmtz/festifica/languages')
+      .reply(200, {})
+      .get('/users/alexanmtz')
+      .reply(200, { email: null })
+
+    // Someone else already on Gitpay must not become a member of this task
+    await agent.post('/auth/register').send({ email: 'first@gmail.com', password: 'teste' })
+    const registerRes = await agent
+      .post('/auth/register')
+      .send({ email: 'owner-no-email@gmail.com', password: 'teste' })
+      .expect(200)
+    const userId = registerRes.body.id
+
+    const callbackRes = await agent
+      .get('/callback/github/private/')
+      .query({ code: 'eb518274e906c68580f7', state: privateTaskState(userId) })
+      .expect(302)
+
+    const createdTask = await models.Task.findOne({ where: { userId } })
+    expect(createdTask).to.exist
+    expect(callbackRes.headers.location).to.equal(
+      `${process.env.FRONTEND_HOST}/#/task/${createdTask.id}`
+    )
+    const members = await models.Member.findAll({ where: { taskId: createdTask.id } })
+    expect(members).to.have.length(0)
   })
 
   it('should not create a private task for a userId passed in the query without a valid state', async () => {

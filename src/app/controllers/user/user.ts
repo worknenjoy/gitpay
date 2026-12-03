@@ -196,10 +196,14 @@ export const createPrivateTask = async (req: any, res: any) => {
         const taskResult = await task.taskBuilds({
           provider: 'github',
           private: true,
+          not_listed: true,
           userId,
           url,
           token: response.access_token
         })
+        if (!taskResult || !taskResult.id) {
+          return redirectPrivateTaskError('We could not read this issue on GitHub.')
+        }
         res.redirect(`${process.env.FRONTEND_HOST}/#/task/${taskResult.id}`)
         // return res.send(data)
       } catch (error: any) {

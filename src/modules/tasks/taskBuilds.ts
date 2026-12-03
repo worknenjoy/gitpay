@@ -11,7 +11,27 @@ import { parseAndValidateIssueUrl } from '../../utils/issue/parse-and-validate-i
 
 const currentModels = models as any
 
-export async function taskBuilds(taskParameters: any) {
+async function addRepoOwnerAsMember(task: any, userOrCompany: string, token?: string) {
+  const role = await roleExists({ name: 'company_owner' })
+  if (!role || !role.dataValues || !role.dataValues.id) return
+  const userInfo = (await GithubConnect({
+    uri: `https://api.github.com/users/${userOrCompany}`,
+    token
+  })) as any
+  // Most GitHub profiles have no public email. userExists({}) would match any user.
+  if (!userInfo || !userInfo.email) return
+  const userExist = await userExists({ email: userInfo.email })
+  if (userExist && userExist.dataValues && userExist.dataValues.id) {
+    await task.createMember({
+      userId: userExist.dataValues.id,
+      roleId: role.dataValues.id
+    })
+  }
+}
+
+export async function taskBuilds(params: any) {
+  // The OAuth token (private-repo import) is only used to read from GitHub, never saved.
+  const { token, ...taskParameters } = params || {}
   const repoUrl = taskParameters.url
   const provider = taskParameters.provider
   const { userOrCompany, projectName, issueId } = parseAndValidateIssueUrl(repoUrl, provider)
@@ -25,9 +45,9 @@ export async function taskBuilds(taskParameters: any) {
     case 'github': {
       uri = `https://api.github.com/repos/${userOrCompany}/${projectName}/issues/${issueId}`
 
-      const response = await GithubConnect({ uri })
+      const response = await GithubConnect({ uri, token })
 
-      if (!response && !response.title) return false
+      if (!response || !response.title) return false
       const issueDataJsonGithub = response as any
       if (!taskParameters.title) taskParameters.title = issueDataJsonGithub.title
       if (!taskParameters.description) taskParameters.description = issueDataJsonGithub.body
@@ -35,7 +55,7 @@ export async function taskBuilds(taskParameters: any) {
       const programmingLanguagesUri = `https://api.github.com/repos/${userOrCompany}/${projectName}/languages`
       let programmingLanguagesResponse = {}
       try {
-        programmingLanguagesResponse = await GithubConnect({ uri: programmingLanguagesUri })
+        programmingLanguagesResponse = await GithubConnect({ uri: programmingLanguagesUri, token })
       } catch (e) {
         programmingLanguagesResponse = {}
       }
@@ -45,40 +65,39 @@ export async function taskBuilds(taskParameters: any) {
       const p = await project(userOrCompany, projectName, userId, 'github')
       const task = await p.createTask(taskParameters)
 
-      for (const language of languages) {
-        // Check if the language exists
-        let programmingLanguage = await currentModels.ProgrammingLanguage.findOne({
-          where: { name: language }
-        })
+      // Languages are extra project info; the task is already saved.
+      try {
+        for (const language of languages) {
+          // Check if the language exists
+          let programmingLanguage = await currentModels.ProgrammingLanguage.findOne({
+            where: { name: language }
+          })
 
-        // If it doesn't exist, create it
-        if (!programmingLanguage) {
-          programmingLanguage = await currentModels.ProgrammingLanguage.create({
-            name: language
+          // If it doesn't exist, create it
+          if (!programmingLanguage) {
+            programmingLanguage = await currentModels.ProgrammingLanguage.create({
+              name: language
+            })
+          }
+
+          // Associate the programming language with the task
+          await currentModels.ProjectProgrammingLanguage.create({
+            projectId: task.ProjectId,
+            programmingLanguageId: programmingLanguage.id
           })
         }
-
-        // Associate the programming language with the task
-        await currentModels.ProjectProgrammingLanguage.create({
-          projectId: task.ProjectId,
-          programmingLanguageId: programmingLanguage.id
-        })
+      } catch (e) {
+        // eslint-disable-next-line no-console
+        console.log('Could not save the project languages', e)
       }
 
-      const role = await roleExists({ name: 'company_owner' })
-      if (role.dataValues && role.dataValues.id) {
-        const userURI = `https://api.github.com/users/${userOrCompany}`
-        const userInfo = await GithubConnect({ uri: userURI })
-        const userInfoJSON = userInfo as any
-        const userExist = userExists && (await userExists({ email: userInfoJSON.email }))
-        if (userExist && userExist.dataValues && userExist.dataValues.id) {
-          await task.createMember({
-            userId: userExist.dataValues.id,
-            roleId: role.dataValues.id
-          })
-        } else {
-          // send an email
-        }
+      // Adding the repo owner as a member is a nice-to-have: the task is already saved,
+      // so a failure here must not turn a successful import into an error.
+      try {
+        await addRepoOwnerAsMember(task, userOrCompany, token)
+      } catch (e) {
+        // eslint-disable-next-line no-console
+        console.log('Could not add the repository owner as a member', e)
       }
 
       const taskData = task.dataValues
@@ -88,7 +107,8 @@ export async function taskBuilds(taskParameters: any) {
         TaskMail.new(userData, taskData)
       }
 
-      issueAddedComment(task)
+      // A private issue stays off GitHub: no public "bounty added" comment.
+      if (!taskData.private) issueAddedComment(task)
       await notifyNewIssue(taskData, userData)
 
       return { ...taskData, ProjectId: taskData.ProjectId }

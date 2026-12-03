@@ -93,7 +93,7 @@ export async function taskFetch(taskParams: any) {
         }).catch((e: any) => {})
 
         const role = await roleExists({ name: 'company_owner' })
-        if (role.dataValues && role.dataValues.id) {
+        if (role && role.dataValues && role.dataValues.id) {
           const userInfo = await requestPromise({
             uri: `https://api.github.com/users/${userOrCompany}?client_id=${githubClientId}&client_secret=${githubClientSecret}`,
             headers: {
@@ -101,7 +101,8 @@ export async function taskFetch(taskParams: any) {
             }
           })
           const userInfoJSON = JSON.parse(userInfo)
-          const userExist = userExists && (await userExists({ email: userInfoJSON.email }))
+          // No public email on most GitHub profiles: userExists({}) would match any user.
+          const userExist = userInfoJSON.email && (await userExists({ email: userInfoJSON.email }))
           if (userExist && userExist.dataValues && userExist.dataValues.id) {
             const memberExist = await memberExists({
               userId: userExist.dataValues.id,
