@@ -4,6 +4,7 @@ import {
   getPaymentTiming,
   getPaymentMethod,
   getIssueVisibility,
+  visibilityToTaskFields,
   getDeadlineInfo,
   getGithubInfo,
   getImporter,
@@ -99,10 +100,31 @@ describe('issue page helpers', () => {
     })
   })
 
+  describe('visibilityToTaskFields', () => {
+    it('maps each visibility to the private and not_listed fields', () => {
+      expect(visibilityToTaskFields('public')).toEqual({ private: false, not_listed: false })
+      expect(visibilityToTaskFields('unlisted')).toEqual({ private: false, not_listed: true })
+      expect(visibilityToTaskFields('private')).toEqual({ private: true, not_listed: true })
+    })
+
+    it('round-trips through getIssueVisibility', () => {
+      ;['public', 'unlisted', 'private'].forEach((v) =>
+        expect(getIssueVisibility(visibilityToTaskFields(v))).toBe(v)
+      )
+    })
+  })
+
   describe('getIssueVisibility', () => {
     it('reads not_listed', () => {
       expect(getIssueVisibility({ not_listed: true })).toBe('unlisted')
       expect(getIssueVisibility({ not_listed: false })).toBe('public')
+    })
+
+    it('shows private issues as private, even when not_listed is false', () => {
+      expect(getIssueVisibility({ private: true, not_listed: false })).toBe('private')
+      expect(getIssueVisibility({ private: true, not_listed: true })).toBe('private')
+      expect(getIssueVisibility({ private: false, not_listed: true })).toBe('unlisted')
+      expect(getIssueVisibility({ private: null, not_listed: null })).toBe('public')
     })
   })
 

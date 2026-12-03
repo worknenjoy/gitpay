@@ -9,7 +9,7 @@
 export type PaymentMethod = 'card' | 'invoice' | 'wallet' | 'paypal'
 export type BountyPaymentState = 'paid' | 'pledged' | 'pending'
 export type PaymentTiming = 'advance' | 'later' | 'flex'
-export type IssueVisibility = 'public' | 'unlisted'
+export type IssueVisibility = 'public' | 'unlisted' | 'private'
 export type ChecklistState = 'checked' | 'failed' | 'warning'
 
 export type Person = {
@@ -168,7 +168,15 @@ export const getPaymentTiming = (payments: BountyPayment[]): PaymentTiming => {
 }
 
 export const getIssueVisibility = (taskData: any): IssueVisibility =>
-  taskData?.not_listed ? 'unlisted' : 'public'
+  taskData?.private ? 'private' : taskData?.not_listed ? 'unlisted' : 'public'
+
+/** Fields to save for a visibility choice. Private also sets not_listed so it stays hidden anywhere only not_listed is checked. */
+export const visibilityToTaskFields = (
+  visibility: IssueVisibility
+): { private: boolean; not_listed: boolean } => ({
+  private: visibility === 'private',
+  not_listed: visibility !== 'public'
+})
 
 export const getDeadlineInfo = (
   deadline: string | Date | null | undefined,

@@ -3,12 +3,13 @@ import { useIntl } from 'react-intl'
 import {
   VisibilityOutlined as PublicIcon,
   VisibilityOffOutlined as UnlistedIcon,
+  LockOutlined as PrivateIcon,
   ExpandMore as ChevronIcon
 } from '@mui/icons-material'
 import ActionsMenu from 'design-library/molecules/menus/actions-menu/actions-menu'
 import { Trigger, ReadOnly } from './issue-visibility-menu.styles'
 
-export type IssueVisibility = 'public' | 'unlisted'
+export type IssueVisibility = 'public' | 'unlisted' | 'private'
 
 type IssueVisibilityMenuProps = {
   value: IssueVisibility
@@ -35,15 +36,30 @@ const IssueVisibilityMenu = ({ value, onChange, defaultOpen }: IssueVisibilityMe
         id: 'issue.visibility.unlisted.description',
         defaultMessage: 'Hidden from Explore and search. Anyone with the link can open it.'
       })
+    },
+    {
+      id: 'private',
+      label: intl.formatMessage({ id: 'issue.visibility.private', defaultMessage: 'Private' }),
+      description: intl.formatMessage({
+        id: 'issue.visibility.private.description',
+        defaultMessage:
+          'Hidden from Explore and search. Share the link only with people you invite.'
+      })
     }
   ]
   const icon = (id: IssueVisibility) =>
-    id === 'public' ? <PublicIcon fontSize="small" /> : <UnlistedIcon fontSize="small" />
+    id === 'private' ? (
+      <PrivateIcon fontSize="small" />
+    ) : id === 'public' ? (
+      <PublicIcon fontSize="small" />
+    ) : (
+      <UnlistedIcon fontSize="small" />
+    )
   const current = options.find((option) => option.id === value) || options[0]
 
   if (!onChange) {
     return (
-      <ReadOnly>
+      <ReadOnly title={current.description}>
         {icon(current.id)}
         {current.label}
       </ReadOnly>
