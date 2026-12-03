@@ -371,4 +371,37 @@ describe('POST /order with plan', () => {
     })
     expect(wallet.balance).to.equal('1659.00')
   })
+  const walletOrderWith = async (topUp: number, amount: number) => {
+    const user = await registerAndLogin(agent)
+    const newWallet = await WalletFactory({ name: 'Test Wallet', balance: 0, userId: user.body.id })
+    await WalletOrderFactory({ walletId: newWallet.id, amount: topUp, status: 'paid' })
+    const task = await TaskFactory({ url: 'https://foo', userId: user.body.id })
+    const res = await agent
+      .post('/orders')
+      .send({
+        walletId: newWallet.id,
+        currency: 'usd',
+        amount,
+        provider: 'wallet',
+        source_type: 'wallet-funds',
+        userId: user.body.id,
+        taskId: task.id
+      })
+      .set('Authorization', user.headers.authorization)
+    const wallet = await models.Wallet.findOne({ where: { userId: user.body.id } })
+    return { res, wallet }
+  }
+
+  it('should pay a wallet order when the balance covers the amount plus the 8% fee', async () => {
+    const { res, wallet } = await walletOrderWith(54, 50)
+    expect(res.statusCode).to.equal(200)
+    expect(res.body.status).to.equal('succeeded')
+    expect(wallet.balance).to.equal('0.00')
+  })
+
+  it('should refuse a wallet order when the balance covers the amount but not the fee', async () => {
+    const { res, wallet } = await walletOrderWith(50, 50)
+    expect(res.statusCode).to.not.equal(200)
+    expect(wallet.balance).to.equal('50.00')
+  })
 })

@@ -300,11 +300,14 @@ export async function orderBuilds(orderParameters: OrderBuildsParams) {
     // The balance field is updated by the hook after findOne
     // Convert to Decimal for comparison (balance is a string after hook processing)
     const currentBalance = new Decimal(wallet.balance || '0.00')
-    const enoughBalance = currentBalance.greaterThanOrEqualTo(new Decimal(orderParameters.amount))
+    // Wallet.spendBalance takes amount + 8% fee (no fee from 5000), so check against that total.
+    const walletAmount = new Decimal(orderParameters.amount)
+    const walletTotal = walletAmount.times(walletAmount.greaterThanOrEqualTo(5000) ? 1 : 1.08)
+    const enoughBalance = currentBalance.greaterThanOrEqualTo(walletTotal.toDecimalPlaces(2))
 
     if (!enoughBalance) {
       throw new Error(
-        `Not enough balance. current: ${currentBalance}, amount: ${orderParameters.amount}`
+        `Not enough balance. current: ${currentBalance}, amount: ${orderParameters.amount}, total with fee: ${walletTotal.toFixed(2)}`
       )
     }
 

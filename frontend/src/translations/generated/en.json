@@ -319,7 +319,6 @@
   "actions.task.payment.plan.opensource": "Open Source",
   "actions.task.payment.plan.opensource.info": "For Open Source Project",
   "actions.task.payment.plan.percentagefee": "{fee}% fee",
-  "actions.task.payment.plan.private": "Private",
   "actions.task.payment.transfer.sucess": "The transfer was completed successfully!",
   "actions.task.report.error": "Error in reporting task",
   "actions.task.report.success": "Task successfully reported",
