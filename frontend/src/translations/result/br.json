@@ -1431,7 +1431,7 @@
   "skip": "Pular",
   "solutionCheck.author": "Você é o autor deste pull request no GitHub",
   "solutionCheck.bounty": "A recompensa está disponível",
-  "solutionCheck.bounty.none": "Nenhuma recompensa ainda · você pode solicitar o pagamento abaixo",
+  "solutionCheck.bounty.none": "No bounty yet · you can't request payment yet",
   "solutionCheck.connected": "Você está conectado ao GitHub",
   "solutionCheck.issueClosed": "O problema está fechado no GitHub",
   "solutionCheck.merged": "O pull request foi mesclado",
