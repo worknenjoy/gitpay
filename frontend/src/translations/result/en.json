@@ -1431,7 +1431,7 @@
   "skip": "Skip",
   "solutionCheck.author": "You're the author of this pull request on GitHub",
   "solutionCheck.bounty": "The bounty is available",
-  "solutionCheck.bounty.none": "No bounty yet · you can request payment below",
+  "solutionCheck.bounty.none": "No bounty yet · you can't request payment yet",
   "solutionCheck.connected": "You're connected to GitHub",
   "solutionCheck.issueClosed": "The issue is closed on GitHub",
   "solutionCheck.merged": "The pull request was merged",
