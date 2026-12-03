@@ -1,6 +1,6 @@
 import React from 'react'
 import { LinkButton, LabelButton, LinkButtonsListStyled } from './TopbarStyles'
-import useMainNavItems from '../../../../../../hooks/use-main-nav-items'
+import useMainNavItems, { MainNavItem } from '../../../../../../hooks/use-main-nav-items'
 import { useHistory } from 'react-router'
 
 type TopbarMenuProps = {
@@ -11,9 +11,13 @@ export const TopbarMenu = ({ onClick }: TopbarMenuProps) => {
   const menuItems = useMainNavItems()
   const history = useHistory()
 
-  const handleClick = (itemClick: { path?: string }) => {
+  const handleClick = (item: MainNavItem) => {
     onClick?.()
-    if (itemClick.path) history.push(itemClick.path)
+    if (item.external && item.href) {
+      window.open(item.href, '_blank', 'noopener,noreferrer')
+      return
+    }
+    if (item.path) history.push(item.path)
   }
 
   return (
