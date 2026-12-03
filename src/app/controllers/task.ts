@@ -39,6 +39,11 @@ export const createTask = async (req: any, res: any) => {
     // Not a link to a single issue (e.g. a repository URL). Used to answer 200 with `{}`
     // (an Error serializes to an empty object), which the UI took as a successful import
     // and opened /task/undefined, where "Add bounty" charged for no issue.
+    // Not readable without signing in (private repo): the UI sends the user to GitHub.
+    if (error?.name === 'GithubAccessRequiredError') {
+      res.status(403).send({ error: error.code, message: error.message })
+      return
+    }
     if (error?.name === 'InvalidIssueUrlError') {
       res.status(400).send({ error: error.code, message: error.message })
       return

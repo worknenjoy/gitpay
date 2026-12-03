@@ -17,13 +17,7 @@ import {
 } from '@mui/material'
 import logoGithub from 'images/github-logo.png'
 import logoBitbucket from 'images/bitbucket-logo.png'
-import api from '../../../../../../consts'
-import Auth from '../../../../../../modules/auth'
-import {
-  getIssueUrlProblem,
-  IssueUrlProblem,
-  needsGithubAccessToImport
-} from '../../../../../../utils/issue-url'
+import { getIssueUrlProblem, IssueUrlProblem } from '../../../../../../utils/issue-url'
 import {
   FullWidthFormControl,
   ProvidersWrapper,
@@ -52,14 +46,8 @@ const ImportIssueDialog = ({ user, open, onClose, onCreate }) => {
       setError(problem)
       return
     }
-    // Only a private GitHub repo needs the GitHub sign-in (repo access). A public issue marked
-    // private is imported normally and just hidden on Gitpay.
-    if (privateRepo && (await needsGithubAccessToImport(url, provider))) {
-      window.location.href = `${api.API_URL}/authorize/github/private/?url=${encodeURIComponent(
-        url
-      )}&token=${Auth.getToken()}`
-      return
-    }
+    // "Private" only sets the Gitpay visibility. Whether GitHub sign-in is needed (private
+    // repo) is decided by the API on import, see createTask.
     try {
       await onCreate({
         private: !!privateRepo,

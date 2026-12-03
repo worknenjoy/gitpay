@@ -12,6 +12,7 @@ import {
   LIST_FUNDING_BOUNTIES_ERROR,
   fetchTask,
   createTask,
+  privateImportUrl,
   CREATE_TASK_ERROR,
   FETCH_TASK_REQUESTED,
   FETCH_TASK_SUCCESS,
@@ -285,5 +286,48 @@ describe('createTask with a link that is not an issue', () => {
 
   it('stays on the page when the API answers without an issue id', (done) => {
     run({ status: 200, response: {} }, done)
+  })
+})
+
+describe('createTask for an issue in a private repo', () => {
+  beforeEach(() => {
+    global.localStorage = { getItem: () => 'jwt-token' }
+    global.window = { location: { href: '' } }
+    moxios.install()
+  })
+
+  afterEach(() => {
+    moxios.uninstall()
+    delete global.localStorage
+    delete global.window
+  })
+
+  it('builds the private import URL with the issue link and the session token', () => {
+    expect(privateImportUrl('https://github.com/o/r/issues/1')).toContain(
+      '/authorize/github/private/?url=https%3A%2F%2Fgithub.com%2Fo%2Fr%2Fissues%2F1&token='
+    )
+  })
+
+  it('continues with the private import instead of showing an error', (done) => {
+    const store = mockStore({ intl: { messages: {} } })
+    const history = { push: jest.fn() }
+    moxios.wait(() => {
+      moxios.requests
+        .mostRecent()
+        .respondWith({ status: 403, response: { error: 'GITHUB_ACCESS_REQUIRED' } })
+        .then(() => {
+          const actions = store.getActions()
+          expect(actions.map((a) => a.type)).toContain(CREATE_TASK_ERROR)
+          expect(actions.filter((a) => a.type === 'ADD_NOTIFICATION')).toHaveLength(0)
+          expect(history.push).not.toHaveBeenCalled()
+          done()
+        })
+    })
+    store.dispatch(
+      createTask(
+        { url: 'https://github.com/o/r/issues/1', provider: 'github', private: true },
+        history
+      )
+    )
   })
 })

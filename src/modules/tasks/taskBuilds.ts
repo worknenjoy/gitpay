@@ -7,7 +7,10 @@ import { userExists } from '../users'
 import project from '../../utils/project/projectHelpers'
 import { issueAddedComment } from '../../bot/issueAddedComment'
 import { notifyNewIssue } from '../../shared/slack'
-import { parseAndValidateIssueUrl } from '../../utils/issue/parse-and-validate-issue-url'
+import {
+  GithubAccessRequiredError,
+  parseAndValidateIssueUrl
+} from '../../utils/issue/parse-and-validate-issue-url'
 
 const currentModels = models as any
 
@@ -45,7 +48,14 @@ export async function taskBuilds(params: any) {
     case 'github': {
       uri = `https://api.github.com/repos/${userOrCompany}/${projectName}/issues/${issueId}`
 
-      const response = await GithubConnect({ uri, token })
+      let response: any
+      try {
+        response = await GithubConnect({ uri, token })
+      } catch (e: any) {
+        // Without a token GitHub hides private repos behind a 404: ask for GitHub access.
+        if (!token && e?.statusCode === 404) throw new GithubAccessRequiredError()
+        throw e
+      }
 
       if (!response || !response.title) return false
       const issueDataJsonGithub = response as any

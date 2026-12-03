@@ -4,6 +4,19 @@ import url from 'url'
  * Thrown when a URL is not a link to a single issue (for example a repository URL).
  * The task create endpoint maps it to a 400 so the UI can tell the user what to paste.
  */
+/**
+ * GitHub answered 404 to an unauthenticated read: the issue is in a private repo (or
+ * doesn't exist). The UI then sends the user through the GitHub sign-in (private flow).
+ */
+export class GithubAccessRequiredError extends Error {
+  readonly code = 'GITHUB_ACCESS_REQUIRED'
+
+  constructor(message = 'GitHub access is needed to read this issue') {
+    super(message)
+    this.name = 'GithubAccessRequiredError'
+  }
+}
+
 export class InvalidIssueUrlError extends Error {
   readonly code: 'not_an_issue_url' | 'invalid_issue_url'
 

@@ -1,4 +1,5 @@
 import api from '../consts'
+import Auth from '../modules/auth'
 import axios from 'axios'
 import { validToken } from './helpers'
 import { addNotification } from './notificationActions'
@@ -71,6 +72,11 @@ const VALIDATION_ERRORS = {
   'url must be unique': 'actions.task.create.validation.url',
   'Not Found': 'actions.task.create.validation.invalid'
 }
+
+export const privateImportUrl = (issueUrl) =>
+  `${api.API_URL}/authorize/github/private/?url=${encodeURIComponent(
+    issueUrl
+  )}&token=${Auth.getToken()}`
 
 const ERROR_CODES = {
   StatusCodeError: 'actions.task.issues.error.notfound'
@@ -340,6 +346,18 @@ const createTask = (task, history) => {
           dispatch(addNotification('actions.task.create.auth.error', { severity: 'error' }))
           return dispatch(createTaskError(error))
         }
+        // The API can't read the issue without GitHub access (private repo):
+        // continue with the private-repo import, which asks the user to sign in to GitHub.
+        if (
+          error.response &&
+          error.response.status === 403 &&
+          error.response.data &&
+          error.response.data.error === 'GITHUB_ACCESS_REQUIRED'
+        ) {
+          dispatch(createTaskError(error))
+          window.location.href = privateImportUrl(task.url)
+          return
+        }
         if (
           error.response &&
           error.response.status === 403 &&
@@ -399,6 +417,18 @@ const updateTask = (task) => {
           )
           dispatch(changeTaskTab(1))
           return dispatch(updateTaskError(errorResponse))
+        }
+        // The API can't read the issue without GitHub access (private repo):
+        // continue with the private-repo import, which asks the user to sign in to GitHub.
+        if (
+          error.response &&
+          error.response.status === 403 &&
+          error.response.data &&
+          error.response.data.error === 'GITHUB_ACCESS_REQUIRED'
+        ) {
+          dispatch(createTaskError(error))
+          window.location.href = privateImportUrl(task.url)
+          return
         }
         if (
           error.response &&

@@ -249,6 +249,26 @@ describe('Task CRUD', () => {
     expect(body.error).to.contain('API rate limit exceeded')
   })
 
+  it('should ask for GitHub access when the issue is not readable without signing in (private repo)', async () => {
+    nock('https://api.github.com')
+      .get('/repos/someone/private-repo/issues/3')
+      .query(true)
+      .reply(404, { message: 'Not Found' })
+    const res = await registerAndLogin(agent)
+    const response = await createTask(res.headers.authorization, {
+      url: 'https://github.com/someone/private-repo/issues/3',
+      provider: 'github',
+      private: true
+    })
+
+    expect(response.status).to.equal(403)
+    expect(response.body.error).to.equal('GITHUB_ACCESS_REQUIRED')
+    const task = await models.Task.findOne({
+      where: { url: 'https://github.com/someone/private-repo/issues/3' }
+    })
+    expect(task).to.not.exist
+  })
+
   it('should not raise an error on fetch if the issue build responds with limit exceeded', async () => {
     const res = await registerAndLogin(agent)
     const response = await createTask(res.headers.authorization, {
