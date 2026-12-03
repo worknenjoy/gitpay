@@ -4,6 +4,7 @@ import { InputAdornment } from '@mui/material'
 import { InfoOutlined as InfoIcon } from '@mui/icons-material'
 
 import Drawer from 'design-library/molecules/drawers/drawer/drawer'
+import { BOUNTY_PLAN, bountyFeePercentage, bountyTotal } from './bounty-fee'
 import PlanCard from 'design-library/molecules/cards/plan-card/plan-card'
 import PaymentTimingAlert from 'design-library/atoms/alerts/payment-timing-alert/payment-timing-alert'
 import CreditCardPaymentCard from 'design-library/molecules/cards/payment-cards/credit-card-payment-card/credit-card-payment-card'
@@ -54,7 +55,6 @@ const messages = defineMessages({
 
 export type AddBountyMethod = 'card' | 'invoice' | 'wallet'
 
-const fee = { 'open source': 1.08, private: 1.18, full: 1.3 }
 const PRESETS = [50, 100, 250, 500]
 
 const formatCurrency = (amount: number) =>
@@ -93,36 +93,19 @@ function IssuePaymentDrawer({
   const intl = useIntl()
 
   const [price, setPrice] = useState<number | string>(initialPrice || 0)
-  const [plan, setPlan] = useState<'open source' | 'private' | 'full'>('open source')
+  // Private issues are only hidden from Explore, so they pay the same as any other issue.
+  const plan = BOUNTY_PLAN
   const [method, setMethod] = useState<AddBountyMethod>(initialMethod)
   const [when, setWhen] = useState<'now' | 'later'>(onPledge ? initialWhen : 'now')
-
-  useEffect(() => {
-    if (task && task.data?.private) {
-      setPlan('private')
-    } else {
-      setPlan('open source')
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
 
   useEffect(() => {
     if (open) setWhen(onPledge ? initialWhen : 'now')
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, initialWhen])
 
-  const feeValue = useMemo(() => {
-    const numericPrice = Number(price) || 0
-    if (plan === 'open source' && numericPrice >= 5000) return 0
-    return plan === 'open source' ? 8 : 'cannot calculate fee'
-  }, [plan, price])
+  const feeValue = useMemo(() => bountyFeePercentage(Number(price) || 0), [price])
 
-  const priceAfterFee = useMemo(() => {
-    const numericPrice = Number(price) || 0
-    if (!numericPrice) return 0
-    if (plan === 'open source' && feeValue === 0) return numericPrice
-    return plan ? Number((parseInt(String(numericPrice), 10) * (fee as any)[plan]).toFixed(2)) : 0
-  }, [plan, price, feeValue])
+  const priceAfterFee = useMemo(() => bountyTotal(Number(price) || 0), [price])
 
   const later = when === 'later'
   const amount = Number(price) || 0
@@ -247,19 +230,13 @@ function IssuePaymentDrawer({
             <PlanCard
               variant="compact"
               plan={{
-                fee: plan === 'private' ? 18 : (feeValue as number),
-                category:
-                  plan === 'private' ? (
-                    <FormattedMessage
-                      id="actions.task.payment.plan.private"
-                      defaultMessage="Private"
-                    />
-                  ) : (
-                    <FormattedMessage
-                      id="actions.task.payment.plan.opensource"
-                      defaultMessage="Open Source"
-                    />
-                  )
+                fee: feeValue,
+                category: (
+                  <FormattedMessage
+                    id="actions.task.payment.plan.opensource"
+                    defaultMessage="Open Source"
+                  />
+                )
               }}
             />
           )}
