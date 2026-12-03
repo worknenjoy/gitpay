@@ -66,11 +66,13 @@ export async function taskBuilds(taskParameters: any) {
       }
 
       const role = await roleExists({ name: 'company_owner' })
-      if (role.dataValues && role.dataValues.id) {
+      if (role && role.dataValues && role.dataValues.id) {
         const userURI = `https://api.github.com/users/${userOrCompany}`
         const userInfo = await GithubConnect({ uri: userURI })
         const userInfoJSON = userInfo as any
-        const userExist = userExists && (await userExists({ email: userInfoJSON.email }))
+        // Most GitHub profiles have no public email, and userExists({}) matches any user.
+        const userExist =
+          userInfoJSON && userInfoJSON.email && (await userExists({ email: userInfoJSON.email }))
         if (userExist && userExist.dataValues && userExist.dataValues.id) {
           await task.createMember({
             userId: userExist.dataValues.id,
