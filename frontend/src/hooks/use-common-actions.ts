@@ -26,16 +26,20 @@ const useCommonActions = ({
     await forgotPassword(data)
   }
 
-  const handleImportIssue = async ({ url, provider, privateRepo, notListed }) => {
-    if (privateRepo && (await needsGithubAccessToImport(url, provider))) {
+  // Two dialogs call this: the topbar one sends private / not_listed (and has already
+  // sent private GitHub repos to the GitHub sign-in), the dashboard one sends privateRepo / notListed.
+  const handleImportIssue = async (data) => {
+    const { url, provider } = data
+    const isPrivate = !!(data.private ?? data.privateRepo)
+    const notListed = !!(data.not_listed ?? data.notListed)
+    if (data.privateRepo && (await needsGithubAccessToImport(url, provider))) {
       window.location.href = `${api.API_URL}/authorize/github/private/?url=${encodeURIComponent(
         url
       )}&token=${Auth.getToken()}`
       return
     }
-    // The API reads private / not_listed (it used to get privateRepo / notListed and ignore them).
     await createTask(
-      { url, provider, private: !!privateRepo, not_listed: !!notListed || !!privateRepo },
+      { url, provider, private: isPrivate, not_listed: notListed || isPrivate },
       history
     )
   }
