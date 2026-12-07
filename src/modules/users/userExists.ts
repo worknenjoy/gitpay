@@ -15,6 +15,8 @@ export async function userExists(userAttributes: UserExistsParams) {
   if (userAttributes.email) {
     conditions.email = userAttributes.email
   }
+  // Without an id or email the query below has no WHERE and returns an arbitrary user.
+  if (!conditions.id && !conditions.email) return false
   try {
     // withSensitive: backs both password-login verification (local-strategy.ts
     // needs .password) and req.user population for every authenticated request
