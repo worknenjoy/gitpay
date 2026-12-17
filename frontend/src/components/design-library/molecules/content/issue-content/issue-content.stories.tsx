@@ -94,3 +94,21 @@ WithSolutions.args = {
     }
   ]
 }
+
+export const DeletedOnGithub = Template.bind({})
+DeletedOnGithub.args = {
+  ...Default.args,
+  task: {
+    ...Default.args.task,
+    data: { ...Default.args.task.data, provider_status: 'deleted' }
+  }
+}
+
+export const UnavailableOnGithub = Template.bind({})
+UnavailableOnGithub.args = {
+  ...Default.args,
+  task: {
+    ...Default.args.task,
+    data: { ...Default.args.task.data, provider_status: 'unavailable' }
+  }
+}

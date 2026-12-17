@@ -20,6 +20,7 @@ import IssueSolutionsList, {
 import PullRequestIcon from 'design-library/atoms/icons/pull-request-icon/pull-request-icon'
 import type { LinkedPullRequest } from 'design-library/molecules/menus/linked-pull-requests-menu/linked-pull-requests-menu'
 import BaseTabs from 'design-library/molecules/tabs/base-tabs/base-tabs'
+import IssueProviderStatusAlert from 'design-library/atoms/alerts/issue-provider-status-alert/issue-provider-status-alert'
 
 type IssueContentProps = {
   user: any
@@ -134,6 +135,12 @@ const IssueContent = ({
         linkedPullRequests={linkedPullRequests}
         linkedOpen={linkedOpen}
       />
+
+      {data?.provider_status && data.provider_status !== 'available' && (
+        <Box sx={{ mb: 2 }}>
+          <IssueProviderStatusAlert status={data.provider_status} />
+        </Box>
+      )}
 
       <BaseTabs
         tabs={tabs}
