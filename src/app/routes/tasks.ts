@@ -9,11 +9,11 @@ const router = express.Router()
 
 router.get('/fetch/:id', controllers.fetchTask)
 router.get('/:id/sync/:field', controllers.syncTask)
-router.post('/:id/claim', controllers.requestClaimTask)
 router.post('/:id/donate-to-platform-funds', controllers.donateToPlatformFunds)
 router.get('/list', controllers.listTasks)
 
 router.use(secure)
+router.post('/:id/claim', controllers.requestClaimTask)
 router.post('/:id/invite/', controllers.inviteUserToTask)
 router.post('/:id/funding/', controllers.inviteToFundingTask)
 router.post('/:id/report', controllers.reportTask)

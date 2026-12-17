@@ -931,11 +931,9 @@ const requestClaimTask = (taskId, userId, comments, isApproved, token, history) 
     dispatch(requestClaimTaskRequested())
     return axios
       .post(api.API_URL + `/tasks/${taskId}/claim`, {
-        taskId,
-        userId,
         comments,
         isApproved,
-        token: token,
+        claimToken: token,
         baseUrl: api.API_URL
       })
       .then((task) => {

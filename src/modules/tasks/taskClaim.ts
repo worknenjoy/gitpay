@@ -10,7 +10,7 @@ const currentModels = models as any
 
 const sendConfirmationEmail = (task: any, user: any, comments: string) => {
   const token = jwt.sign(task.id, process.env.SECRET_PHRASE as string)
-  const formattedfComments = comments.replace(/\s/g, '-')
+  const formattedfComments = (comments || '').replace(/\s/g, '-')
   const approveURL = `${process.env.FRONTEND_HOST}/#/task/${task.id}/claim?comments=${formattedfComments}&token=${token}`
   const language = user.language || 'en'
   i18n.setLocale(language)
@@ -72,6 +72,10 @@ export async function requestClaim({ taskId, userId, comments, isApproved, token
       id: userId
     }
   })
+
+  if (!task || !user) {
+    throw new Error('task_or_user_not_found')
+  }
 
   if (isApproved) {
     return verifyIssueAndClaim(task, user, comments, token)

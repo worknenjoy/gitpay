@@ -341,7 +341,14 @@ export const reportTask = async ({ params, body }: any, res: any) => {
 // Request Claim Task
 export const requestClaimTask = async (req: any, res: any) => {
   try {
-    const data = await requestClaim(req.body)
+    const { comments, isApproved, claimToken } = req.body || {}
+    const data = await requestClaim({
+      taskId: req.params.id,
+      userId: req.user.id,
+      comments,
+      isApproved,
+      token: claimToken
+    })
     res.send(data)
   } catch (error: any) {
     res.send({ error: error.message })
