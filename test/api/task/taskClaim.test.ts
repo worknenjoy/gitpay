@@ -1,6 +1,7 @@
 import request from 'supertest'
 import { expect } from 'chai'
 import sinon from 'sinon'
+import jwt from 'jsonwebtoken'
 import api from '../../../src/server'
 import Models from '../../../src/models'
 import SendMail from '../../../src/mail/mail'
@@ -33,6 +34,20 @@ describe('POST /tasks/:id/claim', () => {
       .expect(403)
 
     expect(mailStub.called).to.equal(false)
+  })
+
+  it('does not accept non-login tokens signed with the same secret as a login', async () => {
+    await registerAndLogin(agent, { email: 'claim-first-user@gitpay.me' })
+    const secret = process.env.SECRET_PHRASE as string
+    const tokens = [
+      jwt.sign(123 as any, secret), // claim / report token shape
+      jwt.sign({ taskId: 1, userId: 1, action: 'donate' }, secret), // donate token
+      jwt.sign({ userId: 1, url: 'https://github.com/a/b/issues/1' }, secret) // OAuth state
+    ]
+
+    for (const token of tokens) {
+      await agent.get('/user').set('Authorization', `Bearer ${token}`).expect(403)
+    }
   })
 
   it('sends the claim email to the logged-in user, ignoring userId in the body', async () => {

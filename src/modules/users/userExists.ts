@@ -9,12 +9,13 @@ type UserExistsParams = {
 
 export async function userExists(userAttributes: UserExistsParams) {
   const conditions: any = {}
-  if (userAttributes.id) {
+  if (userAttributes?.id) {
     conditions.id = userAttributes.id
   }
-  if (userAttributes.email) {
+  if (userAttributes?.email) {
     conditions.email = userAttributes.email
   }
+  if (Object.keys(conditions).length === 0) return false
   try {
     // withSensitive: backs both password-login verification (local-strategy.ts
     // needs .password) and req.user population for every authenticated request
